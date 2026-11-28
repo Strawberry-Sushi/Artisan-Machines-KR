@@ -25,6 +25,7 @@ public class ArtisanEvents
         event.register(ArtisanDataMaps.ARTISAN_UPGRADES);
         event.register(ArtisanDataMaps.MACHINE_SETTINGS);
         event.register(ArtisanDataMaps.HOPPER_FUEL);
+        event.register(ArtisanDataMaps.TAPPER);
     }
 
     @SubscribeEvent

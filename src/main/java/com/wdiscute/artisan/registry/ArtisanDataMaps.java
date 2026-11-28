@@ -2,10 +2,12 @@ package com.wdiscute.artisan.registry;
 
 import com.mojang.serialization.Codec;
 import com.wdiscute.artisan.Artisan;
+import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.artisan.upgrades.MachineSettings;
 import com.wdiscute.artisan.upgrades.MachineUpgrade;
+import com.wdiscute.utils.Utils;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryCodecs;
@@ -15,9 +17,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public interface ArtisanDataMaps
 {
@@ -32,6 +39,10 @@ public interface ArtisanDataMaps
     DataMapType<Item, Integer> HOPPER_FUEL = DataMapType.builder(
             Artisan.rl("hopper_fuel"), Registries.ITEM, Codec.INT
     ).synced(Codec.INT, true).build();
+
+    DataMapType<Block, Utils.Duo<Integer, List<ChancedStack>>> TAPPER = DataMapType.builder(
+            Artisan.rl("tapper"), Registries.BLOCK, Utils.Duo.codec(Codec.INT, "processing_hours", ChancedStack.LIST_CODEC, "result")
+    ).synced(Utils.Duo.codec(Codec.INT, "processing_hours", ChancedStack.LIST_CODEC, "result"), true).build();
 
     static MachineUpgrade getOrDefault(ItemStack stack)
     {
@@ -52,6 +63,11 @@ public interface ArtisanDataMaps
         Integer data = stack.getItemHolder().getData(HOPPER_FUEL);
         if (data == null) return 0;
         return data;
+    }
+
+    static @Nullable Utils.Duo<Integer, List<ChancedStack>> getTapper(BlockState bs)
+    {
+        return bs.getBlockHolder().getData(TAPPER);
     }
 
 

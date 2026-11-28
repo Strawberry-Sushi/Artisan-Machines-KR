@@ -1,0 +1,43 @@
+{
+  "values": {
+    "minecraft:birch_log": {
+      "processing_hours": 24,
+      "result": [
+        {
+          "chance": 1.0,
+          "stack": {
+            "identifier": "minecraft:sugar"
+          }
+        },
+        {
+          "chance": 0.5,
+          "stack": {
+            "identifier": "minecraft:sugar"
+          }
+        }
+      ]
+    },
+    "minecraft:oak_log": {
+      "processing_hours": 48,
+      "result": [
+        {
+          "chance": 1.0,
+          "stack": {
+            "identifier": "minecraft:honey_bottle"
+          }
+        }
+      ]
+    },
+    "minecraft:spruce_log": {
+      "processing_hours": 24,
+      "result": [
+        {
+          "chance": 1.0,
+          "stack": {
+            "identifier": "minecraft:slime_ball"
+          }
+        }
+      ]
+    }
+  }
+}

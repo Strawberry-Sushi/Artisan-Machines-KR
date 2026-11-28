@@ -24,6 +24,7 @@
   "emi.category.artisan.wine_keg" : "Whining",
   "emi.category.artisan.charging_rod" : "Rod Charging",
   "emi.category.artisan.espresso_machine" : "Espresso Making",
+  "emi.category.artisan.tapper" : "Tapping",
 
   "artisan_machines.configuration.bob" : "Machine Bob Multiplier",
   "artisan_machines.configuration.bob_upgrade" : "Upgraded Machine Bob Multiplier",
@@ -56,6 +57,7 @@
   "block.artisan_machines.oil_maker": "Oil Maker",
   "block.artisan_machines.charging_rod": "Charging Rod",
   "block.artisan_machines.espresso_machine": "Espresso Machine",
+  "block.artisan_machines.tapper": "Tapper",
 
   "item.artisan_machines.stone_hand" : "Stone Hand",
   "item.artisan_machines.tiny_gnome" : "Tiny Gnome",

@@ -6,6 +6,7 @@ import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanItems;
 import com.wdiscute.artisan.upgrades.*;
 import com.wdiscute.utils.MaybeStack;
+import com.wdiscute.utils.Utils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
@@ -174,6 +175,20 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         var hopperFuel = this.builder(ArtisanDataMaps.HOPPER_FUEL);
 
         hopperFuel.add(Items.COAL.builtInRegistryHolder(), 8, false);
+
+
+        var tapper = this.builder(ArtisanDataMaps.TAPPER);
+
+        tapper.add(Blocks.OAK_LOG.builtInRegistryHolder(),
+                new Utils.Duo<>(48, List.of(new ChancedStack(new MaybeStack(Items.HONEY_BOTTLE)))), false);
+
+        tapper.add(Blocks.SPRUCE_LOG.builtInRegistryHolder(),
+                new Utils.Duo<>(24, List.of(new ChancedStack(new MaybeStack(Items.SLIME_BALL)))), false);
+
+        tapper.add(Blocks.BIRCH_LOG.builtInRegistryHolder(),
+                new Utils.Duo<>(24, List.of(
+                        new ChancedStack(new MaybeStack(Items.SUGAR)),
+                        new ChancedStack(new MaybeStack(Items.SUGAR), 0.5f))), false);
 
     }
 }

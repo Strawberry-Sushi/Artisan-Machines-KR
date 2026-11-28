@@ -35,6 +35,7 @@ public interface ArtisanBlocks
     DeferredBlock<Block> OIL_MAKER = register("oil_maker", OilMakerBlock::new);
     DeferredBlock<Block> CHARGING_ROD = register("charging_rod", ChargingRodBlock::new);
     DeferredBlock<Block> ESPRESSO_MACHINE = register("espresso_machine", EspressoMachineBlock::new);
+    DeferredBlock<Block> TAPPER = register("tapper", TapperBlock::new);
 
     DeferredBlock<Block> HOPPER = register("hopper", HopperBlock::new);
     DeferredBlock<Block> MINI_HOPPER = register("mini_hopper", MiniHopperBlock::new);

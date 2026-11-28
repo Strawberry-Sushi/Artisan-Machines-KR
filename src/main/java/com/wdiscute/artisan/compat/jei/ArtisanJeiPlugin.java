@@ -3,6 +3,7 @@ package com.wdiscute.artisan.compat.jei;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
+import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanRecipeTypes;
 import com.wdiscute.utils.MaybeStack;
 import mezz.jei.api.IModPlugin;
@@ -12,6 +13,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -48,7 +50,8 @@ public class ArtisanJeiPlugin implements IModPlugin
                 new ArtisanJeiBaitMakerRecipe(guiHelper, ArtisanBlocks.BAIT_MAKER),
                 new ArtisanJeiOilMakerRecipe(guiHelper, ArtisanBlocks.OIL_MAKER),
                 new ArtisanJeiChargingRodRecipe(guiHelper, ArtisanBlocks.CHARGING_ROD),
-                new ArtisanJeiEspressoMachineRecipe(guiHelper, ArtisanBlocks.ESPRESSO_MACHINE)
+                new ArtisanJeiEspressoMachineRecipe(guiHelper, ArtisanBlocks.ESPRESSO_MACHINE),
+                new ArtisanJeiTapperRecipe(guiHelper, ArtisanBlocks.TAPPER)
         );
     }
 
@@ -124,6 +127,10 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipes(ArtisanJeiEspressoMachineRecipe.TYPE,
                 manager.getAllRecipesFor(ArtisanRecipeTypes.ESPRESSO_MACHINE.get())
                         .stream().map(ArtisanJeiEspressoMachineRecipe.Recipe::of).toList());
+
+        registration.addRecipes(ArtisanJeiTapperRecipe.TYPE,
+                BuiltInRegistries.BLOCK.getDataMap(ArtisanDataMaps.TAPPER).entrySet()
+                        .stream().map(o -> ArtisanJeiTapperRecipe.Recipe.of(o.getKey(), o.getValue())).toList());
     }
 
     @Override
@@ -146,6 +153,7 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipeCatalyst(ArtisanBlocks.OIL_MAKER.asItem().getDefaultInstance(), ArtisanJeiOilMakerRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.CHARGING_ROD.asItem().getDefaultInstance(), ArtisanJeiChargingRodRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.ESPRESSO_MACHINE.asItem().getDefaultInstance(), ArtisanJeiEspressoMachineRecipe.TYPE);
+        registration.addRecipeCatalyst(ArtisanBlocks.TAPPER.asItem().getDefaultInstance(), ArtisanJeiTapperRecipe.TYPE);
     }
 
 

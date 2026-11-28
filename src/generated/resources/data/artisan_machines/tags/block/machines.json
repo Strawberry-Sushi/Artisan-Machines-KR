@@ -16,6 +16,7 @@
     "artisan_machines:bait_maker",
     "artisan_machines:oil_maker",
     "artisan_machines:charging_rod",
-    "artisan_machines:espresso_machine"
+    "artisan_machines:espresso_machine",
+    "artisan_machines:tapper"
   ]
 }

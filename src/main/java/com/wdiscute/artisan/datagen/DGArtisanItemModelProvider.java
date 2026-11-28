@@ -26,7 +26,7 @@ public class DGArtisanItemModelProvider extends ItemModelProvider
     protected void registerModels()
     {
         //make item model that just links to base block model
-        ArtisanBlocks.BLOCKS.getEntries().stream().filter(o -> o.get() instanceof AbstractMachineBlock).forEach(
+        ArtisanBlocks.BLOCKS.getEntries().stream().filter(o -> o.get() instanceof AbstractMachineBlock && o != ArtisanBlocks.TAPPER).forEach(
                 o -> withExistingParent(BuiltInRegistries.BLOCK.getKey(o.get()).toString(),
                         Artisan.rl("block/" + BuiltInRegistries.BLOCK.getKey(o.get()).getPath() + "_working")
 
@@ -34,6 +34,7 @@ public class DGArtisanItemModelProvider extends ItemModelProvider
 
         getBuilder(ArtisanBlocks.HOPPER.getId().toString()).parent(new ModelFile.UncheckedModelFile(Artisan.rl("block/hopper")));
         getBuilder(ArtisanBlocks.MINI_HOPPER.getId().toString()).parent(new ModelFile.UncheckedModelFile(Artisan.rl("block/mini_hopper")));
+        getBuilder(ArtisanBlocks.TAPPER.getId().toString()).parent(new ModelFile.UncheckedModelFile(Artisan.rl("block/tapper")));
 
         ArtisanItems.UPGRADES.getEntries().forEach(this::simpleItem);
 

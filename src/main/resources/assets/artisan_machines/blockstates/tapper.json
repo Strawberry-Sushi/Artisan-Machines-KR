@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,state=idle": {
+      "model": "artisan_machines:block/tapper"
+    },
+    "facing=east,state=idle": {
+      "model": "artisan_machines:block/tapper",
+      "y": 90
+    },
+    "facing=south,state=idle": {
+      "model": "artisan_machines:block/tapper",
+      "y": 180
+    },
+    "facing=west,state=idle": {
+      "model": "artisan_machines:block/tapper",
+      "y": 270
+    },
+    "facing=north,state=working": {
+      "model": "artisan_machines:block/tapper"
+    },
+    "facing=east,state=working": {
+      "model": "artisan_machines:block/tapper",
+      "y": 90
+    },
+    "facing=south,state=working": {
+      "model": "artisan_machines:block/tapper",
+      "y": 180
+    },
+    "facing=west,state=working": {
+      "model": "artisan_machines:block/tapper",
+      "y": 270
+    },
+    "facing=north,state=harvestable": {
+      "model": "artisan_machines:block/tapper"
+    },
+    "facing=east,state=harvestable": {
+      "model": "artisan_machines:block/tapper",
+      "y": 90
+    },
+    "facing=south,state=harvestable": {
+      "model": "artisan_machines:block/tapper",
+      "y": 180
+    },
+    "facing=west,state=harvestable": {
+      "model": "artisan_machines:block/tapper",
+      "y": 270
+    }
+  }
+}
