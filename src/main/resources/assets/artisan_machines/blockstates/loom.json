@@ -1,52 +1,93 @@
 {
   "variants": {
-    "facing=north,state=idle": {
-      "model": "artisan_machines:block/loom_idle"
+    "facing=north,half=lower,state=idle": {
+      "model": "artisan_machines:block/loom_idle_lower"
     },
-    "facing=east,state=idle": {
-      "model": "artisan_machines:block/loom_idle",
+    "facing=east,half=lower,state=idle": {
+      "model": "artisan_machines:block/loom_idle_lower",
       "y": 90
     },
-    "facing=south,state=idle": {
-      "model": "artisan_machines:block/loom_idle",
+    "facing=south,half=lower,state=idle": {
+      "model": "artisan_machines:block/loom_idle_lower",
       "y": 180
     },
-    "facing=west,state=idle": {
-      "model": "artisan_machines:block/loom_idle",
+    "facing=west,half=lower,state=idle": {
+      "model": "artisan_machines:block/loom_idle_lower",
       "y": 270
     },
-
-
-    "facing=north,state=working": {
-      "model": "artisan_machines:block/loom_working"
+    "facing=north,half=lower,state=working": {
+      "model": "artisan_machines:block/loom_working_lower"
     },
-    "facing=east,state=working": {
-      "model": "artisan_machines:block/loom_working",
+    "facing=east,half=lower,state=working": {
+      "model": "artisan_machines:block/loom_working_lower",
       "y": 90
     },
-    "facing=south,state=working": {
-      "model": "artisan_machines:block/loom_working",
+    "facing=south,half=lower,state=working": {
+      "model": "artisan_machines:block/loom_working_lower",
       "y": 180
     },
-    "facing=west,state=working": {
-      "model": "artisan_machines:block/loom_working",
+    "facing=west,half=lower,state=working": {
+      "model": "artisan_machines:block/loom_working_lower",
       "y": 270
     },
-
-
-    "facing=north,state=harvestable": {
-      "model": "artisan_machines:block/loom_harvestable"
+    "facing=north,half=lower,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_lower"
     },
-    "facing=east,state=harvestable": {
-      "model": "artisan_machines:block/loom_harvestable",
+    "facing=east,half=lower,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_lower",
       "y": 90
     },
-    "facing=south,state=harvestable": {
-      "model": "artisan_machines:block/loom_harvestable",
+    "facing=south,half=lower,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_lower",
       "y": 180
     },
-    "facing=west,state=harvestable": {
-      "model": "artisan_machines:block/loom_harvestable",
+    "facing=west,half=lower,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_lower",
+      "y": 270
+    },
+    "facing=north,half=upper,state=idle": {
+      "model": "artisan_machines:block/loom_idle_upper"
+    },
+    "facing=east,half=upper,state=idle": {
+      "model": "artisan_machines:block/loom_idle_upper",
+      "y": 90
+    },
+    "facing=south,half=upper,state=idle": {
+      "model": "artisan_machines:block/loom_idle_upper",
+      "y": 180
+    },
+    "facing=west,half=upper,state=idle": {
+      "model": "artisan_machines:block/loom_idle_upper",
+      "y": 270
+    },
+    "facing=north,half=upper,state=working": {
+      "model": "artisan_machines:block/loom_working_upper"
+    },
+    "facing=east,half=upper,state=working": {
+      "model": "artisan_machines:block/loom_working_upper",
+      "y": 90
+    },
+    "facing=south,half=upper,state=working": {
+      "model": "artisan_machines:block/loom_working_upper",
+      "y": 180
+    },
+    "facing=west,half=upper,state=working": {
+      "model": "artisan_machines:block/loom_working_upper",
+      "y": 270
+    },
+    "facing=north,half=upper,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_upper"
+    },
+    "facing=east,half=upper,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_upper",
+      "y": 90
+    },
+    "facing=south,half=upper,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_upper",
+      "y": 180
+    },
+    "facing=west,half=upper,state=harvestable": {
+      "model": "artisan_machines:block/loom_harvestable_upper",
       "y": 270
     }
   }

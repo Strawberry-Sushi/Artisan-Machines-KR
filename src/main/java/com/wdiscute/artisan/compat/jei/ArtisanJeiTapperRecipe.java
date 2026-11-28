@@ -3,7 +3,6 @@ package com.wdiscute.artisan.compat.jei;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
-import com.wdiscute.utils.ScreenUtils;
 import com.wdiscute.utils.Utils;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -12,16 +11,11 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.crafting.CompoundIngredient;
@@ -31,7 +25,6 @@ import java.util.List;
 
 public class ArtisanJeiTapperRecipe extends AbstractRecipeCategory<ArtisanJeiTapperRecipe.Recipe>
 {
-    final ItemStack clock;
     public static final RecipeType<Recipe> TYPE = new RecipeType<>(Artisan.rl("tapper"), Recipe.class);
 
     public ArtisanJeiTapperRecipe(IGuiHelper guiHelper, DeferredBlock<Block> block)
@@ -43,8 +36,6 @@ public class ArtisanJeiTapperRecipe extends AbstractRecipeCategory<ArtisanJeiTap
                 160,
                 40
         );
-
-        clock = Items.CLOCK.getDefaultInstance();
     }
 
     @Override
@@ -76,30 +67,7 @@ public class ArtisanJeiTapperRecipe extends AbstractRecipeCategory<ArtisanJeiTap
     @Override
     public void draw(Recipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics g, double mouseX, double mouseY)
     {
-        Font font = Minecraft.getInstance().font;
-
-        int days = recipe.processing / 24;
-        int hours = recipe.processing % 24;
-        int x = 95;
-        int y = 25;
-
-        MutableComponent comp;
-
-        if (days > 0)
-        {
-            if (hours != 0)
-                comp = Component.translatable("jemi.processing_time.days_hours", days, hours);
-            else
-                comp = Component.translatable(days == 1 ? "jemi.processing_time.day" : "jemi.processing_time.days", days);
-        }
-        else
-        {
-            comp = Component.translatable(hours == 1 ? "jemi.processing_time.hour" : "jemi.processing_time.hours", hours);
-        }
-
-        ScreenUtils.text(g, font, comp, x, y, 0xffffffff, true);
-
-        ScreenUtils.item(g, clock, x - 20, y + font.lineHeight / 2 - 8);
+        ArtisanJeiPlugin.drawProcessingTime(g, recipe.processing, 95, 25);
     }
 
     @Override

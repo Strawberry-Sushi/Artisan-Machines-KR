@@ -7,6 +7,7 @@ import com.wdiscute.utils.MaybeStack;
 import com.wdiscute.utils.ScreenUtils;
 import com.wdiscute.utils.Utils;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -18,17 +19,14 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class ArtisanJeiMushroomLogRecipe extends AbstractRecipeCategory<ArtisanJeiMushroomLogRecipe.Recipe>
 {
-    final ItemStack clock;
     public static final RecipeType<Recipe> TYPE = new RecipeType<>(Artisan.rl("mushroom_log"), Recipe.class);
 
     public ArtisanJeiMushroomLogRecipe(IGuiHelper guiHelper, DeferredBlock<Block> block)
@@ -40,8 +38,6 @@ public class ArtisanJeiMushroomLogRecipe extends AbstractRecipeCategory<ArtisanJ
                 160,
                 40
         );
-
-        clock = Items.CLOCK.getDefaultInstance();
     }
 
     @Override
@@ -74,35 +70,35 @@ public class ArtisanJeiMushroomLogRecipe extends AbstractRecipeCategory<ArtisanJ
     {
         Font font = Minecraft.getInstance().font;
 
-        int processing = ArtisanConfig.MUSHROOM_LOG_HOURS.get();
-        int days = processing / 24;
-        int hours = processing % 24;
-        int x = 95;
-        int y = 25;
+        ArtisanJeiPlugin.drawProcessingTime(g, ArtisanConfig.MUSHROOM_LOG_HOURS.get(), 95, 25);
 
-        MutableComponent comp;
+        ScreenUtils.text(g, font, chanceText(recipe), 2, 21, 0xffffffff, true);
+        ScreenUtils.text(g, font, priorityText(recipe), 2, 31, 0xffffffff, true);
+    }
 
-        if (days > 0)
-        {
-            if (hours != 0)
-                comp = Component.translatable("jemi.processing_time.days_hours", days, hours);
-            else
-                comp = Component.translatable(days == 1 ? "jemi.processing_time.day" : "jemi.processing_time.days", days);
-        }
-        else
-        {
-            comp = Component.translatable(hours == 1 ? "jemi.processing_time.hour" : "jemi.processing_time.hours", hours);
-        }
+    @Override
+    public void getTooltip(ITooltipBuilder tooltip, Recipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY)
+    {
+        Font font = Minecraft.getInstance().font;
 
-        ScreenUtils.text(g, font, comp, x, y, 0xffffffff, true);
+        if (mouseX >= 2 && mouseX < 2 + font.width(chanceText(recipe)) && mouseY >= 21 && mouseY < 21 + font.lineHeight)
+            tooltip.addAll(font.getSplitter().splitLines(Component.translatable("jemi.mushroom_log.chance.tooltip"), 150, Style.EMPTY));
 
-        ScreenUtils.item(g, clock, x - 20, y + font.lineHeight / 2 - 8);
+        if (mouseX >= 2 && mouseX < 2 + font.width(priorityText(recipe)) && mouseY >= 31 && mouseY < 31 + font.lineHeight)
+            tooltip.addAll(font.getSplitter().splitLines(Component.translatable("jemi.mushroom_log.priority.tooltip"), 150, Style.EMPTY));
+    }
 
+    private static Component chanceText(Recipe recipe)
+    {
         float pct = recipe.chance * 100;
         String chance = pct == (int) pct ? String.valueOf((int) pct) : String.valueOf(pct);
 
-        ScreenUtils.text(g, font, Component.translatable("jemi.mushroom_log.chance", chance), 2, 21, 0xffffffff, true);
-        ScreenUtils.text(g, font, Component.translatable("jemi.mushroom_log.priority", recipe.priority), 2, 31, 0xffffffff, true);
+        return Component.translatable("jemi.mushroom_log.chance", chance);
+    }
+
+    private static Component priorityText(Recipe recipe)
+    {
+        return Component.translatable("jemi.mushroom_log.priority", recipe.priority);
     }
 
     @Override

@@ -1,21 +1,31 @@
 package com.wdiscute.artisan.compat.jei;
 
 import com.wdiscute.artisan.Artisan;
+import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanRecipeTypes;
 import com.wdiscute.utils.MaybeStack;
+import com.wdiscute.utils.ScreenUtils;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
+import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeManager;
 
@@ -28,30 +38,36 @@ import java.util.Map;
 @JeiPlugin
 public class ArtisanJeiPlugin implements IModPlugin
 {
+    List<ArtisanJeiMachineRecipe> machines = new ArrayList<>();
+
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration)
     {
         IGuiHelper guiHelper = registration.getJeiHelpers().getGuiHelper();
 
+        machines = List.of(
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.LOOM, ArtisanRecipeTypes.LOOM),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.CHEESE_PRESS, ArtisanRecipeTypes.CHEESE_PRESS),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.WINE_KEG, ArtisanRecipeTypes.WINE_KEG),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.AGING_CASK, ArtisanRecipeTypes.AGING_CASK),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.ANCIENT_CASK, ArtisanRecipeTypes.ANCIENT_CASK),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.CRYSTALARIUM, ArtisanRecipeTypes.CRYSTALARIUM),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.DELUXE_WORM_FARM, ArtisanRecipeTypes.DELUXE_WORM_FARM),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.FISH_SMOKER, ArtisanRecipeTypes.FISH_SMOKER),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.DEHYDRATOR, ArtisanRecipeTypes.DEHYDRATOR),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.MAYONNAISE_MACHINE, ArtisanRecipeTypes.MAYONNAISE_MACHINE),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.PRESERVES_JAR, ArtisanRecipeTypes.PRESERVES_JAR),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.SEED_MAKER, ArtisanRecipeTypes.SEED_MAKER),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.RECYCLING_MACHINE, ArtisanRecipeTypes.RECYCLING_MACHINE),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.BAIT_MAKER, ArtisanRecipeTypes.BAIT_MAKER),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.OIL_MAKER, ArtisanRecipeTypes.OIL_MAKER),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.CHARGING_ROD, ArtisanRecipeTypes.CHARGING_ROD),
+                new ArtisanJeiMachineRecipe(guiHelper, ArtisanBlocks.ESPRESSO_MACHINE, ArtisanRecipeTypes.ESPRESSO_MACHINE)
+        );
+
         //register categories
+        machines.forEach(o -> registration.addRecipeCategories(o));
         registration.addRecipeCategories(
-                new ArtisanJeiLoomRecipe(guiHelper, ArtisanBlocks.LOOM),
-                new ArtisanJeiCheesePressRecipe(guiHelper, ArtisanBlocks.CHEESE_PRESS),
-                new ArtisanJeiWineKegRecipe(guiHelper, ArtisanBlocks.WINE_KEG),
-                new ArtisanJeiAgingCaskRecipe(guiHelper, ArtisanBlocks.AGING_CASK),
-                new ArtisanJeiAncientCaskRecipe(guiHelper, ArtisanBlocks.ANCIENT_CASK),
-                new ArtisanJeiCrystalariumRecipe(guiHelper, ArtisanBlocks.CRYSTALARIUM),
-                new ArtisanJeiDeluxeWormFarmRecipe(guiHelper, ArtisanBlocks.DELUXE_WORM_FARM),
-                new ArtisanJeiFishSmokerRecipe(guiHelper, ArtisanBlocks.FISH_SMOKER),
-                new ArtisanJeiDehydratorRecipe(guiHelper, ArtisanBlocks.DEHYDRATOR),
-                new ArtisanJeiMayonnaiseMachineRecipe(guiHelper, ArtisanBlocks.MAYONNAISE_MACHINE),
-                new ArtisanJeiPreservesJarRecipe(guiHelper, ArtisanBlocks.PRESERVES_JAR),
-                new ArtisanJeiSeedMakerRecipe(guiHelper, ArtisanBlocks.SEED_MAKER),
-                new ArtisanJeiRecyclingMachineRecipe(guiHelper, ArtisanBlocks.RECYCLING_MACHINE),
-                new ArtisanJeiBaitMakerRecipe(guiHelper, ArtisanBlocks.BAIT_MAKER),
-                new ArtisanJeiOilMakerRecipe(guiHelper, ArtisanBlocks.OIL_MAKER),
-                new ArtisanJeiChargingRodRecipe(guiHelper, ArtisanBlocks.CHARGING_ROD),
-                new ArtisanJeiEspressoMachineRecipe(guiHelper, ArtisanBlocks.ESPRESSO_MACHINE),
                 new ArtisanJeiTapperRecipe(guiHelper, ArtisanBlocks.TAPPER),
                 new ArtisanJeiMushroomLogRecipe(guiHelper, ArtisanBlocks.MUSHROOM_LOG),
                 new ArtisanJeiHopperFuelRecipe(guiHelper, ArtisanBlocks.HOPPER)
@@ -63,73 +79,10 @@ public class ArtisanJeiPlugin implements IModPlugin
     {
         RecipeManager manager = Minecraft.getInstance().level.getRecipeManager();
 
-        registration.addRecipes(ArtisanJeiLoomRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.LOOM.get())
-                        .stream().map(ArtisanJeiLoomRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiCheesePressRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.CHEESE_PRESS.get())
-                        .stream().map(ArtisanJeiCheesePressRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiWineKegRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.WINE_KEG.get())
-                        .stream().map(ArtisanJeiWineKegRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiAgingCaskRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.AGING_CASK.get())
-                        .stream().map(ArtisanJeiAgingCaskRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiAncientCaskRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.ANCIENT_CASK.get())
-                        .stream().map(ArtisanJeiAncientCaskRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiCrystalariumRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.CRYSTALARIUM.get())
-                        .stream().map(ArtisanJeiCrystalariumRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiDeluxeWormFarmRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.DELUXE_WORM_FARM.get())
-                        .stream().map(ArtisanJeiDeluxeWormFarmRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiFishSmokerRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.FISH_SMOKER.get())
-                        .stream().map(ArtisanJeiFishSmokerRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiDehydratorRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.DEHYDRATOR.get())
-                        .stream().map(ArtisanJeiDehydratorRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiMayonnaiseMachineRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.MAYONNAISE_MACHINE.get())
-                        .stream().map(ArtisanJeiMayonnaiseMachineRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiPreservesJarRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.PRESERVES_JAR.get())
-                        .stream().map(ArtisanJeiPreservesJarRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiSeedMakerRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.SEED_MAKER.get())
-                        .stream().map(ArtisanJeiSeedMakerRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiRecyclingMachineRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.RECYCLING_MACHINE.get())
-                        .stream().map(ArtisanJeiRecyclingMachineRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiBaitMakerRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.BAIT_MAKER.get())
-                        .stream().map(ArtisanJeiBaitMakerRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiOilMakerRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.OIL_MAKER.get())
-                        .stream().map(ArtisanJeiOilMakerRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiChargingRodRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.CHARGING_ROD.get())
-                        .stream().map(ArtisanJeiChargingRodRecipe.Recipe::of).toList());
-
-        registration.addRecipes(ArtisanJeiEspressoMachineRecipe.TYPE,
-                manager.getAllRecipesFor(ArtisanRecipeTypes.ESPRESSO_MACHINE.get())
-                        .stream().map(ArtisanJeiEspressoMachineRecipe.Recipe::of).toList());
+        for (ArtisanJeiMachineRecipe machine : machines)
+            registration.addRecipes(machine.getRecipeType(),
+                    manager.getAllRecipesFor(machine.recipeType.get())
+                            .stream().map(ArtisanJeiMachineRecipe.Recipe::of).toList());
 
         registration.addRecipes(ArtisanJeiTapperRecipe.TYPE,
                 BuiltInRegistries.BLOCK.getDataMap(ArtisanDataMaps.TAPPER).entrySet()
@@ -143,39 +96,117 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipes(ArtisanJeiHopperFuelRecipe.TYPE,
                 BuiltInRegistries.ITEM.getDataMap(ArtisanDataMaps.HOPPER_FUEL).entrySet()
                         .stream().map(o -> ArtisanJeiHopperFuelRecipe.Recipe.of(o.getKey(), o.getValue())).toList());
+
+        registration.addIngredientInfo(ArtisanBlocks.HOPPER,
+                Component.translatable("jemi.info.hopper.range",
+                        ArtisanConfig.HOPPER_RANGE_Z.get() * 2 + 1, ArtisanConfig.HOPPER_RANGE_Y.get() * 2 + 1, ArtisanConfig.HOPPER_RANGE_X.get() * 2 + 1),
+                Component.translatable("jemi.info.hopper.charges"));
+
+        registration.addIngredientInfo(ArtisanBlocks.MINI_HOPPER,
+                Component.translatable("jemi.info.hopper.range",
+                        ArtisanConfig.MINI_HOPPER_RANGE_Z.get() * 2 + 1, ArtisanConfig.MINI_HOPPER_RANGE_Y.get() * 2 + 1, ArtisanConfig.MINI_HOPPER_RANGE_X.get() * 2 + 1),
+                Component.translatable("jemi.info.hopper.charges"));
+
+        registration.addIngredientInfo(ArtisanBlocks.MUSHROOM_LOG,
+                Component.translatable("jemi.info.mushroom_log.range",
+                        ArtisanConfig.MUSHROOM_LOG_RANGE_Z.get() * 2 + 1, ArtisanConfig.MUSHROOM_LOG_RANGE_Y.get() * 2 + 1, ArtisanConfig.MUSHROOM_LOG_RANGE_X.get() * 2 + 1),
+                Component.translatable("jemi.info.mushroom_log.chance"));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration)
     {
-        registration.addRecipeCatalyst(ArtisanBlocks.LOOM.asItem().getDefaultInstance(), ArtisanJeiLoomRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.CHEESE_PRESS.asItem().getDefaultInstance(), ArtisanJeiCheesePressRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.WINE_KEG.asItem().getDefaultInstance(), ArtisanJeiWineKegRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.AGING_CASK.asItem().getDefaultInstance(), ArtisanJeiAgingCaskRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.ANCIENT_CASK.asItem().getDefaultInstance(), ArtisanJeiAncientCaskRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.CRYSTALARIUM.asItem().getDefaultInstance(), ArtisanJeiCrystalariumRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.DELUXE_WORM_FARM.asItem().getDefaultInstance(), ArtisanJeiDeluxeWormFarmRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.FISH_SMOKER.asItem().getDefaultInstance(), ArtisanJeiFishSmokerRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.DEHYDRATOR.asItem().getDefaultInstance(), ArtisanJeiDehydratorRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.MAYONNAISE_MACHINE.asItem().getDefaultInstance(), ArtisanJeiMayonnaiseMachineRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.PRESERVES_JAR.asItem().getDefaultInstance(), ArtisanJeiPreservesJarRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.SEED_MAKER.asItem().getDefaultInstance(), ArtisanJeiSeedMakerRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.RECYCLING_MACHINE.asItem().getDefaultInstance(), ArtisanJeiRecyclingMachineRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.BAIT_MAKER.asItem().getDefaultInstance(), ArtisanJeiBaitMakerRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.OIL_MAKER.asItem().getDefaultInstance(), ArtisanJeiOilMakerRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.CHARGING_ROD.asItem().getDefaultInstance(), ArtisanJeiChargingRodRecipe.TYPE);
-        registration.addRecipeCatalyst(ArtisanBlocks.ESPRESSO_MACHINE.asItem().getDefaultInstance(), ArtisanJeiEspressoMachineRecipe.TYPE);
+        for (ArtisanJeiMachineRecipe machine : machines)
+            registration.addRecipeCatalyst(machine.block.asItem().getDefaultInstance(), machine.getRecipeType());
+
         registration.addRecipeCatalyst(ArtisanBlocks.TAPPER.asItem().getDefaultInstance(), ArtisanJeiTapperRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.MUSHROOM_LOG.asItem().getDefaultInstance(), ArtisanJeiMushroomLogRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.HOPPER.asItem().getDefaultInstance(), ArtisanJeiHopperFuelRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.MINI_HOPPER.asItem().getDefaultInstance(), ArtisanJeiHopperFuelRecipe.TYPE);
     }
 
-
     @Override
     public ResourceLocation getPluginUid()
     {
         return Artisan.rl("jei_plugin");
+    }
+
+    public static MutableComponent processingTime(int processing)
+    {
+        int days = processing / 24;
+        int hours = processing % 24;
+
+        if (days > 0)
+        {
+            if (hours != 0)
+                return Component.translatable("jemi.processing_time.days_hours", days, hours);
+
+            return Component.translatable(days == 1 ? "jemi.processing_time.day" : "jemi.processing_time.days", days);
+        }
+
+        return Component.translatable(hours == 1 ? "jemi.processing_time.hour" : "jemi.processing_time.hours", hours);
+    }
+
+    public static void drawProcessingTime(GuiGraphics g, int processing, int x, int y)
+    {
+        Font font = Minecraft.getInstance().font;
+
+        ScreenUtils.text(g, font, processingTime(processing), x, y, 0xffffffff, true);
+
+        ScreenUtils.item(g, Items.CLOCK.getDefaultInstance(), x - 20, y + font.lineHeight / 2 - 8);
+    }
+
+    public static IDrawable upgradeOverlay(List<Ingredient> upgrades)
+    {
+        return new IDrawable()
+        {
+            @Override
+            public int getWidth()
+            {
+                return 16;
+            }
+
+            @Override
+            public int getHeight()
+            {
+                return 16;
+            }
+
+            @Override
+            public void draw(GuiGraphics g, int x, int y)
+            {
+                if (upgrades.isEmpty())
+                    return;
+
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 300);
+                ScreenUtils.text(g, Minecraft.getInstance().font, Component.literal("+"), x + 12, y - 1, 0xff55ff55, true);
+                g.pose().popPose();
+            }
+        };
+    }
+
+    public static void addUpgradeTooltip(ITooltipBuilder tooltip, List<Ingredient> upgrades)
+    {
+        if (upgrades.isEmpty())
+            return;
+
+        tooltip.add(Component.translatable("jemi.required_upgrades").withStyle(ChatFormatting.GOLD));
+
+        for (Ingredient ingredient : upgrades)
+        {
+            MutableComponent comp = Component.literal("- ");
+            ItemStack[] items = ingredient.getItems();
+
+            for (int i = 0; i < items.length; i++)
+            {
+                if (i > 0)
+                    comp.append(Component.translatable("jemi.required_upgrades.or"));
+                comp.append(items[i].getHoverName());
+            }
+
+            tooltip.add(comp.withStyle(ChatFormatting.GRAY));
+        }
     }
 
     public static List<ChancedStack> condenseOutputs(List<ChancedStack> outputs)

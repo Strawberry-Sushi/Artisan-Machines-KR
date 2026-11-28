@@ -16,6 +16,11 @@ public class ArtisanConfig
             .translation("artisan_machines.configuration.bob_upgrade")
             .defineInRange("bob_upgrade", 0.4d, 0d, 99d);
 
+    public static final ModConfigSpec.BooleanValue RENDER_HARVESTABLE_INDICATOR = BUILDER_CLIENT
+            .comment("Renders an exclamation mark above harvestable machines")
+            .translation("artisan_machines.configuration.render_harvestable_indicator")
+            .define("render_harvestable_indicator", true);
+
     static final ModConfigSpec SPEC = BUILDER_CLIENT.build();
 
 

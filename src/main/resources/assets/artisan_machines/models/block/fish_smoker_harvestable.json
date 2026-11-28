@@ -5,8 +5,8 @@
 	"render_type": "minecraft:cutout",
 	"texture_size": [64, 64],
 	"textures": {
-		"particle": "artisan_machines:block/fish_smoker_harvestable",
-		"machine": "artisan_machines:block/fish_smoker_particle"
+		"machine": "artisan_machines:block/fish_smoker_harvestable",
+		"particle": "artisan_machines:block/fish_smoker_particle"
 	},
 	"elements": [
 		{

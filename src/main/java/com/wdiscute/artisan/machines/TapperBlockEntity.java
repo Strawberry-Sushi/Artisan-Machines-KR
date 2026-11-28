@@ -38,7 +38,8 @@ public class TapperBlockEntity extends AbstractMachineBlockEntity
     {
         BlockPos bp = worldPosition.relative(getBlockState().getValue(AbstractMachineBlock.FACING).getOpposite());
         Utils.Duo<Integer, List<ChancedStack>> duo = ArtisanDataMaps.getTapper(level.getBlockState(bp));
-        if (duo == null) return;
+        if (duo == null)
+            return;
 
         recipeResult = duo.second();
         hoursRemaining = duo.first() + 1;

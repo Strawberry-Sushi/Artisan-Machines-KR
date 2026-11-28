@@ -1,0 +1,44 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"texture_size": [64, 64],
+	"textures": {
+		"machine": "artisan_machines:block/fish_smoker_working",
+		"particle": "artisan_machines:block/fish_smoker_particle"
+	},
+	"elements": [
+		{
+			"from": [1, 0, 4],
+			"to": [15, 12, 12],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [8, -2, 8]
+			},
+			"faces": {
+				"north": {
+					"uv": [0, 0, 3.5, 3],
+					"texture": "#machine"
+				},
+				"east": {
+					"uv": [7, 0, 9, 3],
+					"texture": "#machine"
+				},
+				"south": {
+					"uv": [3.5, 0, 7, 3],
+					"texture": "#machine"
+				},
+				"west": {
+					"uv": [7, 0, 9, 3],
+					"texture": "#machine"
+				},
+				"up": {
+					"uv": [0, 7, 3.5, 9],
+					"texture": "#machine"
+				}
+			}
+		}
+	]
+}

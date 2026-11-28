@@ -52,10 +52,12 @@ public class TapperBlock extends AbstractMachineBlock
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context)
     {
         Direction direction = context.getClickedFace();
-        if (direction.getAxis().isVertical()) return null;
+        if (direction.getAxis().isVertical())
+            return null;
 
         BlockState bs = this.defaultBlockState().setValue(FACING, direction);
-        if (!bs.canSurvive(context.getLevel(), context.getClickedPos())) return null;
+        if (!bs.canSurvive(context.getLevel(), context.getClickedPos()))
+            return null;
 
         return bs;
     }

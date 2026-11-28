@@ -204,6 +204,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 ),
                 DehydratorRecipe::new,
                 8,
+                List.of(Ingredient.of(ArtisanItems.CORDYCEP)),
                 Ingredient.of(ItemTags.VILLAGER_PLANTABLE_SEEDS),
                 Ingredient.of(ItemTags.VILLAGER_PLANTABLE_SEEDS),
                 Ingredient.of(ItemTags.VILLAGER_PLANTABLE_SEEDS),

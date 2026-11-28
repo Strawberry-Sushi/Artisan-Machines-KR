@@ -290,6 +290,11 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
 
     }
 
+    public Vec3 getExclamationOffset(BlockState state)
+    {
+        return Vec3.ZERO;
+    }
+
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context)
     {

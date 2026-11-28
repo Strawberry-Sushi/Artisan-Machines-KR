@@ -1,6 +1,8 @@
 package com.wdiscute.artisan.machines;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.wdiscute.artisan.ArtisanConfig;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -16,6 +18,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.RenderTypeHelper;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
@@ -26,6 +30,30 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
     public MachineBlockRenderer(BlockEntityRendererProvider.Context context)
     {
         blockRenderer = context.getBlockRenderDispatcher();
+    }
+
+    private static void box(VertexConsumer vc, PoseStack.Pose pose, float x0, float y0, float z0, float x1, float y1, float z1)
+    {
+        quad(vc, pose, 1f, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
+        quad(vc, pose, 0.5f, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1);
+        quad(vc, pose, 0.8f, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0);
+        quad(vc, pose, 0.8f, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
+        quad(vc, pose, 0.65f, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
+        quad(vc, pose, 0.65f, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1);
+    }
+
+    private static void quad(VertexConsumer vc, PoseStack.Pose pose, float shade,
+                             float ax, float ay, float az, float bx, float by, float bz,
+                             float cx, float cy, float cz, float dx, float dy, float dz)
+    {
+        float r = 0.33f * shade;
+        float g = shade;
+        float b = 0.33f * shade;
+
+        vc.addVertex(pose, ax, ay, az).setColor(r, g, b, 1f);
+        vc.addVertex(pose, bx, by, bz).setColor(r, g, b, 1f);
+        vc.addVertex(pose, cx, cy, cz).setColor(r, g, b, 1f);
+        vc.addVertex(pose, dx, dy, dz).setColor(r, g, b, 1f);
     }
 
     public static float[] squish(BlockPos pos, float partialTick, boolean upgraded)
@@ -40,6 +68,13 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
     }
 
     @Override
+    public AABB getRenderBoundingBox(AbstractMachineBlockEntity blockEntity)
+    {
+        BlockPos pos = blockEntity.getBlockPos();
+        return new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 3, pos.getZ() + 1);
+    }
+
+    @Override
     public void render(AbstractMachineBlockEntity blockEntity, float partialTick, PoseStack poseStack,
                        MultiBufferSource bufferSource, int packedLight, int packedOverlay)
     {
@@ -49,10 +84,33 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
         if (level == null || state.isAir())
             return;
 
+        BlockPos pos = blockEntity.getBlockPos();
+
+        if (state.getOptionalValue(AbstractMachineBlock.STATE).orElse(AbstractMachineBlock.State.IDLE).equals(AbstractMachineBlock.State.HARVESTABLE))
+        {
+            if (!ArtisanConfig.RENDER_HARVESTABLE_INDICATOR.get())
+                return;
+
+            float time = Minecraft.getInstance().gui.getGuiTicks() + partialTick + pos.getX() + pos.getZ();
+            Vec3 offset = state.getBlock() instanceof AbstractMachineBlock amb ? amb.getExclamationOffset(state) : Vec3.ZERO;
+
+            poseStack.pushPose();
+            poseStack.translate(0.5 + offset.x, 1.1 + offset.y + Mth.sin(time * 0.1f) * 0.05, 0.5 + offset.z);
+            poseStack.mulPose(Axis.YP.rotationDegrees(time * 2));
+            poseStack.scale(1 / 16f, 1 / 16f, 1 / 16f);
+
+            VertexConsumer vc = bufferSource.getBuffer(RenderType.debugQuads());
+            PoseStack.Pose pose = poseStack.last();
+            box(vc, pose, -1, 0, -1, 1, 2, 1);
+            box(vc, pose, -1, 3, -1, 1, 10, 1);
+
+            poseStack.popPose();
+            return;
+        }
+
         if (!blockEntity.isWorking())
             return;
 
-        BlockPos pos = blockEntity.getBlockPos();
         poseStack.pushPose();
 
         //very squishy machine
@@ -61,7 +119,21 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
         poseStack.scale(a[0], a[1], a[0]);
         poseStack.translate(-0.5, 0, -0.5);
 
-        RandomSource random = RandomSource.create(state.getSeed(pos));
+        tesselate(level, state, pos.above(), state.getSeed(pos), poseStack, bufferSource);
+
+        BlockState above = level.getBlockState(pos.above());
+        if (AbstractTallMachineBlock.isUpper(above))
+        {
+            poseStack.translate(0, 1, 0);
+            tesselate(level, above, pos.above(2), state.getSeed(pos), poseStack, bufferSource);
+        }
+
+        poseStack.popPose();
+    }
+
+    private void tesselate(Level level, BlockState state, BlockPos pos, long seed, PoseStack poseStack, MultiBufferSource bufferSource)
+    {
+        RandomSource random = RandomSource.create(seed);
         BakedModel model = blockRenderer.getBlockModel(state);
 
         for (RenderType renderType : model.getRenderTypes(state, random, ModelData.EMPTY))
@@ -70,17 +142,15 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
                     level,
                     model,
                     state,
-                    pos.above(),
+                    pos,
                     poseStack,
                     bufferSource.getBuffer(RenderTypeHelper.getMovingBlockRenderType(renderType)),
                     true,
                     random,
-                    state.getSeed(pos),
+                    seed,
                     OverlayTexture.NO_OVERLAY,
                     ModelData.EMPTY,
                     renderType);
         }
-
-        poseStack.popPose();
     }
 }

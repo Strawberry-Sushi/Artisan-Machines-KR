@@ -78,7 +78,8 @@ public class MushroomLogBlockEntity extends AbstractMachineBlockEntity
         {
             BlockState bs = level.getBlockState(bp);
             Utils.Trio<MaybeStack, Float, Integer> trio = ArtisanDataMaps.getMushroomLog(bs);
-            if (trio == null) continue;
+            if (trio == null)
+                continue;
 
             counts.merge(bs.getBlock(), 1, Integer::sum);
             data.put(bs.getBlock(), trio);
