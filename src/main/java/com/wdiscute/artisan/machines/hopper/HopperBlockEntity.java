@@ -11,6 +11,7 @@ import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.utils.TickableBlockEntity;
 import com.wdiscute.utils.ValueHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -25,6 +26,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
@@ -74,9 +76,101 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
         }
     };
 
+    IItemHandler inputHandler = insertOnly(input);
+    IItemHandler fuelHandler = insertOnly(fuel);
+
+    IItemHandler outputHandler = new IItemHandler()
+    {
+        @Override
+        public int getSlots()
+        {
+            return inventory.getSlots();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot)
+        {
+            return inventory.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate)
+        {
+            return stack;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate)
+        {
+            return inventory.extractItem(slot, amount, simulate);
+        }
+
+        @Override
+        public int getSlotLimit(int slot)
+        {
+            return inventory.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack)
+        {
+            return false;
+        }
+    };
+
     public HopperBlockEntity(BlockPos blockPos, BlockState blockState)
     {
         super(ArtisanBlockEntities.HOPPER.get(), blockPos, blockState);
+    }
+
+    private static IItemHandler insertOnly(ItemStackHandler handler)
+    {
+        return new IItemHandler()
+        {
+            @Override
+            public int getSlots()
+            {
+                return handler.getSlots();
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot)
+            {
+                return handler.getStackInSlot(slot);
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate)
+            {
+                return handler.insertItem(slot, stack, simulate);
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate)
+            {
+                return ItemStack.EMPTY;
+            }
+
+            @Override
+            public int getSlotLimit(int slot)
+            {
+                return handler.getSlotLimit(slot);
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack)
+            {
+                return handler.isItemValid(slot, stack);
+            }
+        };
+    }
+
+    public @Nullable IItemHandler getItemHandler(@Nullable Direction side)
+    {
+        if (side == null) return null;
+        if (side == Direction.UP) return inputHandler;
+        if (side == Direction.DOWN) return outputHandler;
+        return fuelHandler;
     }
 
     @Override
@@ -125,7 +219,7 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
             if (adbe.tryStartRecipe(stack, stacks, true))
             {
                 level.playSound(null, bp, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
-                useCharge();
+                useCharge(adbe);
                 return;
             }
         }
@@ -139,7 +233,7 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
         for (ItemStack stack : adbe.harvest(upgrades, results))
             ItemHandlerHelper.insertItemStacked(inventory, stack, false);
 
-        useCharge();
+        useCharge(adbe);
     }
 
     private boolean hasCharge()
@@ -147,8 +241,10 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
         return charges > 0 || ArtisanDataMaps.getHopperCharges(fuel.getStackInSlot(0)) > 0;
     }
 
-    private void useCharge()
+    private void useCharge(AbstractMachineBlockEntity adbe)
     {
+        if (upgrades.stream().anyMatch(o -> !o.shouldConsumeHopperFuel(this, adbe))) return;
+
         if (charges <= 0)
         {
             charges = ArtisanDataMaps.getHopperCharges(fuel.getStackInSlot(0));
