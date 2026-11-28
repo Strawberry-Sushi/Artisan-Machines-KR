@@ -36,6 +36,7 @@ public interface ArtisanBlockEntities
     DeferredHolder<BlockEntityType<?>, BlockEntityType<ChargingRodBlockEntity>>       CHARGING_ROD = register("charging_rod", ArtisanBlocks.CHARGING_ROD, ChargingRodBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<EspressoMachineBlockEntity>>   ESPRESSO_MACHINE = register("espresso_machine", ArtisanBlocks.ESPRESSO_MACHINE, EspressoMachineBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<TapperBlockEntity>>            TAPPER = register("tapper", ArtisanBlocks.TAPPER, TapperBlockEntity::new);
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<MushroomLogBlockEntity>>       MUSHROOM_LOG = register("mushroom_log", ArtisanBlocks.MUSHROOM_LOG, MushroomLogBlockEntity::new);
 
     DeferredHolder<BlockEntityType<?>, BlockEntityType<HopperBlockEntity>>            HOPPER = register("hopper", ArtisanBlocks.HOPPER, HopperBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<MiniHopperBlockEntity>>        MINI_HOPPER = register("mini_hopper", ArtisanBlocks.MINI_HOPPER, MiniHopperBlockEntity::new);

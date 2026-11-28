@@ -103,11 +103,11 @@ public class ArtisanJeiAncientCaskRecipe extends AbstractRecipeCategory<ArtisanJ
             if (hours != 0)
                 comp = Component.translatable("jemi.processing_time.days_hours", days, hours);
             else
-                comp = Component.translatable("jemi.processing_time.days", days);
+                comp = Component.translatable(days == 1 ? "jemi.processing_time.day" : "jemi.processing_time.days", days);
         }
         else
         {
-            comp = Component.translatable("jemi.processing_time.hours", hours);
+            comp = Component.translatable(hours == 1 ? "jemi.processing_time.hour" : "jemi.processing_time.hours", hours);
         }
 
         ScreenUtils.text(g, font, comp, x, y, 0xffffffff, true);

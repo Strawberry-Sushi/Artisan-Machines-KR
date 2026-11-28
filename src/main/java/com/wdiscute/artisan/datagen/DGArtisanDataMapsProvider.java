@@ -190,5 +190,26 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                         new ChancedStack(new MaybeStack(Items.SUGAR)),
                         new ChancedStack(new MaybeStack(Items.SUGAR), 0.5f))), false);
 
+
+        var mushroomLog = this.builder(ArtisanDataMaps.MUSHROOM_LOG);
+
+        mushroomLog.add(Blocks.OAK_LEAVES.builtInRegistryHolder(),
+                new Utils.Trio<>(new MaybeStack(Items.BROWN_MUSHROOM.getDefaultInstance().copyWithCount(2)), 0.1f, 1), false);
+
+        mushroomLog.add(Blocks.BIRCH_LEAVES.builtInRegistryHolder(),
+                new Utils.Trio<>(new MaybeStack(Items.RED_MUSHROOM.getDefaultInstance().copyWithCount(2)), 0.1f, 2), false);
+
+        mushroomLog.add(Blocks.JUNGLE_LEAVES.builtInRegistryHolder(),
+                new Utils.Trio<>(new MaybeStack(Items.BAMBOO.getDefaultInstance().copyWithCount(3)), 0.08f, 3), false);
+
+        mushroomLog.add(Blocks.AZALEA_LEAVES.builtInRegistryHolder(),
+                new Utils.Trio<>(new MaybeStack(Items.GLOW_BERRIES.getDefaultInstance().copyWithCount(3)), 0.06f, 4), false);
+
+        mushroomLog.add(Blocks.NETHER_WART_BLOCK.builtInRegistryHolder(),
+                new Utils.Trio<>(new MaybeStack(Items.CRIMSON_FUNGUS.getDefaultInstance()), 0.12f, 5), false);
+
+        mushroomLog.add(Blocks.WARPED_WART_BLOCK.builtInRegistryHolder(),
+                new Utils.Trio<>(new MaybeStack(Items.WARPED_FUNGUS.getDefaultInstance()), 0.12f, 6), false);
+
     }
 }

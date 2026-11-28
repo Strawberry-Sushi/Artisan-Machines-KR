@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +52,9 @@ public class ArtisanJeiPlugin implements IModPlugin
                 new ArtisanJeiOilMakerRecipe(guiHelper, ArtisanBlocks.OIL_MAKER),
                 new ArtisanJeiChargingRodRecipe(guiHelper, ArtisanBlocks.CHARGING_ROD),
                 new ArtisanJeiEspressoMachineRecipe(guiHelper, ArtisanBlocks.ESPRESSO_MACHINE),
-                new ArtisanJeiTapperRecipe(guiHelper, ArtisanBlocks.TAPPER)
+                new ArtisanJeiTapperRecipe(guiHelper, ArtisanBlocks.TAPPER),
+                new ArtisanJeiMushroomLogRecipe(guiHelper, ArtisanBlocks.MUSHROOM_LOG),
+                new ArtisanJeiHopperFuelRecipe(guiHelper, ArtisanBlocks.HOPPER)
         );
     }
 
@@ -131,6 +134,15 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipes(ArtisanJeiTapperRecipe.TYPE,
                 BuiltInRegistries.BLOCK.getDataMap(ArtisanDataMaps.TAPPER).entrySet()
                         .stream().map(o -> ArtisanJeiTapperRecipe.Recipe.of(o.getKey(), o.getValue())).toList());
+
+        registration.addRecipes(ArtisanJeiMushroomLogRecipe.TYPE,
+                BuiltInRegistries.BLOCK.getDataMap(ArtisanDataMaps.MUSHROOM_LOG).entrySet()
+                        .stream().map(o -> ArtisanJeiMushroomLogRecipe.Recipe.of(o.getKey(), o.getValue()))
+                        .sorted(Comparator.comparingInt(ArtisanJeiMushroomLogRecipe.Recipe::priority).reversed()).toList());
+
+        registration.addRecipes(ArtisanJeiHopperFuelRecipe.TYPE,
+                BuiltInRegistries.ITEM.getDataMap(ArtisanDataMaps.HOPPER_FUEL).entrySet()
+                        .stream().map(o -> ArtisanJeiHopperFuelRecipe.Recipe.of(o.getKey(), o.getValue())).toList());
     }
 
     @Override
@@ -154,6 +166,9 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipeCatalyst(ArtisanBlocks.CHARGING_ROD.asItem().getDefaultInstance(), ArtisanJeiChargingRodRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.ESPRESSO_MACHINE.asItem().getDefaultInstance(), ArtisanJeiEspressoMachineRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.TAPPER.asItem().getDefaultInstance(), ArtisanJeiTapperRecipe.TYPE);
+        registration.addRecipeCatalyst(ArtisanBlocks.MUSHROOM_LOG.asItem().getDefaultInstance(), ArtisanJeiMushroomLogRecipe.TYPE);
+        registration.addRecipeCatalyst(ArtisanBlocks.HOPPER.asItem().getDefaultInstance(), ArtisanJeiHopperFuelRecipe.TYPE);
+        registration.addRecipeCatalyst(ArtisanBlocks.MINI_HOPPER.asItem().getDefaultInstance(), ArtisanJeiHopperFuelRecipe.TYPE);
     }
 
 

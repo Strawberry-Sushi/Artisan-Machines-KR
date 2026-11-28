@@ -1,0 +1,50 @@
+{
+  "values": {
+    "minecraft:azalea_leaves": {
+      "chance": 0.06,
+      "priority": 4,
+      "result": {
+        "count": 3,
+        "identifier": "minecraft:glow_berries"
+      }
+    },
+    "minecraft:birch_leaves": {
+      "chance": 0.1,
+      "priority": 2,
+      "result": {
+        "count": 2,
+        "identifier": "minecraft:red_mushroom"
+      }
+    },
+    "minecraft:jungle_leaves": {
+      "chance": 0.08,
+      "priority": 3,
+      "result": {
+        "count": 3,
+        "identifier": "minecraft:bamboo"
+      }
+    },
+    "minecraft:nether_wart_block": {
+      "chance": 0.12,
+      "priority": 5,
+      "result": {
+        "identifier": "minecraft:crimson_fungus"
+      }
+    },
+    "minecraft:oak_leaves": {
+      "chance": 0.1,
+      "priority": 1,
+      "result": {
+        "count": 2,
+        "identifier": "minecraft:brown_mushroom"
+      }
+    },
+    "minecraft:warped_wart_block": {
+      "chance": 0.12,
+      "priority": 6,
+      "result": {
+        "identifier": "minecraft:warped_fungus"
+      }
+    }
+  }
+}

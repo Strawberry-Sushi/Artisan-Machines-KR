@@ -7,6 +7,7 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.artisan.upgrades.MachineSettings;
 import com.wdiscute.artisan.upgrades.MachineUpgrade;
+import com.wdiscute.utils.MaybeStack;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -44,6 +45,10 @@ public interface ArtisanDataMaps
             Artisan.rl("tapper"), Registries.BLOCK, Utils.Duo.codec(Codec.INT, "processing_hours", ChancedStack.LIST_CODEC, "result")
     ).synced(Utils.Duo.codec(Codec.INT, "processing_hours", ChancedStack.LIST_CODEC, "result"), true).build();
 
+    DataMapType<Block, Utils.Trio<MaybeStack, Float, Integer>> MUSHROOM_LOG = DataMapType.builder(
+            Artisan.rl("mushroom_log"), Registries.BLOCK, Utils.Trio.codec(MaybeStack.CODEC, "result", Codec.FLOAT, "chance", Codec.INT, "priority")
+    ).synced(Utils.Trio.codec(MaybeStack.CODEC, "result", Codec.FLOAT, "chance", Codec.INT, "priority"), true).build();
+
     static MachineUpgrade getOrDefault(ItemStack stack)
     {
         MachineUpgrade data = stack.getItemHolder().getData(ARTISAN_UPGRADES);
@@ -68,6 +73,11 @@ public interface ArtisanDataMaps
     static @Nullable Utils.Duo<Integer, List<ChancedStack>> getTapper(BlockState bs)
     {
         return bs.getBlockHolder().getData(TAPPER);
+    }
+
+    static @Nullable Utils.Trio<MaybeStack, Float, Integer> getMushroomLog(BlockState bs)
+    {
+        return bs.getBlockHolder().getData(MUSHROOM_LOG);
     }
 
 

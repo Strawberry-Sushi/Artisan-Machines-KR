@@ -56,6 +56,26 @@ public class ArtisanConfig
             .translation("artisan_machines.configuration.mini_hopper_range_z")
             .defineInRange("mini_hopper_range_z", 2, 0, 32);
 
+    public static final ModConfigSpec.IntValue MUSHROOM_LOG_HOURS = BUILDER_SERVER
+            .comment("How many hours the mushroom log waits between each attempt at growing mushrooms")
+            .translation("artisan_machines.configuration.mushroom_log_hours")
+            .defineInRange("mushroom_log_hours", 24, 1, 9999);
+
+    public static final ModConfigSpec.IntValue MUSHROOM_LOG_RANGE_X = BUILDER_SERVER
+            .comment("How many blocks the mushroom log scans on the X axis in each direction")
+            .translation("artisan_machines.configuration.mushroom_log_range_x")
+            .defineInRange("mushroom_log_range_x", 3, 0, 32);
+
+    public static final ModConfigSpec.IntValue MUSHROOM_LOG_RANGE_Y = BUILDER_SERVER
+            .comment("How many blocks the mushroom log scans on the Y axis in each direction")
+            .translation("artisan_machines.configuration.mushroom_log_range_y")
+            .defineInRange("mushroom_log_range_y", 1, 0, 32);
+
+    public static final ModConfigSpec.IntValue MUSHROOM_LOG_RANGE_Z = BUILDER_SERVER
+            .comment("How many blocks the mushroom log scans on the Z axis in each direction")
+            .translation("artisan_machines.configuration.mushroom_log_range_z")
+            .defineInRange("mushroom_log_range_z", 3, 0, 32);
+
     static final ModConfigSpec SPEC_SERVER = BUILDER_SERVER.build();
 
 }

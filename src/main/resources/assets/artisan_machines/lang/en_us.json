@@ -3,9 +3,15 @@
   "creativetab.artisan_machines.artisan_machines.machines": "Machines",
   "creativetab.artisan_machines.artisan_machines.upgrades": "Upgrades",
 
+  "jemi.processing_time.hour" : "%s hour",
   "jemi.processing_time.hours" : "%s hours",
+  "jemi.processing_time.day" : "%s day",
   "jemi.processing_time.days" : "%s days",
   "jemi.processing_time.days_hours" : "%sd, %sh",
+  "jemi.mushroom_log.chance" : "%s%% per block",
+  "jemi.mushroom_log.priority" : "Priority %s",
+  "jemi.hopper_fuel.charge" : "%s charge",
+  "jemi.hopper_fuel.charges" : "%s charges",
 
   "emi.category.artisan.loom" : "Looming",
   "emi.category.artisan.aging_cask" : "Aginging Casking",
@@ -25,6 +31,8 @@
   "emi.category.artisan.charging_rod" : "Rod Charging",
   "emi.category.artisan.espresso_machine" : "Espresso Making",
   "emi.category.artisan.tapper" : "Tapping",
+  "emi.category.artisan.mushroom_log" : "Mushroom Growing",
+  "emi.category.artisan.hopper_fuel" : "Hopper Fuel",
 
   "artisan_machines.configuration.bob" : "Machine Bob Multiplier",
   "artisan_machines.configuration.bob_upgrade" : "Upgraded Machine Bob Multiplier",
@@ -35,8 +43,13 @@
   "artisan_machines.configuration.mini_hopper_range_x" : "Mini Artisan Hopper Range X",
   "artisan_machines.configuration.mini_hopper_range_y" : "Mini Artisan Hopper Range Y",
   "artisan_machines.configuration.mini_hopper_range_z" : "Mini Artisan Hopper Range Z",
+  "artisan_machines.configuration.mushroom_log_hours" : "Mushroom Log Hours",
+  "artisan_machines.configuration.mushroom_log_range_x" : "Mushroom Log Range X",
+  "artisan_machines.configuration.mushroom_log_range_y" : "Mushroom Log Range Y",
+  "artisan_machines.configuration.mushroom_log_range_z" : "Mushroom Log Range Z",
 
   "block.artisan_machines.machine.currently_making": "Currently Making: %s %s",
+  "block.artisan_machines.mushroom_log.time_left": "%s left",
 
   "block.artisan_machines.loom": "Loom",
   "block.artisan_machines.hopper": "Artisan Hopper",
@@ -58,6 +71,7 @@
   "block.artisan_machines.charging_rod": "Charging Rod",
   "block.artisan_machines.espresso_machine": "Espresso Machine",
   "block.artisan_machines.tapper": "Tapper",
+  "block.artisan_machines.mushroom_log": "Mushroom Log",
 
   "item.artisan_machines.stone_hand" : "Stone Hand",
   "item.artisan_machines.tiny_gnome" : "Tiny Gnome",
