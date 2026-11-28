@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
+import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -78,5 +79,10 @@ public abstract class AbstractUpgrade
     public void onRecipeStarted(@Nullable AbstractArtisanRecipe recipe, AbstractMachineBlockEntity machine)
     {
 
+    }
+
+    public boolean shouldConsumeHopperFuel(HopperBlockEntity hopper, AbstractMachineBlockEntity machine)
+    {
+        return true;
     }
 }

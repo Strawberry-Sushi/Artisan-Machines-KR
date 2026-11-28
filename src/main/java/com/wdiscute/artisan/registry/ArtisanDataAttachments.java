@@ -16,7 +16,7 @@ public interface ArtisanDataAttachments
             NeoForgeRegistries.ATTACHMENT_TYPES, Artisan.MOD_ID);
 
     Supplier<AttachmentType<List<AbstractUpgrade>>> UPGRADES = ATTACHMENT_TYPES.register(
-            "timeless_hearts", () -> AttachmentType.builder(() -> List.<AbstractUpgrade>of())
+            "upgrades", () -> AttachmentType.builder(() -> List.<AbstractUpgrade>of())
                     .serialize(AbstractUpgrade.CODEC.listOf())
                     .copyOnDeath()
                     .build()

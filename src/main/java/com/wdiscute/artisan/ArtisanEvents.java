@@ -1,8 +1,12 @@
 package com.wdiscute.artisan;
 
+import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
+import com.wdiscute.artisan.registry.ArtisanBlockEntities;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
@@ -21,5 +25,11 @@ public class ArtisanEvents
         event.register(ArtisanDataMaps.ARTISAN_UPGRADES);
         event.register(ArtisanDataMaps.MACHINE_SETTINGS);
         event.register(ArtisanDataMaps.HOPPER_FUEL);
+    }
+
+    @SubscribeEvent
+    public static void registerCapabilities(RegisterCapabilitiesEvent event)
+    {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ArtisanBlockEntities.HOPPER.get(), HopperBlockEntity::getItemHandler);
     }
 }
