@@ -17,7 +17,7 @@ public interface ArtisanDataAttachments
 
     Supplier<AttachmentType<List<AbstractUpgrade>>> UPGRADES = ATTACHMENT_TYPES.register(
             "timeless_hearts", () -> AttachmentType.builder(() -> List.<AbstractUpgrade>of())
-                    .serialize(AbstractUpgrade.UPGRADE_CODEC.listOf())
+                    .serialize(AbstractUpgrade.CODEC.listOf())
                     .copyOnDeath()
                     .build()
     );

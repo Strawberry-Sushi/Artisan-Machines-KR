@@ -2,15 +2,16 @@ package com.wdiscute.artisan.registry;
 
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.*;
-import com.wdiscute.artisan.recipe.OilMakerRecipe;
+import com.wdiscute.artisan.machines.hopper.HopperBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import java.util.function.Supplier;
+import java.util.function.Function;
 
 public interface ArtisanBlocks
 {
@@ -33,10 +34,11 @@ public interface ArtisanBlocks
     DeferredBlock<Block> OIL_MAKER = register("oil_maker", OilMakerBlock::new);
     DeferredBlock<Block> CHARGING_ROD = register("charging_rod", ChargingRodBlock::new);
 
+    DeferredBlock<Block> HOPPER = register("hopper", HopperBlock::new);
 
-    private static <T extends Block> DeferredBlock<T> register(String name, Supplier<T> block)
+    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, ? extends T> block)
     {
-        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
+        DeferredBlock<T> toReturn = BLOCKS.registerBlock(name, block);
         ArtisanItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
         return toReturn;
     }

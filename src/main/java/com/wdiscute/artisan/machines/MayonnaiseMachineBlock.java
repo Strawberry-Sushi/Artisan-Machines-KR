@@ -13,9 +13,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class MayonnaiseMachineBlock extends AbstractMachineBlock
 {
-    public MayonnaiseMachineBlock()
+    public MayonnaiseMachineBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
         );
     }

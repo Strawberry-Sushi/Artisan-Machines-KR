@@ -31,6 +31,7 @@
   "block.artisan_machines.machine.currently_making": "Currently Making: %s %s",
 
   "block.artisan_machines.loom": "Loom",
+  "block.artisan_machines.hopper": "Hopper",
   "block.artisan_machines.cheese_press": "Cheese Press",
   "block.artisan_machines.wine_keg": "Wine Keg",
   "block.artisan_machines.aging_cask": "Aging Cask",

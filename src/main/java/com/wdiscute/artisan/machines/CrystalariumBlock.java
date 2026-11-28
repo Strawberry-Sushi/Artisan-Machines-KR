@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class CrystalariumBlock extends AbstractMachineBlock
 {
-    public CrystalariumBlock()
+    public CrystalariumBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.AMETHYST)
         );

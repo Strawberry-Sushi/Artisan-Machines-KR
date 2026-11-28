@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class PreservesJarBlock extends AbstractMachineBlock
 {
-    public PreservesJarBlock()
+    public PreservesJarBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.WOOD)
         );

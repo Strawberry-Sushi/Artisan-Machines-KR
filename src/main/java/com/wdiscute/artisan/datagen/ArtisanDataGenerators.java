@@ -60,8 +60,8 @@ public class ArtisanDataGenerators
         //gen.addProvider(event.includeServer(), new DGSCLootModifiers(output, lookupProvider));
 
         //loot table
-        //gen.addProvider(event.includeServer(), new LootTableProvider(output, Collections.emptySet(),
-        //        List.of(new LootTableProvider.SubProviderEntry(DGSCBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
+        gen.addProvider(event.includeServer(), new LootTableProvider(output, Collections.emptySet(),
+                List.of(new LootTableProvider.SubProviderEntry(DGArtisanBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
 
         //recipes
         gen.addProvider(event.includeServer(), new DGArtisanRecipeProvider(output, lookupProvider));

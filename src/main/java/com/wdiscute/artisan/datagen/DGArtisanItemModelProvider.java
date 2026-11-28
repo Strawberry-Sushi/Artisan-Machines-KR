@@ -1,6 +1,7 @@
 package com.wdiscute.artisan.datagen;
 
 import com.wdiscute.artisan.Artisan;
+import com.wdiscute.artisan.machines.AbstractMachineBlock;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanItems;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -24,11 +26,13 @@ public class DGArtisanItemModelProvider extends ItemModelProvider
     protected void registerModels()
     {
         //make item model that just links to base block model
-        ArtisanBlocks.BLOCKS.getEntries().forEach(
+        ArtisanBlocks.BLOCKS.getEntries().stream().filter(o -> o.get() instanceof AbstractMachineBlock).forEach(
                 o -> withExistingParent(BuiltInRegistries.BLOCK.getKey(o.get()).toString(),
                         Artisan.rl("block/" + BuiltInRegistries.BLOCK.getKey(o.get()).getPath() + "_working")
 
                 ));
+
+        getBuilder(ArtisanBlocks.HOPPER.getId().toString()).parent(new ModelFile.UncheckedModelFile(Artisan.rl("block/hopper")));
 
         ArtisanItems.UPGRADES.getEntries().forEach(this::simpleItem);
 

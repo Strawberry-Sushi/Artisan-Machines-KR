@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class ChargingRodBlock extends AbstractMachineBlock
 {
-    public ChargingRodBlock()
+    public ChargingRodBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.METAL)
         );

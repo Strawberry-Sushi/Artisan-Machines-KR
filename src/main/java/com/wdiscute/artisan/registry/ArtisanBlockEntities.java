@@ -2,12 +2,12 @@ package com.wdiscute.artisan.registry;
 
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.*;
+import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -15,8 +15,7 @@ import java.util.function.Supplier;
 
 public interface ArtisanBlockEntities
 {
-    DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Artisan.MOD_ID);
+    DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Artisan.MOD_ID);
 
     DeferredHolder<BlockEntityType<?>, BlockEntityType<LoomBlockEntity>>              LOOM = register("loom", ArtisanBlocks.LOOM, LoomBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<CheesePressBlockEntity>>       CHEESE_PRESS = register("cheese_press", ArtisanBlocks.CHEESE_PRESS, CheesePressBlockEntity::new);
@@ -34,6 +33,8 @@ public interface ArtisanBlockEntities
     DeferredHolder<BlockEntityType<?>, BlockEntityType<BaitMakerBlockEntity>>         BAIT_MAKER = register("bait_maker", ArtisanBlocks.BAIT_MAKER, BaitMakerBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<OilMakerBlockEntity>>          OIL_MAKER = register("oil_maker", ArtisanBlocks.OIL_MAKER, OilMakerBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<ChargingRodBlockEntity>>       CHARGING_ROD = register("charging_rod", ArtisanBlocks.CHARGING_ROD, ChargingRodBlockEntity::new);
+
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<HopperBlockEntity>>            HOPPER = register("hopper", ArtisanBlocks.HOPPER, HopperBlockEntity::new);
 
 
     static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String name, Supplier<? extends Block> block, BlockEntityType.BlockEntitySupplier<T> factory)

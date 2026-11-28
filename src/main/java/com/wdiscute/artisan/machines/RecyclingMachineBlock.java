@@ -15,9 +15,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class RecyclingMachineBlock extends AbstractMachineBlock
 {
-    public RecyclingMachineBlock()
+    public RecyclingMachineBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.WOOD)
         );

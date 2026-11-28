@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class SeedMakerBlock extends AbstractMachineBlock
 {
-    public SeedMakerBlock()
+    public SeedMakerBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.STONE)
         );

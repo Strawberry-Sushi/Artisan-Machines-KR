@@ -51,6 +51,7 @@ public class Artisan
         ArtisanRecipeTypes.register(modEventBus);
         ArtisanRecipeSerializers.register(modEventBus);
         ArtisanUpgrades.register(modEventBus);
+        ArtisanMenuTypes.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, ArtisanConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.SERVER, ArtisanConfig.SPEC_SERVER);

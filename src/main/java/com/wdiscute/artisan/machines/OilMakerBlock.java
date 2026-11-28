@@ -15,9 +15,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class OilMakerBlock extends AbstractMachineBlock
 {
-    public OilMakerBlock()
+    public OilMakerBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.COPPER_BULB)
         );

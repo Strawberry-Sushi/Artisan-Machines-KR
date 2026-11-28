@@ -184,7 +184,13 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
             {
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
                 //all harvesting logic is done on block entity
-                adbe.harvest(player.getData(ArtisanDataAttachments.UPGRADES));
+                for (ItemStack is : adbe.harvest(player.getData(ArtisanDataAttachments.UPGRADES)))
+                {
+                    Vec3 vec3 = Vec3.atLowerCornerWithOffset(pos, 0.5, 1.01, 0.5).offsetRandom(level.random, 0.7F);
+                    ItemEntity itementity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), is);
+                    itementity.setDefaultPickUpDelay();
+                    level.addFreshEntity(itementity);
+                }
             }
             return ItemInteractionResult.SUCCESS;
         }

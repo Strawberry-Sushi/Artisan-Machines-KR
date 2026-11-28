@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class BaitMakerBlock extends AbstractMachineBlock
 {
-    public BaitMakerBlock()
+    public BaitMakerBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.METAL)
         );

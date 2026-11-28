@@ -17,7 +17,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -26,7 +25,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -109,19 +107,15 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         return results;
     }
 
-    public void harvest(List<AbstractUpgrade> playerUpgrades)
+    public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades)
+    {
+        return harvest(playerUpgrades, getHarvestResults());
+    }
+
+    public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades, List<ItemStack> results)
     {
         getUpgrades().forEach(o -> o.onHarvest(this));
         playerUpgrades.forEach(o -> o.onHarvest(this));
-
-        //spawn items
-        getHarvestResults().forEach(o ->
-        {
-            Vec3 vec3 = Vec3.atLowerCornerWithOffset(worldPosition, 0.5, 1.01, 0.5).offsetRandom(level.random, 0.7F);
-            ItemEntity itementity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), o);
-            itementity.setDefaultPickUpDelay();
-            level.addFreshEntity(itementity);
-        });
 
         items.clear();
         recipeResult = List.of();
@@ -132,6 +126,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.IDLE));
         getUpgrades().forEach(o -> o.onFinishedHarvest(this));
         sync();
+
+        return results;
     }
 
     public void startRecipe(AbstractArtisanRecipe recipe)

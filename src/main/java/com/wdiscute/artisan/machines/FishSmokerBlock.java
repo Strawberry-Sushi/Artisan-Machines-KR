@@ -10,9 +10,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class FishSmokerBlock extends AbstractMachineBlock
 {
-    public FishSmokerBlock()
+    public FishSmokerBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.WOOD)
         );

@@ -7,16 +7,14 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.Optional;
 
 public abstract class AbstractUpgrade
 {
-    public static final Codec<AbstractUpgrade> UPGRADE_CODEC = ResourceLocation.CODEC
+    public static final Codec<AbstractUpgrade> CODEC = ResourceLocation.CODEC
             .dispatch(mod -> mod.getRegistryHolderOrThrow().getId(),
                     rl -> Artisan.UPGRADE_REGISTRY.get(rl).getCodecOrThrow());
 

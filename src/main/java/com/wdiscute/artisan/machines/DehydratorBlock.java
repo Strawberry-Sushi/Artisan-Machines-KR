@@ -15,9 +15,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class DehydratorBlock extends AbstractMachineBlock
 {
-    public DehydratorBlock()
+    public DehydratorBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.WOOD)
         );

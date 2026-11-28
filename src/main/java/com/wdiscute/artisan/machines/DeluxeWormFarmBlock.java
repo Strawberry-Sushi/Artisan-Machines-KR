@@ -14,9 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class DeluxeWormFarmBlock extends AbstractMachineBlock
 {
-    public DeluxeWormFarmBlock()
+    public DeluxeWormFarmBlock(Properties p)
     {
-        super(Properties.of()
+        super(p
                 .destroyTime(2)
                 .sound(SoundType.METAL)
         );

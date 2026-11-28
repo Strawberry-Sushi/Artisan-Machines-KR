@@ -1,9 +1,7 @@
 package com.wdiscute.artisan.upgrades;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -20,7 +18,7 @@ public record MachineUpgrade
     public static final Codec<MachineUpgrade> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     BuiltInRegistries.BLOCK_ENTITY_TYPE.byNameCodec().listOf().fieldOf("machines").forGetter(MachineUpgrade::machines),
-                    AbstractUpgrade.UPGRADE_CODEC.listOf().optionalFieldOf("upgrades", List.of()).forGetter(MachineUpgrade::upgrades)
+                    AbstractUpgrade.CODEC.listOf().optionalFieldOf("upgrades", List.of()).forGetter(MachineUpgrade::upgrades)
             ).apply(instance, MachineUpgrade::new));
 
 

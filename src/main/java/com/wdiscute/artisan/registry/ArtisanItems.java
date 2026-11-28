@@ -3,7 +3,6 @@ package com.wdiscute.artisan.registry;
 import com.wdiscute.artisan.Artisan;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -29,7 +28,7 @@ public interface ArtisanItems
 
     static DeferredItem<Item> register(String name)
     {
-        return UPGRADES.register(name, () -> new Item(new Item.Properties()));
+        return UPGRADES.registerItem(name, Item::new);
     }
 
     static void register(IEventBus modEventBus)
