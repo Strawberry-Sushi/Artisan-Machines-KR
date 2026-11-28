@@ -47,7 +47,8 @@ public class ArtisanJeiPlugin implements IModPlugin
                 new ArtisanJeiRecyclingMachineRecipe(guiHelper, ArtisanBlocks.RECYCLING_MACHINE),
                 new ArtisanJeiBaitMakerRecipe(guiHelper, ArtisanBlocks.BAIT_MAKER),
                 new ArtisanJeiOilMakerRecipe(guiHelper, ArtisanBlocks.OIL_MAKER),
-                new ArtisanJeiChargingRodRecipe(guiHelper, ArtisanBlocks.CHARGING_ROD)
+                new ArtisanJeiChargingRodRecipe(guiHelper, ArtisanBlocks.CHARGING_ROD),
+                new ArtisanJeiEspressoMachineRecipe(guiHelper, ArtisanBlocks.ESPRESSO_MACHINE)
         );
     }
 
@@ -119,6 +120,10 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipes(ArtisanJeiChargingRodRecipe.TYPE,
                 manager.getAllRecipesFor(ArtisanRecipeTypes.CHARGING_ROD.get())
                         .stream().map(ArtisanJeiChargingRodRecipe.Recipe::of).toList());
+
+        registration.addRecipes(ArtisanJeiEspressoMachineRecipe.TYPE,
+                manager.getAllRecipesFor(ArtisanRecipeTypes.ESPRESSO_MACHINE.get())
+                        .stream().map(ArtisanJeiEspressoMachineRecipe.Recipe::of).toList());
     }
 
     @Override
@@ -140,6 +145,7 @@ public class ArtisanJeiPlugin implements IModPlugin
         registration.addRecipeCatalyst(ArtisanBlocks.BAIT_MAKER.asItem().getDefaultInstance(), ArtisanJeiBaitMakerRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.OIL_MAKER.asItem().getDefaultInstance(), ArtisanJeiOilMakerRecipe.TYPE);
         registration.addRecipeCatalyst(ArtisanBlocks.CHARGING_ROD.asItem().getDefaultInstance(), ArtisanJeiChargingRodRecipe.TYPE);
+        registration.addRecipeCatalyst(ArtisanBlocks.ESPRESSO_MACHINE.asItem().getDefaultInstance(), ArtisanJeiEspressoMachineRecipe.TYPE);
     }
 
 

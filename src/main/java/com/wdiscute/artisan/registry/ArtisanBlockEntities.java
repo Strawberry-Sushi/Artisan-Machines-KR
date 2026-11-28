@@ -3,6 +3,7 @@ package com.wdiscute.artisan.registry;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.*;
 import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
+import com.wdiscute.artisan.machines.hopper.MiniHopperBlockEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -33,8 +34,10 @@ public interface ArtisanBlockEntities
     DeferredHolder<BlockEntityType<?>, BlockEntityType<BaitMakerBlockEntity>>         BAIT_MAKER = register("bait_maker", ArtisanBlocks.BAIT_MAKER, BaitMakerBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<OilMakerBlockEntity>>          OIL_MAKER = register("oil_maker", ArtisanBlocks.OIL_MAKER, OilMakerBlockEntity::new);
     DeferredHolder<BlockEntityType<?>, BlockEntityType<ChargingRodBlockEntity>>       CHARGING_ROD = register("charging_rod", ArtisanBlocks.CHARGING_ROD, ChargingRodBlockEntity::new);
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<EspressoMachineBlockEntity>>   ESPRESSO_MACHINE = register("espresso_machine", ArtisanBlocks.ESPRESSO_MACHINE, EspressoMachineBlockEntity::new);
 
     DeferredHolder<BlockEntityType<?>, BlockEntityType<HopperBlockEntity>>            HOPPER = register("hopper", ArtisanBlocks.HOPPER, HopperBlockEntity::new);
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<MiniHopperBlockEntity>>        MINI_HOPPER = register("mini_hopper", ArtisanBlocks.MINI_HOPPER, MiniHopperBlockEntity::new);
 
 
     static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String name, Supplier<? extends Block> block, BlockEntityType.BlockEntitySupplier<T> factory)

@@ -25,6 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -123,6 +124,26 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
         super(ArtisanBlockEntities.HOPPER.get(), blockPos, blockState);
     }
 
+    public HopperBlockEntity(BlockEntityType<?> type, BlockPos blockPos, BlockState blockState)
+    {
+        super(type, blockPos, blockState);
+    }
+
+    public int getRangeX()
+    {
+        return ArtisanConfig.HOPPER_RANGE_X.get();
+    }
+
+    public int getRangeY()
+    {
+        return ArtisanConfig.HOPPER_RANGE_Y.get();
+    }
+
+    public int getRangeZ()
+    {
+        return ArtisanConfig.HOPPER_RANGE_Z.get();
+    }
+
     private static IItemHandler insertOnly(ItemStackHandler handler)
     {
         return new IItemHandler()
@@ -178,9 +199,9 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
     {
         TickableBlockEntity.super.tickServer(level, pos, state);
 
-        int rangeX = ArtisanConfig.HOPPER_RANGE_X.get();
-        int rangeY = ArtisanConfig.HOPPER_RANGE_Y.get();
-        int rangeZ = ArtisanConfig.HOPPER_RANGE_Z.get();
+        int rangeX = getRangeX();
+        int rangeY = getRangeY();
+        int rangeZ = getRangeZ();
         int sizeX = rangeX * 2 + 1;
         int sizeZ = rangeZ * 2 + 1;
 

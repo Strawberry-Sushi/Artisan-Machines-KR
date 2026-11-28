@@ -30,6 +30,7 @@ public interface ArtisanRecipeSerializers
     Supplier<RecipeSerializer<AbstractArtisanRecipe>> BAIT_MAKER = register("bait_maker", BaitMakerRecipe::new);
     Supplier<RecipeSerializer<AbstractArtisanRecipe>> OIL_MAKER = register("oil_maker", OilMakerRecipe::new);
     Supplier<RecipeSerializer<AbstractArtisanRecipe>> CHARGING_ROD = register("charging_rod", ChargingRodRecipe::new);
+    Supplier<RecipeSerializer<AbstractArtisanRecipe>> ESPRESSO_MACHINE = register("espresso_machine", EspressoMachineRecipe::new);
 
 
     static Supplier<RecipeSerializer<AbstractArtisanRecipe>> register(

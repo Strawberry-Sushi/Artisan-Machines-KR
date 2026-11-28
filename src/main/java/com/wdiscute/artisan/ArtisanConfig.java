@@ -41,6 +41,21 @@ public class ArtisanConfig
             .translation("artisan_machines.configuration.hopper_range_z")
             .defineInRange("hopper_range_z", 4, 0, 32);
 
+    public static final ModConfigSpec.IntValue MINI_HOPPER_RANGE_X = BUILDER_SERVER
+            .comment("How many blocks the mini artisan hopper reaches on the X axis in each direction")
+            .translation("artisan_machines.configuration.mini_hopper_range_x")
+            .defineInRange("mini_hopper_range_x", 2, 0, 32);
+
+    public static final ModConfigSpec.IntValue MINI_HOPPER_RANGE_Y = BUILDER_SERVER
+            .comment("How many blocks the mini artisan hopper reaches on the Y axis in each direction")
+            .translation("artisan_machines.configuration.mini_hopper_range_y")
+            .defineInRange("mini_hopper_range_y", 1, 0, 32);
+
+    public static final ModConfigSpec.IntValue MINI_HOPPER_RANGE_Z = BUILDER_SERVER
+            .comment("How many blocks the mini artisan hopper reaches on the Z axis in each direction")
+            .translation("artisan_machines.configuration.mini_hopper_range_z")
+            .defineInRange("mini_hopper_range_z", 2, 0, 32);
+
     static final ModConfigSpec SPEC_SERVER = BUILDER_SERVER.build();
 
 }

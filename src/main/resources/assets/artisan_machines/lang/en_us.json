@@ -23,6 +23,7 @@
   "emi.category.artisan.recycling_machine" : "Recycling",
   "emi.category.artisan.wine_keg" : "Whining",
   "emi.category.artisan.charging_rod" : "Rod Charging",
+  "emi.category.artisan.espresso_machine" : "Espresso Making",
 
   "artisan_machines.configuration.bob" : "Machine Bob Multiplier",
   "artisan_machines.configuration.bob_upgrade" : "Upgraded Machine Bob Multiplier",
@@ -30,11 +31,15 @@
   "artisan_machines.configuration.hopper_range_x" : "Artisan Hopper Range X",
   "artisan_machines.configuration.hopper_range_y" : "Artisan Hopper Range Y",
   "artisan_machines.configuration.hopper_range_z" : "Artisan Hopper Range Z",
+  "artisan_machines.configuration.mini_hopper_range_x" : "Mini Artisan Hopper Range X",
+  "artisan_machines.configuration.mini_hopper_range_y" : "Mini Artisan Hopper Range Y",
+  "artisan_machines.configuration.mini_hopper_range_z" : "Mini Artisan Hopper Range Z",
 
   "block.artisan_machines.machine.currently_making": "Currently Making: %s %s",
 
   "block.artisan_machines.loom": "Loom",
   "block.artisan_machines.hopper": "Artisan Hopper",
+  "block.artisan_machines.mini_hopper": "Mini Artisan Hopper",
   "block.artisan_machines.cheese_press": "Cheese Press",
   "block.artisan_machines.wine_keg": "Wine Keg",
   "block.artisan_machines.aging_cask": "Aging Cask",
@@ -50,6 +55,7 @@
   "block.artisan_machines.bait_maker": "Bait Maker",
   "block.artisan_machines.oil_maker": "Oil Maker",
   "block.artisan_machines.charging_rod": "Charging Rod",
+  "block.artisan_machines.espresso_machine": "Espresso Machine",
 
   "item.artisan_machines.stone_hand" : "Stone Hand",
   "item.artisan_machines.tiny_gnome" : "Tiny Gnome",

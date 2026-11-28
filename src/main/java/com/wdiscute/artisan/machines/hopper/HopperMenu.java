@@ -1,6 +1,5 @@
 package com.wdiscute.artisan.machines.hopper;
 
-import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
@@ -116,6 +115,6 @@ public class HopperMenu extends AbstractContainerMenu
     @Override
     public boolean stillValid(Player player)
     {
-        return stillValid(ContainerLevelAccess.create(level, hbe.getBlockPos()), player, ArtisanBlocks.HOPPER.get());
+        return stillValid(ContainerLevelAccess.create(level, hbe.getBlockPos()), player, hbe.getBlockState().getBlock());
     }
 }

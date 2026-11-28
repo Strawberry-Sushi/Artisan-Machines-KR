@@ -89,6 +89,7 @@ public class ArtisanClientEvents
         event.registerBlockEntityRenderer(ArtisanBlockEntities.BAIT_MAKER.get(), MachineBlockRenderer::new);
         event.registerBlockEntityRenderer(ArtisanBlockEntities.OIL_MAKER.get(), MachineBlockRenderer::new);
         event.registerBlockEntityRenderer(ArtisanBlockEntities.CHARGING_ROD.get(), MachineBlockRenderer::new);
+        event.registerBlockEntityRenderer(ArtisanBlockEntities.ESPRESSO_MACHINE.get(), MachineBlockRenderer::new);
     }
 
     @SubscribeEvent

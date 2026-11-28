@@ -3,6 +3,7 @@ package com.wdiscute.artisan.registry;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.*;
 import com.wdiscute.artisan.machines.hopper.HopperBlock;
+import com.wdiscute.artisan.machines.hopper.MiniHopperBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -33,8 +34,10 @@ public interface ArtisanBlocks
     DeferredBlock<Block> BAIT_MAKER = register("bait_maker", BaitMakerBlock::new);
     DeferredBlock<Block> OIL_MAKER = register("oil_maker", OilMakerBlock::new);
     DeferredBlock<Block> CHARGING_ROD = register("charging_rod", ChargingRodBlock::new);
+    DeferredBlock<Block> ESPRESSO_MACHINE = register("espresso_machine", EspressoMachineBlock::new);
 
     DeferredBlock<Block> HOPPER = register("hopper", HopperBlock::new);
+    DeferredBlock<Block> MINI_HOPPER = register("mini_hopper", MiniHopperBlock::new);
 
     private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, ? extends T> block)
     {

@@ -320,6 +320,19 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .unlockedBy("has_sunflower", has(Items.SUNFLOWER))
                 .save(output);
 
+        //espresso machine
+        ItemStack espresso = Items.HONEY_BOTTLE.getDefaultInstance();
+        espresso.set(DataComponents.ITEM_NAME, Component.literal("Espresso"));
+        new ArtisanRecipeBuilder(
+                espresso,
+                EspressoMachineRecipe::new,
+                4,
+                Ingredient.of(Items.COCOA_BEANS)
+        )
+                .group("espresso_machine")
+                .unlockedBy("has_cocoa_beans", has(Items.COCOA_BEANS))
+                .save(output);
+
 
     }
 }

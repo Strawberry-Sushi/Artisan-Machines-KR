@@ -30,6 +30,7 @@ public interface ArtisanRecipeTypes
     Supplier<RecipeType<AbstractArtisanRecipe>> BAIT_MAKER = register("bait_maker");
     Supplier<RecipeType<AbstractArtisanRecipe>> OIL_MAKER = register("oil_maker");
     Supplier<RecipeType<AbstractArtisanRecipe>> CHARGING_ROD = register("charging_rod");
+    Supplier<RecipeType<AbstractArtisanRecipe>> ESPRESSO_MACHINE = register("espresso_machine");
 
 
 

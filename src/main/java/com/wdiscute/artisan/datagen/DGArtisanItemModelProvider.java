@@ -33,6 +33,7 @@ public class DGArtisanItemModelProvider extends ItemModelProvider
                 ));
 
         getBuilder(ArtisanBlocks.HOPPER.getId().toString()).parent(new ModelFile.UncheckedModelFile(Artisan.rl("block/hopper")));
+        getBuilder(ArtisanBlocks.MINI_HOPPER.getId().toString()).parent(new ModelFile.UncheckedModelFile(Artisan.rl("block/mini_hopper")));
 
         ArtisanItems.UPGRADES.getEntries().forEach(this::simpleItem);
 

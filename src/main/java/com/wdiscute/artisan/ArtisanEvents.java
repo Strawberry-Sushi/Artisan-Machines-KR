@@ -31,5 +31,6 @@ public class ArtisanEvents
     public static void registerCapabilities(RegisterCapabilitiesEvent event)
     {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ArtisanBlockEntities.HOPPER.get(), HopperBlockEntity::getItemHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ArtisanBlockEntities.MINI_HOPPER.get(), HopperBlockEntity::getItemHandler);
     }
 }

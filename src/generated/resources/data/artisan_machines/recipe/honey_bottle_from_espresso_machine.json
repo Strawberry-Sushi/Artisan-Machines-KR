@@ -1,0 +1,22 @@
+{
+  "type": "artisan_machines:espresso_machine",
+  "chanced_results": [
+    {
+      "chance": 1.0,
+      "stack": {
+        "data_components_patch": {
+          "minecraft:item_name": "\"Espresso\""
+        },
+        "identifier": "minecraft:honey_bottle"
+      }
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    }
+  ],
+  "processing_hours": 4,
+  "rank": 0,
+  "required_upgrades": []
+}
