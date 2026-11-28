@@ -1,5 +1,6 @@
 package com.wdiscute.artisan.registry;
 
+import com.mojang.serialization.Codec;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.upgrades.AbstractUpgrade;
@@ -28,6 +29,10 @@ public interface ArtisanDataMaps
             Artisan.rl("machine_settings"), Registries.BLOCK_ENTITY_TYPE, MachineSettings.CODEC
     ).synced(MachineSettings.CODEC, true).build();
 
+    DataMapType<Item, Integer> HOPPER_FUEL = DataMapType.builder(
+            Artisan.rl("hopper_fuel"), Registries.ITEM, Codec.INT
+    ).synced(Codec.INT, true).build();
+
     static MachineUpgrade getOrDefault(ItemStack stack)
     {
         MachineUpgrade data = stack.getItemHolder().getData(ARTISAN_UPGRADES);
@@ -39,6 +44,13 @@ public interface ArtisanDataMaps
     {
         MachineSettings data = be.getType().builtInRegistryHolder().getData(MACHINE_SETTINGS);
         if (data == null) return MachineSettings.DEFAULT;
+        return data;
+    }
+
+    static int getHopperCharges(ItemStack stack)
+    {
+        Integer data = stack.getItemHolder().getData(HOPPER_FUEL);
+        if (data == null) return 0;
         return data;
     }
 

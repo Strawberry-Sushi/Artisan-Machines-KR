@@ -170,5 +170,10 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                 ),
                 false);
 
+
+        var hopperFuel = this.builder(ArtisanDataMaps.HOPPER_FUEL);
+
+        hopperFuel.add(Items.COAL.builtInRegistryHolder(), 8, false);
+
     }
 }

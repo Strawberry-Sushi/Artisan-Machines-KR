@@ -18,6 +18,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -128,6 +129,47 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         sync();
 
         return results;
+    }
+
+    public boolean tryStartRecipe(ItemStack stack, List<ItemStack> inventory, boolean consume)
+    {
+        var recipesUsingItem = level.getRecipeManager().getAllRecipesFor(getRecipeType())
+                .stream()
+                .filter(holder -> holder.value().getIngredients()
+                        .stream().anyMatch(o -> o.test(stack))
+                )
+                .sorted(AbstractArtisanRecipe.RANK_ORDER)
+                .map(RecipeHolder::value)
+                .toList();
+
+        for (AbstractArtisanRecipe recipe : recipesUsingItem)
+        {
+            if (!recipe.upgradesMatches(upgrades.stream().map(MaybeStack::toStack).toList())) continue;
+
+            int[] toConsume = AbstractMachineBlock.matchIngredients(recipe.getIngredients(), inventory);
+            if (toConsume == null) continue;
+
+            if (level.isClientSide) return true;
+
+            startRecipe(recipe);
+
+            if (consume)
+            {
+                for (int s = 0; s < toConsume.length; s++)
+                {
+                    int amount = toConsume[s];
+                    if (amount <= 0) continue;
+
+                    ItemStack stackToStore = inventory.get(s);
+                    putItem(stackToStore.copyWithCount(amount));
+                    stackToStore.shrink(amount);
+                }
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     public void startRecipe(AbstractArtisanRecipe recipe)

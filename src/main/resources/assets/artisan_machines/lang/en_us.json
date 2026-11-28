@@ -27,11 +27,14 @@
   "artisan_machines.configuration.bob" : "Machine Bob Multiplier",
   "artisan_machines.configuration.bob_upgrade" : "Upgraded Machine Bob Multiplier",
   "artisan_machines.configuration.tick_delay" : "Tick Delay",
+  "artisan_machines.configuration.hopper_range_x" : "Artisan Hopper Range X",
+  "artisan_machines.configuration.hopper_range_y" : "Artisan Hopper Range Y",
+  "artisan_machines.configuration.hopper_range_z" : "Artisan Hopper Range Z",
 
   "block.artisan_machines.machine.currently_making": "Currently Making: %s %s",
 
   "block.artisan_machines.loom": "Loom",
-  "block.artisan_machines.hopper": "Hopper",
+  "block.artisan_machines.hopper": "Artisan Hopper",
   "block.artisan_machines.cheese_press": "Cheese Press",
   "block.artisan_machines.wine_keg": "Wine Keg",
   "block.artisan_machines.aging_cask": "Aging Cask",

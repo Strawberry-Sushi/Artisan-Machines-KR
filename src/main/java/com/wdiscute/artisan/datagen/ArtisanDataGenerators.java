@@ -46,12 +46,12 @@ public class ArtisanDataGenerators
         gen.addProvider(event.includeServer(), new DGArtisanItemModelProvider(output, existingFileHelper));
 
         //block tags
-        //BlockTagsProvider btp = new DGSCBlocksTagsProvider(output, lookupProvider, existingFileHelper);
-        //gen.addProvider(event.includeServer(), btp);
+        BlockTagsProvider btp = new DGArtisanBlocksTagsProvider(output, lookupProvider, existingFileHelper);
+        gen.addProvider(event.includeServer(), btp);
 
         //item tags
-        //ItemTagsProvider itp = new DGSCItemsTagsProvider(output, lookupProvider, btp.contentsGetter(), existingFileHelper);
-        //gen.addProvider(event.includeServer(), itp);
+        ItemTagsProvider itp = new DGArtisanItemsTagsProvider(output, lookupProvider, btp.contentsGetter(), existingFileHelper);
+        gen.addProvider(event.includeServer(), itp);
 
         //advancements
         //gen.addProvider(event.includeServer(), new DGSCAdvancementProvider(output, lookupProvider, existingFileHelper));
@@ -68,6 +68,5 @@ public class ArtisanDataGenerators
 
         //data maps
         gen.addProvider(event.includeServer(), new DGArtisanDataMapsProvider(output, lookupProvider));
-
     }
 }

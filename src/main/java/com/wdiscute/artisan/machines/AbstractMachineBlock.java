@@ -1,7 +1,6 @@
 package com.wdiscute.artisan.machines;
 
 import com.mojang.serialization.MapCodec;
-import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.artisan.registry.ArtisanDataAttachments;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.upgrades.MachineSettings;
@@ -22,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -113,47 +111,12 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
 
                 if (level.getBlockEntity(pos) instanceof AbstractMachineBlockEntity adbe)
                 {
-                    //get all recipes using item
-                    var recipesUsingItem = level.getRecipeManager().getAllRecipesFor(adbe.getRecipeType())
-                            .stream()
-                            .filter(holder -> holder.value().getIngredients()
-                                    .stream().anyMatch(o -> o.test(stack))
-                            )
-                            .sorted(AbstractArtisanRecipe.RANK_ORDER)
-                            .map(RecipeHolder::value)
-                            .toList();
-
                     List<ItemStack> inventory = new ArrayList<>(player.getInventory().items);
                     inventory.addAll(player.getInventory().offhand);
 
-                    for (AbstractArtisanRecipe recipe : recipesUsingItem)
+                    if (adbe.tryStartRecipe(stack, inventory, !player.isCreative()))
                     {
-                        if (!recipe.upgradesMatches(adbe.upgrades.stream().map(MaybeStack::toStack).toList())) continue;
-
-                        int[] toConsume = matchIngredients(recipe.getIngredients(), inventory);
-                        if (toConsume == null) continue;
-
-                        if (level.isClientSide)
-                            return ItemInteractionResult.SUCCESS;
-
-                        //start recipe on block entity
-                        adbe.startRecipe(recipe);
                         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
-
-                        //consume stacks and store on machine
-                        if (!player.isCreative())
-                        {
-                            for (int s = 0; s < toConsume.length; s++)
-                            {
-                                int amount = toConsume[s];
-                                if (amount <= 0) continue;
-
-                                ItemStack stackToStore = inventory.get(s);
-                                adbe.putItem(stackToStore.copyWithCount(amount));
-                                stackToStore.shrink(amount);
-                            }
-                        }
-
                         return ItemInteractionResult.SUCCESS;
                     }
 

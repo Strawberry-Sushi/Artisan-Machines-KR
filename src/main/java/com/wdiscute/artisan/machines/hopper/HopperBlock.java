@@ -20,6 +20,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class HopperBlock extends Block implements EntityBlock
 {
     public HopperBlock(Properties properties)
@@ -63,9 +66,15 @@ public class HopperBlock extends Block implements EntityBlock
 
         if (level.getBlockEntity(pos) instanceof HopperBlockEntity hbe)
         {
+            List<ItemStack> stacks = new ArrayList<>();
+            stacks.add(hbe.fuel.getStackInSlot(0));
+            for (int i = 0; i < hbe.input.getSlots(); i++)
+                stacks.add(hbe.input.getStackInSlot(i));
             for (int i = 0; i < hbe.inventory.getSlots(); i++)
+                stacks.add(hbe.inventory.getStackInSlot(i));
+
+            for (ItemStack stack : stacks)
             {
-                ItemStack stack = hbe.inventory.getStackInSlot(i);
                 if (stack.isEmpty()) continue;
 
                 Vec3 vec3 = Vec3.atLowerCornerWithOffset(pos, 0.5, 0.5, 0.5).offsetRandom(level.random, 0.7F);

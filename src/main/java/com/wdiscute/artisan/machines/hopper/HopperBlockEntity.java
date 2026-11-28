@@ -1,8 +1,11 @@
 package com.wdiscute.artisan.machines.hopper;
 
+import com.mojang.serialization.Codec;
+import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.machines.AbstractMachineBlock;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanBlockEntities;
+import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanDataAttachments;
 import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.utils.TickableBlockEntity;
@@ -13,6 +16,8 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,6 +29,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -32,6 +38,32 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
     List<AbstractUpgrade> upgrades = List.of();
     public UUID player;
     int index = 0;
+    public int charges = 0;
+    public int maxCharges = 0;
+
+    public ItemStackHandler fuel = new ItemStackHandler(1)
+    {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack)
+        {
+            return ArtisanDataMaps.getHopperCharges(stack) > 0;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot)
+        {
+            setChanged();
+        }
+    };
+
+    public ItemStackHandler input = new ItemStackHandler(9)
+    {
+        @Override
+        protected void onContentsChanged(int slot)
+        {
+            setChanged();
+        }
+    };
 
     public ItemStackHandler inventory = new ItemStackHandler(9)
     {
@@ -52,22 +84,80 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
     {
         TickableBlockEntity.super.tickServer(level, pos, state);
 
-        index = (index + 1) % 243;
+        int rangeX = ArtisanConfig.HOPPER_RANGE_X.get();
+        int rangeY = ArtisanConfig.HOPPER_RANGE_Y.get();
+        int rangeZ = ArtisanConfig.HOPPER_RANGE_Z.get();
+        int sizeX = rangeX * 2 + 1;
+        int sizeZ = rangeZ * 2 + 1;
 
-        BlockPos bp = pos.offset(index % 9 - 4, index / 81 - 1, index / 9 % 9 - 4);
+        index = (index + 1) % (sizeX * sizeZ * (rangeY * 2 + 1));
 
+        BlockPos bp = pos.offset(index % sizeX - rangeX, index / (sizeX * sizeZ) - rangeY, index / sizeX % sizeZ - rangeZ);
+
+        if (!hasCharge()) return;
         if (!level.isLoaded(bp)) return;
 
-        BlockState bs = level.getBlockState(bp);
-        if (!bs.getOptionalValue(AbstractMachineBlock.STATE).orElse(AbstractMachineBlock.State.IDLE).equals(AbstractMachineBlock.State.HARVESTABLE))
-            return;
         if (!(level.getBlockEntity(bp) instanceof AbstractMachineBlockEntity adbe)) return;
 
+        AbstractMachineBlock.State machineState = level.getBlockState(bp).getOptionalValue(AbstractMachineBlock.STATE).orElse(AbstractMachineBlock.State.WORKING);
+
+        if (machineState.equals(AbstractMachineBlock.State.WORKING)) return;
+
+        refreshUpgrades(level);
+
+        if (machineState.equals(AbstractMachineBlock.State.IDLE))
+            insert(level, bp, adbe);
+
+        if (machineState.equals(AbstractMachineBlock.State.HARVESTABLE))
+            harvest(adbe);
+    }
+
+    private void insert(ServerLevel level, BlockPos bp, AbstractMachineBlockEntity adbe)
+    {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (int i = 0; i < input.getSlots(); i++)
+            stacks.add(input.getStackInSlot(i));
+
+        for (ItemStack stack : stacks)
+        {
+            if (stack.isEmpty()) continue;
+
+            if (adbe.tryStartRecipe(stack, stacks, true))
+            {
+                level.playSound(null, bp, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
+                useCharge();
+                return;
+            }
+        }
+    }
+
+    private void harvest(AbstractMachineBlockEntity adbe)
+    {
         List<ItemStack> results = adbe.getHarvestResults();
         if (!canFit(results)) return;
 
         for (ItemStack stack : adbe.harvest(upgrades, results))
             ItemHandlerHelper.insertItemStacked(inventory, stack, false);
+
+        useCharge();
+    }
+
+    private boolean hasCharge()
+    {
+        return charges > 0 || ArtisanDataMaps.getHopperCharges(fuel.getStackInSlot(0)) > 0;
+    }
+
+    private void useCharge()
+    {
+        if (charges <= 0)
+        {
+            charges = ArtisanDataMaps.getHopperCharges(fuel.getStackInSlot(0));
+            maxCharges = charges;
+            fuel.extractItem(0, 1, false);
+        }
+
+        charges--;
+        setChanged();
     }
 
     private boolean canFit(List<ItemStack> results)
@@ -114,6 +204,10 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
 
         ValueHelper.store("player", UUIDUtil.CODEC, player, tag);
         ValueHelper.store("upgrades", AbstractUpgrade.CODEC.listOf(), upgrades, tag);
+        ValueHelper.store("charges", Codec.INT, charges, tag);
+        ValueHelper.store("max_charges", Codec.INT, maxCharges, tag);
+        tag.put("fuel", fuel.serializeNBT(registries));
+        tag.put("input", input.serializeNBT(registries));
         tag.put("inventory", inventory.serializeNBT(registries));
     }
 
@@ -124,6 +218,10 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
 
         player = ValueHelper.read("player", UUIDUtil.CODEC, tag).orElse(null);
         upgrades = ValueHelper.read("upgrades", AbstractUpgrade.CODEC.listOf(), tag).orElse(List.of());
+        charges = ValueHelper.read("charges", Codec.INT, tag).orElse(0);
+        maxCharges = ValueHelper.read("max_charges", Codec.INT, tag).orElse(0);
+        fuel.deserializeNBT(registries, tag.getCompound("fuel"));
+        input.deserializeNBT(registries, tag.getCompound("input"));
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
     }
 }
