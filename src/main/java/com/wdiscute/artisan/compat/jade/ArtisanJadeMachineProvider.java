@@ -1,0 +1,56 @@
+package com.wdiscute.artisan.compat.jade;
+
+import com.wdiscute.artisan.Artisan;
+import com.wdiscute.artisan.machines.AbstractMachineBlock;
+import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
+import com.wdiscute.artisan.machines.AbstractTallMachineBlock;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.IBlockComponentProvider;
+import snownee.jade.api.ITooltip;
+import snownee.jade.api.config.IPluginConfig;
+
+public class ArtisanJadeMachineProvider implements IBlockComponentProvider
+{
+    @Override
+    public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config)
+    {
+        BlockPos pos = AbstractTallMachineBlock.isUpper(accessor.getBlockState()) ? accessor.getPosition().below() : accessor.getPosition();
+        if (!(accessor.getLevel().getBlockEntity(pos) instanceof AbstractMachineBlockEntity adbe))
+            return;
+
+        AbstractMachineBlock.State state = adbe.getBlockState().getOptionalValue(AbstractMachineBlock.STATE).orElse(AbstractMachineBlock.State.IDLE);
+
+        if (state.equals(AbstractMachineBlock.State.WORKING) && adbe.getHoursRemaining() >= 0)
+            tooltip.add(Component.translatable("jade.artisan_machines.time_left", time(adbe.getHoursRemaining())));
+
+        if (state.equals(AbstractMachineBlock.State.HARVESTABLE))
+            tooltip.add(Component.translatable("jade.artisan_machines.harvestable").withStyle(ChatFormatting.GREEN));
+    }
+
+    private static MutableComponent time(int processing)
+    {
+        int days = processing / 24;
+        int hours = processing % 24;
+
+        if (days > 0)
+        {
+            if (hours != 0)
+                return Component.translatable("jemi.processing_time.days_hours", days, hours);
+
+            return Component.translatable(days == 1 ? "jemi.processing_time.day" : "jemi.processing_time.days", days);
+        }
+
+        return Component.translatable(hours == 1 ? "jemi.processing_time.hour" : "jemi.processing_time.hours", hours);
+    }
+
+    @Override
+    public ResourceLocation getUid()
+    {
+        return Artisan.rl("machine_time");
+    }
+}

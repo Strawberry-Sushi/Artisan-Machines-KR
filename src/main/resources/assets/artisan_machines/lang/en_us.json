@@ -3,6 +3,9 @@
   "creativetab.artisan_machines.artisan_machines.machines": "Machines",
   "creativetab.artisan_machines.artisan_machines.upgrades": "Upgrades",
 
+  "jade.artisan_machines.time_left" : "%s left",
+  "jade.artisan_machines.harvestable" : "Ready to harvest",
+  "config.jade.plugin_artisan_machines.machine_time" : "Artisan Machine Time",
   "jemi.processing_time.hour" : "%s hour",
   "jemi.processing_time.hours" : "%s hours",
   "jemi.processing_time.day" : "%s day",
@@ -14,7 +17,7 @@
   "jemi.info.mushroom_log.chance" : "Different blocks give the Log different outputs, and each block adds to the chance of its output being chosen.",
   "jemi.required_upgrades" : "Requires:",
   "jemi.required_upgrades.or" : " or ",
-  "jemi.mushroom_log.chance" : "%s%% per block",
+  "jemi.mushroom_log.chance" : "%s%%",
   "jemi.mushroom_log.priority" : "Priority %s",
   "jemi.mushroom_log.chance.tooltip" : "Each of these blocks around the Mushroom Log adds this %% to the total chance of this harvest being chosen.",
   "jemi.mushroom_log.priority.tooltip" : "Higher priority harvests are rolled first. The first harvest whose roll succeeds is the one that grows.",
