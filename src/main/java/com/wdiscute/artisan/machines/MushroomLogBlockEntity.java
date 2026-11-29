@@ -74,7 +74,7 @@ public class MushroomLogBlockEntity extends AbstractMachineBlockEntity
         Map<Block, Integer> counts = new HashMap<>();
         Map<Block, Utils.Trio<MaybeStack, Float, Integer>> data = new HashMap<>();
 
-        for (BlockPos bp : BlockPos.betweenClosed(worldPosition.offset(-x, -y, -z), worldPosition.offset(x, y, z)))
+        for (BlockPos bp : BlockPos.betweenClosed(worldPosition.offset(-x, 0, -z), worldPosition.offset(x, y - 1, z)))
         {
             BlockState bs = level.getBlockState(bp);
             Utils.Trio<MaybeStack, Float, Integer> trio = ArtisanDataMaps.getMushroomLog(bs);

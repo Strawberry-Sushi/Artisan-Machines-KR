@@ -1,0 +1,15 @@
+{
+  "values": [
+    "artisan_machines:loom",
+    "artisan_machines:cheese_press",
+    "artisan_machines:wine_keg",
+    "artisan_machines:aging_cask",
+    "artisan_machines:ancient_cask",
+    "artisan_machines:fish_smoker",
+    "artisan_machines:dehydrator",
+    "artisan_machines:preserves_jar",
+    "artisan_machines:recycling_machine",
+    "artisan_machines:tapper",
+    "artisan_machines:mushroom_log"
+  ]
+}

@@ -109,7 +109,7 @@ public class ArtisanJeiPlugin implements IModPlugin
 
         registration.addIngredientInfo(ArtisanBlocks.MUSHROOM_LOG,
                 Component.translatable("jemi.info.mushroom_log.range",
-                        ArtisanConfig.MUSHROOM_LOG_RANGE_Z.get() * 2 + 1, ArtisanConfig.MUSHROOM_LOG_RANGE_Y.get() * 2 + 1, ArtisanConfig.MUSHROOM_LOG_RANGE_X.get() * 2 + 1),
+                        ArtisanConfig.MUSHROOM_LOG_RANGE_Z.get() * 2 + 1, ArtisanConfig.MUSHROOM_LOG_RANGE_Y.get(), ArtisanConfig.MUSHROOM_LOG_RANGE_X.get() * 2 + 1),
                 Component.translatable("jemi.info.mushroom_log.chance"));
     }
 

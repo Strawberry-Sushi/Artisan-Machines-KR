@@ -4,6 +4,7 @@ import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.artisan.registry.ArtisanBlockEntities;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
+import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -48,6 +49,14 @@ public class TapperBlockEntity extends AbstractMachineBlockEntity
         getUpgrades().forEach(o -> o.onRecipeStarted(null, this));
 
         sync();
+    }
+
+    @Override
+    public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades, List<ItemStack> results)
+    {
+        List<ItemStack> list = super.harvest(playerUpgrades, results);
+        startTapping();
+        return list;
     }
 
     @Override

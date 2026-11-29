@@ -1,6 +1,7 @@
 package com.wdiscute.artisan.compat.jade;
 
 import com.wdiscute.artisan.Artisan;
+import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.machines.AbstractMachineBlock;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.machines.AbstractTallMachineBlock;
@@ -9,10 +10,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
+import snownee.jade.api.ui.IElementHelper;
 
 public class ArtisanJadeMachineProvider implements IBlockComponentProvider
 {
@@ -24,6 +27,27 @@ public class ArtisanJadeMachineProvider implements IBlockComponentProvider
             return;
 
         AbstractMachineBlock.State state = adbe.getBlockState().getOptionalValue(AbstractMachineBlock.STATE).orElse(AbstractMachineBlock.State.IDLE);
+
+        if (!state.equals(AbstractMachineBlock.State.IDLE))
+        {
+            IElementHelper helper = IElementHelper.get();
+            for (ChancedStack cs : adbe.recipeResult)
+            {
+                ItemStack is = cs.stack().toStack();
+                if (is.isEmpty())
+                    continue;
+
+                MutableComponent comp = is.getHoverName().copy();
+                if (is.getCount() > 1)
+                    comp.append(" x" + is.getCount());
+
+                if (cs.chance() < 1)
+                    comp.append(Component.translatable("jade.artisan_machines.chance", Math.round(cs.chance() * 100)));
+
+                tooltip.add(helper.smallItem(is));
+                tooltip.append(helper.text(comp));
+            }
+        }
 
         if (state.equals(AbstractMachineBlock.State.WORKING) && adbe.getHoursRemaining() >= 0)
             tooltip.add(Component.translatable("jade.artisan_machines.time_left", time(adbe.getHoursRemaining())));

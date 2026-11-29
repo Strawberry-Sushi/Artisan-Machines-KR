@@ -72,9 +72,9 @@ public class ArtisanConfig
             .defineInRange("mushroom_log_range_x", 3, 0, 32);
 
     public static final ModConfigSpec.IntValue MUSHROOM_LOG_RANGE_Y = BUILDER_SERVER
-            .comment("How many blocks the mushroom log scans on the Y axis in each direction")
+            .comment("How many blocks tall the mushroom log scans, starting at the log's level")
             .translation("artisan_machines.configuration.mushroom_log_range_y")
-            .defineInRange("mushroom_log_range_y", 1, 0, 32);
+            .defineInRange("mushroom_log_range_y", 9, 1, 64);
 
     public static final ModConfigSpec.IntValue MUSHROOM_LOG_RANGE_Z = BUILDER_SERVER
             .comment("How many blocks the mushroom log scans on the Z axis in each direction")

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "artisan_machines:crystalarium",
+    "artisan_machines:deluxe_worm_farm",
+    "artisan_machines:mayonnaise_machine",
+    "artisan_machines:seed_maker",
+    "artisan_machines:bait_maker",
+    "artisan_machines:oil_maker",
+    "artisan_machines:charging_rod",
+    "artisan_machines:espresso_machine",
+    "artisan_machines:hopper",
+    "artisan_machines:mini_hopper"
+  ]
+}

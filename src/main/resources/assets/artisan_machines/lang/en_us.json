@@ -5,6 +5,7 @@
 
   "jade.artisan_machines.time_left" : "%s left",
   "jade.artisan_machines.harvestable" : "Ready to harvest",
+  "jade.artisan_machines.chance" : " (%s%%)",
   "config.jade.plugin_artisan_machines.machine_time" : "Artisan Machine Time",
   "jemi.processing_time.hour" : "%s hour",
   "jemi.processing_time.hours" : "%s hours",
