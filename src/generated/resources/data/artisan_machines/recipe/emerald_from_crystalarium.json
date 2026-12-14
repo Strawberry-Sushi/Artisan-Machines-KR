@@ -2,8 +2,7 @@
   "type": "artisan_machines:crystalarium",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "count": 2,
         "identifier": "minecraft:emerald"
       }

@@ -2,11 +2,22 @@
   "type": "artisan_machines:bait_maker",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "count": 3,
         "identifier": "minecraft:bone"
       }
+    },
+    {
+      "chance": 0.5,
+      "stacks": [
+        {
+          "count": 2,
+          "identifier": "minecraft:bone_meal"
+        },
+        {
+          "identifier": "minecraft:string"
+        }
+      ]
     }
   ],
   "ingredients": [

@@ -2,8 +2,7 @@
   "type": "artisan_machines:preserves_jar",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "identifier": "minecraft:sea_pickle"
       }
     }

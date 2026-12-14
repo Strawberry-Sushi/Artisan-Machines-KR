@@ -28,8 +28,8 @@ public class PreserveQualityUpgrade extends AbstractUpgrade
 
     public static final MapCodec<PreserveQualityUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    RegistryCodecs.homogeneousList(Registries.ITEM).fieldOf("excluded_inputs").forGetter(o -> o.excludedInputs),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).fieldOf("excluded_outputs").forGetter(o -> o.excludedOutputs)
+                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("excluded_inputs", HolderSet.empty()).forGetter(o -> o.excludedInputs),
+                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("excluded_outputs", HolderSet.empty()).forGetter(o -> o.excludedOutputs)
             ).apply(instance, PreserveQualityUpgrade::new));
 
     public PreserveQualityUpgrade()
@@ -47,12 +47,12 @@ public class PreserveQualityUpgrade extends AbstractUpgrade
     @Override
     public List<ItemStack> modifyHarvestResult(AbstractMachineBlockEntity machine, List<ItemStack> results)
     {
-        if(ModList.get().isLoaded("quality_foods"))
+        if(ModList.get().isLoaded("quality_food"))
         {
             List<ItemStack> inputs = new ArrayList<>(machine.items.stream().map(MaybeStack::toStack).toList());
 
-            //remove excluded outputs from items in machine
-            inputs.removeIf(o -> excludedOutputs.contains(o.getItemHolder()));
+            //remove excluded inputs from items in machine
+            inputs.removeIf(o -> excludedInputs.contains(o.getItemHolder()));
 
             //modify results lists to set the quality of each result item stack
             QualityFoodCompat.applyLowestQualityToItem(inputs, results, excludedOutputs);

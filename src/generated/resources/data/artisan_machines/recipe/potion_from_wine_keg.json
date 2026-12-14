@@ -2,8 +2,7 @@
   "type": "artisan_machines:wine_keg",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "data_components_patch": {
           "minecraft:potion_contents": {
             "potion": "minecraft:water"

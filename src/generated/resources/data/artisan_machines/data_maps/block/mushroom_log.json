@@ -1,49 +1,71 @@
 {
   "values": {
     "minecraft:azalea_leaves": {
-      "chance": 0.06,
       "priority": 4,
       "result": {
-        "count": 3,
-        "identifier": "minecraft:glow_berries"
+        "chance": 0.06,
+        "stacks": [
+          {
+            "count": 3,
+            "identifier": "minecraft:glow_berries"
+          },
+          {
+            "identifier": "minecraft:moss_block"
+          }
+        ]
       }
     },
     "minecraft:birch_leaves": {
-      "chance": 0.1,
       "priority": 2,
       "result": {
-        "count": 2,
-        "identifier": "minecraft:red_mushroom"
+        "chance": 0.1,
+        "stacks": {
+          "count": 2,
+          "identifier": "minecraft:red_mushroom"
+        },
+        "stop_on_success": true
       }
     },
     "minecraft:jungle_leaves": {
-      "chance": 0.08,
       "priority": 3,
       "result": {
-        "count": 3,
-        "identifier": "minecraft:bamboo"
+        "chance": 0.08,
+        "stacks": {
+          "count": 3,
+          "identifier": "minecraft:bamboo"
+        },
+        "stop_on_success": true
       }
     },
     "minecraft:nether_wart_block": {
-      "chance": 0.12,
       "priority": 5,
       "result": {
-        "identifier": "minecraft:crimson_fungus"
+        "chance": 0.12,
+        "stacks": {
+          "identifier": "minecraft:crimson_fungus"
+        },
+        "stop_on_success": true
       }
     },
     "minecraft:oak_leaves": {
-      "chance": 0.1,
       "priority": 1,
       "result": {
-        "count": 2,
-        "identifier": "minecraft:brown_mushroom"
+        "chance": 0.1,
+        "stacks": {
+          "count": 2,
+          "identifier": "minecraft:brown_mushroom"
+        },
+        "stop_on_success": true
       }
     },
     "minecraft:warped_wart_block": {
-      "chance": 0.12,
       "priority": 6,
       "result": {
-        "identifier": "minecraft:warped_fungus"
+        "chance": 0.12,
+        "stacks": {
+          "identifier": "minecraft:warped_fungus"
+        },
+        "stop_on_success": true
       }
     }
   }

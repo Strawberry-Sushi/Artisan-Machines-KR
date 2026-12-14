@@ -1,0 +1,62 @@
+{
+  "type": "artisan_machines:recycling_machine",
+  "chanced_results": [
+    {
+      "chance": 0.01,
+      "stacks": {
+        "identifier": "minecraft:diamond"
+      },
+      "stop_on_success": true
+    },
+    {
+      "chance": 0.1,
+      "stacks": [
+        {
+          "identifier": "minecraft:raw_iron"
+        },
+        {
+          "identifier": "minecraft:lapis_lazuli"
+        }
+      ],
+      "stop_on_success": true
+    },
+    {
+      "chance": 0.3,
+      "stacks": {
+        "identifier": "minecraft:raw_copper"
+      },
+      "stop_on_success": true
+    },
+    {
+      "stacks": [
+        {
+          "identifier": "minecraft:cobblestone"
+        },
+        {
+          "identifier": "minecraft:deepslate"
+        }
+      ],
+      "stop_on_success": true
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "minecraft:stone_crafting_materials"
+    },
+    {
+      "tag": "minecraft:stone_crafting_materials"
+    },
+    {
+      "tag": "minecraft:stone_crafting_materials"
+    },
+    {
+      "tag": "minecraft:stone_crafting_materials"
+    },
+    {
+      "tag": "minecraft:stone_crafting_materials"
+    }
+  ],
+  "processing_hours": 2,
+  "rank": 0,
+  "required_upgrades": []
+}

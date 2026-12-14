@@ -2,8 +2,7 @@
   "type": "artisan_machines:deluxe_worm_farm",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "identifier": "minecraft:slime_ball"
       }
     }

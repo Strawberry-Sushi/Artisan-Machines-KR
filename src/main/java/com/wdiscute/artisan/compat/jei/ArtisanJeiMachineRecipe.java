@@ -64,7 +64,7 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
                 .setOverlay(ArtisanJeiPlugin.upgradeOverlay(recipe.requiredUpgrades), 0, 0)
                 .addRichTooltipCallback((view, tooltip) -> ArtisanJeiPlugin.addUpgradeTooltip(tooltip, recipe.requiredUpgrades));
 
-        var rStream = recipe.output.stream().map(o -> Ingredient.of(o.stack().toStack())).toArray(Ingredient[]::new);
+        var rStream = recipe.output.stream().map(o -> Ingredient.of(o.firstStack())).toArray(Ingredient[]::new);
         builder.addOutputSlot(109, 2)
                 .addIngredients(CompoundIngredient.of(rStream))
                 .setStandardSlotBackground();
@@ -88,7 +88,7 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
     @Override
     public ResourceLocation getRegistryName(Recipe recipe)
     {
-        return BuiltInRegistries.ITEM.getKey(recipe.output.getFirst().stack().toStack().getItem());
+        return BuiltInRegistries.ITEM.getKey(recipe.output.getFirst().firstStack().getItem());
     }
 
     public record Recipe(int processing, List<List<ItemStack>> input, List<ChancedStack> output,

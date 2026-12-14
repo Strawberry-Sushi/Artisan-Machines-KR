@@ -31,9 +31,9 @@ public class ArtisanJadeMachineProvider implements IBlockComponentProvider
         if (!state.equals(AbstractMachineBlock.State.IDLE))
         {
             IElementHelper helper = IElementHelper.get();
-            for (ChancedStack cs : adbe.recipeResult)
+            for (ChancedStack cs : ChancedStack.flatten(adbe.recipeResult))
             {
-                ItemStack is = cs.stack().toStack();
+                ItemStack is = cs.firstStack();
                 if (is.isEmpty())
                     continue;
 

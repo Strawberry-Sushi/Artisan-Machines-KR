@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "artisan_machines:raw_copper_from_recycling_machine"
+        "recipe": "artisan_machines:diamond_from_recycling_machine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "artisan_machines:raw_copper_from_recycling_machine"
+      "artisan_machines:diamond_from_recycling_machine"
     ]
   }
 }

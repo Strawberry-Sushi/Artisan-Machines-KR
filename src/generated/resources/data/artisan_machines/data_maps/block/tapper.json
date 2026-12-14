@@ -4,14 +4,13 @@
       "processing_hours": 24,
       "result": [
         {
-          "chance": 1.0,
-          "stack": {
+          "stacks": {
             "identifier": "minecraft:sugar"
           }
         },
         {
           "chance": 0.5,
-          "stack": {
+          "stacks": {
             "identifier": "minecraft:sugar"
           }
         }
@@ -21,8 +20,7 @@
       "processing_hours": 48,
       "result": [
         {
-          "chance": 1.0,
-          "stack": {
+          "stacks": {
             "identifier": "minecraft:honey_bottle"
           }
         }
@@ -32,8 +30,7 @@
       "processing_hours": 24,
       "result": [
         {
-          "chance": 1.0,
-          "stack": {
+          "stacks": {
             "identifier": "minecraft:slime_ball"
           }
         }

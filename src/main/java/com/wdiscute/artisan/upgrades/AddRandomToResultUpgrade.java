@@ -57,7 +57,7 @@ public class AddRandomToResultUpgrade extends AbstractUpgrade
     {
         RandomSource random = machine.getLevel().getRandom();
 
-        List<ItemStack> allItems = new ArrayList<>(stacksToAdd);
+        List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
 
         for (ResourceLocation rl : tagsToAdd)
         {
@@ -67,6 +67,8 @@ public class AddRandomToResultUpgrade extends AbstractUpgrade
             //if tag is present add all items of the tag to the list
             tag.ifPresent(holders -> allItems.addAll(holders.stream().map(o -> o.value().getDefaultInstance()).toList()));
         }
+
+        if (allItems.isEmpty()) return results;
 
         if (random.nextFloat() < chance)
             results.add(allItems.get(random.nextInt(allItems.size())));

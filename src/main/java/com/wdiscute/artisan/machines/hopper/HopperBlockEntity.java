@@ -248,7 +248,7 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
 
     private void harvest(AbstractMachineBlockEntity adbe)
     {
-        List<ItemStack> results = adbe.getHarvestResults();
+        List<ItemStack> results = adbe.getHarvestResults(upgrades);
         if (!canFit(results)) return;
 
         for (ItemStack stack : adbe.harvest(upgrades, results))

@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -40,6 +41,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
     public List<MaybeStack> upgrades = new ArrayList<>();
     public List<MaybeStack> items = new ArrayList<>();
     public List<ChancedStack> recipeResult = List.of();
+    public List<AbstractUpgrade> recipeUpgrades = List.of();
 
     public AbstractMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState)
     {
@@ -89,20 +91,20 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
             List<AbstractUpgrade> list = new ArrayList<>(ArtisanDataMaps.getOrDefault(this).baseUpgrades());
             for (MaybeStack stack : upgrades)
                 list.addAll(ArtisanDataMaps.getOrDefault(stack.toStack()).upgrades());
+            list.addAll(recipeUpgrades);
             upgradesCache = List.copyOf(list);
         }
         return upgradesCache;
     }
 
-    public List<ItemStack> getHarvestResults()
+    public List<ItemStack> getHarvestResults(List<AbstractUpgrade> playerUpgrades)
     {
-        List<ItemStack> results = new ArrayList<>();
-
-        for (ChancedStack chancedStack : recipeResult)
-            if (level.getRandom().nextFloat() < chancedStack.chance())
-                results.add(chancedStack.stack().toStack());
+        List<ItemStack> results = ChancedStack.roll(recipeResult, level.getRandom());
 
         for (AbstractUpgrade upgrade : getUpgrades())
+            results = upgrade.modifyHarvestResult(this, results);
+
+        for (AbstractUpgrade upgrade : playerUpgrades)
             results = upgrade.modifyHarvestResult(this, results);
 
         return results;
@@ -110,7 +112,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
 
     public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades)
     {
-        return harvest(playerUpgrades, getHarvestResults());
+        return harvest(playerUpgrades, getHarvestResults(playerUpgrades));
     }
 
     public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades, List<ItemStack> results)
@@ -118,14 +120,19 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         getUpgrades().forEach(o -> o.onHarvest(this));
         playerUpgrades.forEach(o -> o.onHarvest(this));
 
+        List<AbstractUpgrade> finishedRecipeUpgrades = recipeUpgrades;
+
         items.clear();
         recipeResult = List.of();
+        recipeUpgrades = List.of();
+        invalidateUpgradeCache();
 
         hoursRemaining = -1;
 
         //set back to idle
         level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.IDLE));
         getUpgrades().forEach(o -> o.onFinishedHarvest(this));
+        finishedRecipeUpgrades.forEach(o -> o.onFinishedHarvest(this));
         sync();
 
         return results;
@@ -175,6 +182,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
     public void startRecipe(AbstractArtisanRecipe recipe)
     {
         recipeResult = recipe.getResult();
+        recipeUpgrades = recipe.upgrades;
+        invalidateUpgradeCache();
         //+1 as a recipe put 1 second before daily reset shouldn't be finished
         hoursRemaining = recipe.getHours() + 1;
         lastTickHour = -1;
@@ -253,6 +262,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         ValueHelper.store("upgrades", MaybeStack.CODEC.listOf(), upgrades, tag);
         ValueHelper.store("items", MaybeStack.CODEC.listOf(), items, tag);
         ValueHelper.store("result", ChancedStack.CODEC.listOf(), recipeResult, tag);
+        AbstractUpgrade.CODEC.listOf().encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), recipeUpgrades)
+                .ifSuccess(o -> tag.put("recipe_upgrades", o));
     }
 
     @Override
@@ -266,6 +277,9 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         invalidateUpgradeCache();
         items = new ArrayList<>(ValueHelper.read("items", MaybeStack.CODEC.listOf(), tag).orElse(List.of()));
         recipeResult = new ArrayList<>(ValueHelper.read("result", ChancedStack.CODEC.listOf(), tag).orElse(List.of()));
+        if (tag.contains("recipe_upgrades"))
+            recipeUpgrades = AbstractUpgrade.CODEC.listOf().parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("recipe_upgrades"))
+                    .result().orElse(List.of());
     }
 
     @Override

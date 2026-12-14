@@ -2,8 +2,7 @@
   "type": "artisan_machines:fish_smoker",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "identifier": "minecraft:cooked_cod"
       }
     }
@@ -15,5 +14,10 @@
   ],
   "processing_hours": 1,
   "rank": 0,
-  "required_upgrades": []
+  "required_upgrades": [],
+  "upgrades": [
+    {
+      "type": "artisan_machines:preserve_quality"
+    }
+  ]
 }

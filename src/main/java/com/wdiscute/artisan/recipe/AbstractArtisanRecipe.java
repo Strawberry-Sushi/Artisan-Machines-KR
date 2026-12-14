@@ -27,8 +27,9 @@ public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput
     public List<ChancedStack> result;
     public int processing_hours;
     public int rank;
+    public List<AbstractUpgrade> upgrades;
 
-    public AbstractArtisanRecipe(RecipeType<?> type, List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank)
+    public AbstractArtisanRecipe(RecipeType<?> type, List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank, List<AbstractUpgrade> upgrades)
     {
         this.type = type;
         this.ingredients = ingredients;
@@ -36,6 +37,7 @@ public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput
         this.processing_hours = processing_hours;
         this.requiresUpgrade = requiredUpgrades;
         this.rank = rank;
+        this.upgrades = upgrades;
     }
 
     @Override
@@ -60,7 +62,7 @@ public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput
     @Override
     public ItemStack assemble(ArtisanRecipeInput input, HolderLookup.Provider registries)
     {
-        return this.result.getFirst().stack().toStack();
+        return this.result.getFirst().firstStack();
     }
 
     @Override
@@ -126,7 +128,7 @@ public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries)
     {
-        return this.result.getFirst().stack().toStack();
+        return this.result.getFirst().firstStack();
     }
 
     public List<ChancedStack> getResult()
@@ -142,6 +144,6 @@ public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput
 
     public interface Factory<T extends AbstractArtisanRecipe>
     {
-        T create(List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank);
+        T create(List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank, List<AbstractUpgrade> upgrades);
     }
 }

@@ -9,8 +9,7 @@
           "processing_hours": 8,
           "result": [
             {
-              "chance": 1.0,
-              "stack": {
+              "stacks": {
                 "data_components_patch": {
                   "minecraft:custom_name": "\"Battery\""
                 },

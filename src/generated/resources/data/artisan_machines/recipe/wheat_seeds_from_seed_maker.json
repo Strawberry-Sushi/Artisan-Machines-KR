@@ -2,8 +2,7 @@
   "type": "artisan_machines:seed_maker",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "count": 10,
         "identifier": "minecraft:wheat_seeds"
       }

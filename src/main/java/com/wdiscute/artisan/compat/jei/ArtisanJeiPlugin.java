@@ -213,9 +213,9 @@ public class ArtisanJeiPlugin implements IModPlugin
     {
         List<ChancedStack> result = new ArrayList<>(outputs.size());
 
-        for (ChancedStack chanced : outputs)
+        for (ChancedStack chanced : ChancedStack.flatten(outputs))
         {
-            MaybeStack stack = chanced.stack();
+            MaybeStack stack = chanced.stacks().getFirst();
             if (stack.isEmpty()) continue;
 
             if (chanced.chance() >= 1)
@@ -224,7 +224,7 @@ public class ArtisanJeiPlugin implements IModPlugin
                 for (int i = 0; i < result.size(); i++)
                 {
                     ChancedStack existing = result.get(i);
-                    MaybeStack es = existing.stack();
+                    MaybeStack es = existing.stacks().getFirst();
 
                     if (existing.chance() >= 1
                         && es.identifier().equals(stack.identifier())

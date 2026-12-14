@@ -6,7 +6,6 @@ import com.wdiscute.artisan.registry.ArtisanUpgrades;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class DoubleResultUpgrade extends AbstractUpgrade
@@ -16,7 +15,7 @@ public class DoubleResultUpgrade extends AbstractUpgrade
     @Override
     public List<ItemStack> modifyHarvestResult(AbstractMachineBlockEntity machine, List<ItemStack> results)
     {
-        results.addAll(new ArrayList<>(results));
+        results.addAll(results.stream().map(ItemStack::copy).toList());
         return results;
     }
 

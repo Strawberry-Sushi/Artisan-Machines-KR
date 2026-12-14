@@ -2,8 +2,7 @@
   "type": "artisan_machines:dehydrator",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "identifier": "minecraft:hay_block"
       }
     }

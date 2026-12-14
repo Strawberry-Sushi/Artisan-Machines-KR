@@ -228,7 +228,7 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
             //drop result if harvestable
             if (state.getValue(AbstractMachineBlock.STATE).equals(State.HARVESTABLE))
             {
-                for (ItemStack stack : ambe.getHarvestResults())
+                for (ItemStack stack : ambe.getHarvestResults(List.of()))
                 {
                     Vec3 vec3 = Vec3.atLowerCornerWithOffset(pos, 0.5, 1.01, 0.5).offsetRandom(level.random, 0.7F);
                     ItemEntity itementity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), stack);
@@ -282,7 +282,7 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
                 comp = Component.translatable(hours == 1 ? "jemi.processing_time.hour" : "jemi.processing_time.hours", hours);
             }
 
-            ItemStack stack = adbe.recipeResult.getFirst().stack().toStack();
+            ItemStack stack = adbe.recipeResult.getFirst().firstStack();
             player.displayClientMessage(Component.translatable("block.artisan_machines.machine.currently_making",
                             stack.getHoverName(), stack.getCount() == 1 ? "- " : "x" + stack.getCount() + " - ")
                     .append(comp), true);

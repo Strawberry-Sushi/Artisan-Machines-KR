@@ -2,8 +2,8 @@ package com.wdiscute.artisan.compat.jei;
 
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ArtisanConfig;
+import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
-import com.wdiscute.utils.MaybeStack;
 import com.wdiscute.utils.ScreenUtils;
 import com.wdiscute.utils.Utils;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -52,7 +52,7 @@ public class ArtisanJeiMushroomLogRecipe extends AbstractRecipeCategory<ArtisanJ
                 .setStandardSlotBackground();
 
         builder.addOutputSlot(109, 2)
-                .addItemStack(recipe.output.toStack())
+                .addItemStacks(recipe.output.toStacks())
                 .setStandardSlotBackground();
     }
 
@@ -85,12 +85,18 @@ public class ArtisanJeiMushroomLogRecipe extends AbstractRecipeCategory<ArtisanJ
             tooltip.addAll(font.getSplitter().splitLines(Component.translatable("jemi.mushroom_log.chance.tooltip"), 150, Style.EMPTY));
 
         if (mouseX >= 2 && mouseX < 2 + font.width(priorityText(recipe)) && mouseY >= 31 && mouseY < 31 + font.lineHeight)
+        {
             tooltip.addAll(font.getSplitter().splitLines(Component.translatable("jemi.mushroom_log.priority.tooltip"), 150, Style.EMPTY));
+
+            //stop on success
+            if (recipe.output.stopOnSuccess())
+                tooltip.addAll(font.getSplitter().splitLines(Component.translatable("jemi.mushroom_log.stop_on_success.tooltip"), 150, Style.EMPTY));
+        }
     }
 
     private static Component chanceText(Recipe recipe)
     {
-        float pct = recipe.chance * 100;
+        float pct = recipe.output.chance() * 100;
         String chance = pct == (int) pct ? String.valueOf((int) pct) : String.valueOf(pct);
 
         return Component.translatable("jemi.mushroom_log.chance", chance);
@@ -107,15 +113,14 @@ public class ArtisanJeiMushroomLogRecipe extends AbstractRecipeCategory<ArtisanJ
         return BuiltInRegistries.BLOCK.getKey(recipe.block);
     }
 
-    public record Recipe(Block block, MaybeStack output, float chance, int priority)
+    public record Recipe(Block block, ChancedStack output, int priority)
     {
-        public static Recipe of(ResourceKey<Block> key, Utils.Trio<MaybeStack, Float, Integer> trio)
+        public static Recipe of(ResourceKey<Block> key, Utils.Duo<ChancedStack, Integer> duo)
         {
             return new Recipe(
                     BuiltInRegistries.BLOCK.get(key),
-                    trio.first(),
-                    trio.second(),
-                    trio.third()
+                    duo.first(),
+                    duo.second()
             );
         }
     }

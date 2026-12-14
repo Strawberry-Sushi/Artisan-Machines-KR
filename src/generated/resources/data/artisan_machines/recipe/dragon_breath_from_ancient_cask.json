@@ -2,8 +2,7 @@
   "type": "artisan_machines:ancient_cask",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "identifier": "minecraft:dragon_breath"
       }
     }

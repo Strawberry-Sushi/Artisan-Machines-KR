@@ -109,8 +109,7 @@
           "processing_hours": 4,
           "result": [
             {
-              "chance": 1.0,
-              "stack": {
+              "stacks": {
                 "identifier": "minecraft:slime_ball"
               }
             }

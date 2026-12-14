@@ -2,8 +2,7 @@
   "type": "artisan_machines:cheese_press",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "identifier": "minecraft:yellow_wool"
       }
     }

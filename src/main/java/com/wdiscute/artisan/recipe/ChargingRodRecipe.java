@@ -4,6 +4,7 @@ import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanRecipeSerializers;
 import com.wdiscute.artisan.registry.ArtisanRecipeTypes;
+import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -12,9 +13,9 @@ import java.util.List;
 
 public class ChargingRodRecipe extends AbstractArtisanRecipe
 {
-    public ChargingRodRecipe(List<Ingredient> ingredients, List<ChancedStack> result, int processing_days, List<Ingredient> requiredUpgrades, int rank)
+    public ChargingRodRecipe(List<Ingredient> ingredients, List<ChancedStack> result, int processing_days, List<Ingredient> requiredUpgrades, int rank, List<AbstractUpgrade> upgrades)
     {
-        super(ArtisanRecipeTypes.AGING_CASK.get(), ingredients, result, processing_days, requiredUpgrades, rank);
+        super(ArtisanRecipeTypes.AGING_CASK.get(), ingredients, result, processing_days, requiredUpgrades, rank, upgrades);
     }
 
     @Override

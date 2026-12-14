@@ -49,7 +49,7 @@ public class ArtisanJeiTapperRecipe extends AbstractRecipeCategory<ArtisanJeiTap
                 .addItemStack(ArtisanBlocks.TAPPER.get().asItem().getDefaultInstance())
                 .setStandardSlotBackground();
 
-        var rStream = recipe.output.stream().map(o -> Ingredient.of(o.stack().toStack())).toArray(Ingredient[]::new);
+        var rStream = recipe.output.stream().map(o -> Ingredient.of(o.firstStack())).toArray(Ingredient[]::new);
         builder.addOutputSlot(109, 2)
                 .addIngredients(CompoundIngredient.of(rStream))
                 .setStandardSlotBackground();

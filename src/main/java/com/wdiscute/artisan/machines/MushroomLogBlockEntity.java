@@ -72,30 +72,31 @@ public class MushroomLogBlockEntity extends AbstractMachineBlockEntity
         int z = ArtisanConfig.MUSHROOM_LOG_RANGE_Z.get();
 
         Map<Block, Integer> counts = new HashMap<>();
-        Map<Block, Utils.Trio<MaybeStack, Float, Integer>> data = new HashMap<>();
+        Map<Block, Utils.Duo<ChancedStack, Integer>> data = new HashMap<>();
 
         for (BlockPos bp : BlockPos.betweenClosed(worldPosition.offset(-x, 0, -z), worldPosition.offset(x, y - 1, z)))
         {
             BlockState bs = level.getBlockState(bp);
-            Utils.Trio<MaybeStack, Float, Integer> trio = ArtisanDataMaps.getMushroomLog(bs);
-            if (trio == null)
+            Utils.Duo<ChancedStack, Integer> duo = ArtisanDataMaps.getMushroomLog(bs);
+            if (duo == null)
                 continue;
 
             counts.merge(bs.getBlock(), 1, Integer::sum);
-            data.put(bs.getBlock(), trio);
+            data.put(bs.getBlock(), duo);
         }
 
         List<Block> blocks = new ArrayList<>(data.keySet());
-        blocks.sort(Comparator.comparingInt((Block o) -> data.get(o).third()).reversed());
+        blocks.sort(Comparator.comparingInt((Block o) -> data.get(o).second()).reversed());
 
+        List<ChancedStack> chancedStacks = new ArrayList<>();
         for (Block block : blocks)
         {
-            Utils.Trio<MaybeStack, Float, Integer> trio = data.get(block);
-            if (level.getRandom().nextFloat() < trio.second() * counts.get(block))
-                return List.of(new ChancedStack(trio.first()));
+            ChancedStack chancedStack = data.get(block).first();
+            //chance scales with block count
+            chancedStacks.add(new ChancedStack(chancedStack.stacks(), chancedStack.chance() * counts.get(block), chancedStack.stopOnSuccess()));
         }
 
-        return List.of();
+        return ChancedStack.roll(chancedStacks, level.getRandom()).stream().map(o -> new ChancedStack(new MaybeStack(o))).toList();
     }
 
     @Override

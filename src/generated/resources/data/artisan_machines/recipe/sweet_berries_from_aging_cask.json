@@ -2,8 +2,7 @@
   "type": "artisan_machines:aging_cask",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "data_components_patch": {
           "minecraft:enchantment_glint_override": true,
           "minecraft:food": {

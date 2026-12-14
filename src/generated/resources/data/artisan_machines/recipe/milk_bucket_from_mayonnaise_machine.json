@@ -2,8 +2,7 @@
   "type": "artisan_machines:mayonnaise_machine",
   "chanced_results": [
     {
-      "chance": 1.0,
-      "stack": {
+      "stacks": {
         "data_components_patch": {
           "minecraft:item_name": "\"Mayo (for real)\""
         },

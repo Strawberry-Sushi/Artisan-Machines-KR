@@ -48,7 +48,7 @@ public class AddAllToResultUpgrade extends AbstractUpgrade
     {
         RandomSource random = machine.getLevel().getRandom();
 
-        List<ItemStack> allItems = new ArrayList<>(stacksToAdd);
+        List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
 
         tagsToAdd.forEach(tag -> allItems.addAll(tag.stream().map(o -> o.value().getDefaultInstance()).toList()));
 

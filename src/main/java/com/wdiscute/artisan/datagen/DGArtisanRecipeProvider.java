@@ -3,6 +3,7 @@ package com.wdiscute.artisan.datagen;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.recipe.*;
 import com.wdiscute.artisan.registry.ArtisanItems;
+import com.wdiscute.artisan.upgrades.PreserveQualityUpgrade;
 import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -156,25 +157,27 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .save(output);
 
         //fish smoker
-        new ArtisanRecipeBuilder(
+        ArtisanRecipeBuilder smokedCod = new ArtisanRecipeBuilder(
                 Items.COOKED_COD.getDefaultInstance(),
                 FishSmokerRecipe::new,
                 1,
                 Ingredient.of(Items.COD)
         )
                 .group("fish_smoker")
-                .unlockedBy("has_cod", has(Items.COD))
-                .save(output);
+                .unlockedBy("has_cod", has(Items.COD));
+        smokedCod.setUpgrades(List.of(new PreserveQualityUpgrade()));
+        smokedCod.save(output);
 
-        new ArtisanRecipeBuilder(
+        ArtisanRecipeBuilder smokedSalmon = new ArtisanRecipeBuilder(
                 Items.COOKED_SALMON.getDefaultInstance(),
                 FishSmokerRecipe::new,
                 1,
                 Ingredient.of(Items.SALMON)
         )
                 .group("fish_smoker")
-                .unlockedBy("has_salmon", has(Items.SALMON))
-                .save(output);
+                .unlockedBy("has_salmon", has(Items.SALMON));
+        smokedSalmon.setUpgrades(List.of(new PreserveQualityUpgrade()));
+        smokedSalmon.save(output);
 
 
         //dehydrator
@@ -278,12 +281,11 @@ public class DGArtisanRecipeProvider extends RecipeProvider
         //recycling machine
         new ArtisanRecipeBuilder(
                 List.of(
-                        new ChancedStack(new MaybeStack(Items.RAW_COPPER), 0.3f),
-                        new ChancedStack(new MaybeStack(Items.RAW_IRON), 0.1f),
-                        new ChancedStack(new MaybeStack(Items.LAPIS_LAZULI), 0.1f),
-                        new ChancedStack(new MaybeStack(Items.DIAMOND), 0.01f),
-                        new ChancedStack(new MaybeStack(Items.COBBLESTONE), 0.7f),
-                        new ChancedStack(new MaybeStack(Items.DEEPSLATE), 0.6f)
+                        //rarest tier first, each stops the rest on success
+                        new ChancedStack(List.of(new MaybeStack(Items.DIAMOND)), 0.01f, true),
+                        new ChancedStack(List.of(new MaybeStack(Items.RAW_IRON), new MaybeStack(Items.LAPIS_LAZULI)), 0.1f, true),
+                        new ChancedStack(List.of(new MaybeStack(Items.RAW_COPPER)), 0.3f, true),
+                        new ChancedStack(List.of(new MaybeStack(Items.COBBLESTONE), new MaybeStack(Items.DEEPSLATE)), 1, true)
                 ),
                 RecyclingMachineRecipe::new,
                 2,
@@ -299,7 +301,10 @@ public class DGArtisanRecipeProvider extends RecipeProvider
 
         //bait maker
         new ArtisanRecipeBuilder(
-                List.of(new ChancedStack(new MaybeStack(Items.BONE, 3))),
+                List.of(
+                        new ChancedStack(new MaybeStack(Items.BONE, 3)),
+                        new ChancedStack(List.of(new MaybeStack(Items.BONE_MEAL, 2), new MaybeStack(Items.STRING)), 0.5f, false)
+                ),
                 BaitMakerRecipe::new,
                 2,
                 Ingredient.of(Items.SALMON)
