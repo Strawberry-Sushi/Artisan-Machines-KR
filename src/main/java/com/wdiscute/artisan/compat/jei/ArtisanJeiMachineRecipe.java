@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.List;
@@ -64,10 +63,10 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
                 .setOverlay(ArtisanJeiPlugin.upgradeOverlay(recipe.requiredUpgrades), 0, 0)
                 .addRichTooltipCallback((view, tooltip) -> ArtisanJeiPlugin.addUpgradeTooltip(tooltip, recipe.requiredUpgrades));
 
-        var rStream = recipe.output.stream().map(o -> Ingredient.of(o.firstStack())).toArray(Ingredient[]::new);
         builder.addOutputSlot(109, 2)
-                .addIngredients(CompoundIngredient.of(rStream))
-                .setStandardSlotBackground();
+                .addItemStacks(recipe.output.stream().map(ChancedStack::firstStack).toList())
+                .setStandardSlotBackground()
+                .addRichTooltipCallback((view, tooltip) -> ArtisanJeiPlugin.addOutputsTooltip(tooltip, recipe.output));
     }
 
     @Override

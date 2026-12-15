@@ -3,6 +3,7 @@ package com.wdiscute.artisan.machines;
 import com.mojang.serialization.Codec;
 import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.ChancedStack;
+import com.wdiscute.artisan.event.MachineEvent;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.upgrades.AbstractUpgrade;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -107,7 +109,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         for (AbstractUpgrade upgrade : playerUpgrades)
             results = upgrade.modifyHarvestResult(this, results);
 
-        return results;
+        return NeoForge.EVENT_BUS.post(new MachineEvent.HarvestResults(this, playerUpgrades, results)).results;
     }
 
     public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades)
@@ -135,6 +137,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         finishedRecipeUpgrades.forEach(o -> o.onFinishedHarvest(this));
         sync();
 
+        NeoForge.EVENT_BUS.post(new MachineEvent.Harvested(this, playerUpgrades, results));
+
         return results;
     }
 
@@ -158,7 +162,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
 
             if (level.isClientSide) return true;
 
-            startRecipe(recipe);
+            if (!startRecipe(recipe)) continue;
 
             if (consume)
             {
@@ -179,18 +183,22 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         return false;
     }
 
-    public void startRecipe(AbstractArtisanRecipe recipe)
+    public boolean startRecipe(AbstractArtisanRecipe recipe)
     {
-        recipeResult = recipe.getResult();
-        recipeUpgrades = recipe.upgrades;
+        MachineEvent.StartRecipe event = NeoForge.EVENT_BUS.post(new MachineEvent.StartRecipe(this, recipe));
+        if (event.isCanceled()) return false;
+
+        recipeResult = event.results;
+        recipeUpgrades = event.upgrades;
         invalidateUpgradeCache();
         //+1 as a recipe put 1 second before daily reset shouldn't be finished
-        hoursRemaining = recipe.getHours() + 1;
+        hoursRemaining = event.processingHours + 1;
         lastTickHour = -1;
         level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.WORKING));
         getUpgrades().forEach(o -> o.onRecipeStarted(recipe, this));
 
         sync();
+        return true;
     }
 
     public void sync()
@@ -247,6 +255,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
             }
 
             level.setBlockAndUpdate(worldPosition, state.setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.HARVESTABLE));
+            NeoForge.EVENT_BUS.post(new MachineEvent.Finished(this));
         }
 
         sync();

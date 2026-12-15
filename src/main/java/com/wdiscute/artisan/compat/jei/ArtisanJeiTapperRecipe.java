@@ -16,9 +16,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.List;
@@ -49,10 +47,10 @@ public class ArtisanJeiTapperRecipe extends AbstractRecipeCategory<ArtisanJeiTap
                 .addItemStack(ArtisanBlocks.TAPPER.get().asItem().getDefaultInstance())
                 .setStandardSlotBackground();
 
-        var rStream = recipe.output.stream().map(o -> Ingredient.of(o.firstStack())).toArray(Ingredient[]::new);
         builder.addOutputSlot(109, 2)
-                .addIngredients(CompoundIngredient.of(rStream))
-                .setStandardSlotBackground();
+                .addItemStacks(recipe.output.stream().map(ChancedStack::firstStack).toList())
+                .setStandardSlotBackground()
+                .addRichTooltipCallback((view, tooltip) -> ArtisanJeiPlugin.addOutputsTooltip(tooltip, recipe.output));
     }
 
     @Override

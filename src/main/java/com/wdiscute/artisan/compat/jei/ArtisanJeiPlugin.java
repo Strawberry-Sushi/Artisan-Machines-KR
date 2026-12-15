@@ -3,6 +3,7 @@ package com.wdiscute.artisan.compat.jei;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.ChancedStack;
+import com.wdiscute.artisan.ItemLineTooltip;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanRecipeTypes;
@@ -209,6 +210,30 @@ public class ArtisanJeiPlugin implements IModPlugin
         }
     }
 
+    public static void addOutputsTooltip(ITooltipBuilder tooltip, List<ChancedStack> outputs)
+    {
+        //single guaranteed output
+        if (outputs.size() == 1 && outputs.getFirst().chance() >= 1) return;
+
+        tooltip.add(Component.translatable("jemi.output.possible_outputs").withStyle(ChatFormatting.GOLD));
+
+        for (ChancedStack output : outputs)
+        {
+            ItemStack stack = output.firstStack();
+            if (stack.isEmpty()) continue;
+
+            MutableComponent name = stack.getHoverName().copy();
+            if (stack.getCount() > 1)
+                name.append(" x" + stack.getCount());
+
+            float pct = Math.round(output.chance() * 1000) / 10f;
+            String chance = pct == (int) pct ? String.valueOf((int) pct) : String.valueOf(pct);
+
+            //item icon, name and chance
+            tooltip.add(new ItemLineTooltip(stack, Component.translatable("jemi.output.line", name, chance).withStyle(ChatFormatting.GRAY)));
+        }
+    }
+
     public static List<ChancedStack> condenseOutputs(List<ChancedStack> outputs)
     {
         List<ChancedStack> result = new ArrayList<>(outputs.size());
@@ -231,7 +256,7 @@ public class ArtisanJeiPlugin implements IModPlugin
                         && es.patch().equals(stack.patch()))
                     {
                         result.set(i, new ChancedStack(
-                                new MaybeStack(es.identifier(), es.count() + stack.count(), es.patch())));
+                                List.of(new MaybeStack(es.identifier(), es.count() + stack.count(), es.patch())), 1, existing.stopOnSuccess()));
                         merged = true;
                         break;
                     }

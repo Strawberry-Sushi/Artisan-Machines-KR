@@ -23,6 +23,8 @@
   "jemi.mushroom_log.chance.tooltip" : "Each of these blocks around the Mushroom Log adds this %% to the total chance of this harvest being chosen.",
   "jemi.mushroom_log.priority.tooltip" : "Higher priority harvests are rolled first. Every harvest whose roll succeeds grows, until one that stops on success.",
   "jemi.mushroom_log.stop_on_success.tooltip" : "This harvest stops on success: if it grows, lower priority harvests are not rolled.",
+  "jemi.output.possible_outputs" : "Possible Outputs:",
+  "jemi.output.line" : "%s - %s%%",
   "jemi.hopper_fuel.charge" : "%s charge",
   "jemi.hopper_fuel.charges" : "%s charges",
 

@@ -94,7 +94,7 @@ public record ChancedStack(List<MaybeStack> stacks, float chance, boolean stopOn
         for (ChancedStack chancedStack : chancedStacks)
         {
             for (MaybeStack stack : chancedStack.stacks)
-                list.add(new ChancedStack(stack, reachChance * chancedStack.chance));
+                list.add(new ChancedStack(List.of(stack), reachChance * chancedStack.chance, chancedStack.stopOnSuccess));
 
             if (chancedStack.stopOnSuccess)
                 reachChance *= 1 - chancedStack.chance;
