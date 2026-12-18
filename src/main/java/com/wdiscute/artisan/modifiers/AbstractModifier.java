@@ -1,6 +1,5 @@
 package com.wdiscute.artisan.modifiers;
 
-import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.wdiscute.artisan.Artisan;
@@ -8,12 +7,9 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.utils.EntryOrTag;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -133,39 +129,6 @@ public abstract class AbstractModifier
     public static Component tagName(TagKey<?> tag)
     {
         return Component.translatableWithFallback(Tags.getTagTranslationKey(tag), "#" + tag.location());
-    }
-
-    //an id, a #tag, or a list of them
-    public static <T> Codec<List<EntryOrTag<T>>> entries(ResourceKey<? extends Registry<T>> registry)
-    {
-        Codec<EntryOrTag<T>> codec = EntryOrTag.codec(registry);
-        return Codec.either(codec, codec.listOf()).xmap(o -> o.map(List::of, l -> l), AbstractModifier::compact);
-    }
-
-    //single entries are written without the list
-    private static <T> Either<EntryOrTag<T>, List<EntryOrTag<T>>> compact(List<EntryOrTag<T>> list)
-    {
-        if (list.size() == 1) return Either.left(list.getFirst());
-        return Either.right(list);
-    }
-
-    public static <T> boolean matches(List<EntryOrTag<T>> entries, Holder<T> holder, Registry<T> registry)
-    {
-        return entries.stream().anyMatch(o -> o.matches(holder, registry));
-    }
-
-    //every entry, with tags expanded
-    public static <T> List<Holder<T>> holders(List<EntryOrTag<T>> entries, Registry<T> registry)
-    {
-        List<Holder<T>> list = new ArrayList<>();
-        for (EntryOrTag<T> entry : entries)
-        {
-            if (entry instanceof EntryOrTag.Entry<T> e)
-                registry.getHolder(e.key()).ifPresent(list::add);
-            if (entry instanceof EntryOrTag.Tag<T> t)
-                registry.getTag(t.tag()).ifPresent(o -> o.forEach(list::add));
-        }
-        return list;
     }
 
     public void onHarvest(AbstractMachineBlockEntity machine)

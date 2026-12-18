@@ -28,7 +28,7 @@ public class SetComponentsModifier extends AbstractModifier
             instance.group(
                     DataComponentPatch.CODEC.fieldOf("components").forGetter(o -> o.components),
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(o -> o.chance),
-                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
             ).apply(instance, SetComponentsModifier::new));
 
     public SetComponentsModifier()
@@ -51,7 +51,7 @@ public class SetComponentsModifier extends AbstractModifier
         for (ItemStack result : results)
         {
             if (outputs.isPresent())
-                if (!matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
+                if (!EntryOrTag.matchesAny(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
             result.applyComponents(components);
         }

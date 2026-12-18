@@ -41,16 +41,16 @@ public record MachineCondition
     public static final Codec<MachineCondition> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     ResourceKey.codec(Registries.DIMENSION).listOf().optionalFieldOf("dimensions").forGetter(MachineCondition::dimensions),
-                    AbstractModifier.entries(Registries.BIOME).optionalFieldOf("biomes").forGetter(MachineCondition::biomes),
+                    EntryOrTag.listCodec(Registries.BIOME).optionalFieldOf("biomes").forGetter(MachineCondition::biomes),
                     StringRepresentable.fromEnum(Weather::values).optionalFieldOf("weather").forGetter(MachineCondition::weather),
                     StringRepresentable.fromEnum(Time::values).optionalFieldOf("time").forGetter(MachineCondition::time),
                     Codec.INT.optionalFieldOf("min_y").forGetter(MachineCondition::minY),
                     Codec.INT.optionalFieldOf("max_y").forGetter(MachineCondition::maxY),
                     Codec.BOOL.optionalFieldOf("sees_sky").forGetter(MachineCondition::seesSky),
-                    AbstractModifier.entries(Registries.BLOCK).optionalFieldOf("nearby_blocks").forGetter(MachineCondition::nearbyBlocks),
+                    EntryOrTag.listCodec(Registries.BLOCK).optionalFieldOf("nearby_blocks").forGetter(MachineCondition::nearbyBlocks),
                     Codec.INT.optionalFieldOf("nearby_radius", 2).forGetter(MachineCondition::nearbyRadius),
-                    AbstractModifier.entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(MachineCondition::inputs),
-                    AbstractModifier.entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(MachineCondition::outputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("inputs").forGetter(MachineCondition::inputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("outputs").forGetter(MachineCondition::outputs),
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(MachineCondition::chance)
             ).apply(instance, MachineCondition::new));
 
@@ -93,7 +93,7 @@ public record MachineCondition
 
         //biome
         if (biomes.isPresent())
-            if (!AbstractModifier.matches(biomes.get(), level.getBiome(pos), level.registryAccess().registryOrThrow(Registries.BIOME))) return false;
+            if (!EntryOrTag.matchesAny(biomes.get(), level.getBiome(pos), level.registryAccess().registryOrThrow(Registries.BIOME))) return false;
 
         //weather
         if (weather.isPresent())
@@ -132,7 +132,7 @@ public record MachineCondition
         {
             boolean found = false;
             for (BlockPos bp : BlockPos.betweenClosed(pos.offset(-nearbyRadius, -nearbyRadius, -nearbyRadius), pos.offset(nearbyRadius, nearbyRadius, nearbyRadius)))
-                if (!bp.equals(pos) && AbstractModifier.matches(nearbyBlocks.get(), level.getBlockState(bp).getBlockHolder(), BuiltInRegistries.BLOCK))
+                if (!bp.equals(pos) && EntryOrTag.matchesAny(nearbyBlocks.get(), level.getBlockState(bp).getBlockHolder(), BuiltInRegistries.BLOCK))
                     found = true;
 
             if (!found) return false;
@@ -140,11 +140,11 @@ public record MachineCondition
 
         //items inside the machine
         if (inputs.isPresent())
-            if (machine.items.stream().map(MaybeStack::toStack).noneMatch(o -> AbstractModifier.matches(inputs.get(), o.getItemHolder(), BuiltInRegistries.ITEM))) return false;
+            if (machine.items.stream().map(MaybeStack::toStack).noneMatch(o -> EntryOrTag.matchesAny(inputs.get(), o.getItemHolder(), BuiltInRegistries.ITEM))) return false;
 
         //items the machine is making
         if (outputs.isPresent())
-            if (machine.recipeResult.stream().flatMap(o -> o.toStacks().stream()).map(ItemStack::getItemHolder).noneMatch(o -> AbstractModifier.matches(outputs.get(), o, BuiltInRegistries.ITEM))) return false;
+            if (machine.recipeResult.stream().flatMap(o -> o.toStacks().stream()).map(ItemStack::getItemHolder).noneMatch(o -> EntryOrTag.matchesAny(outputs.get(), o, BuiltInRegistries.ITEM))) return false;
 
         //random chance
         return level.getRandom().nextFloat() < chance;

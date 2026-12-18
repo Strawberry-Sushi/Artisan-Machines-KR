@@ -28,7 +28,7 @@ public class MultiplyOutputModifier extends AbstractModifier
             instance.group(
                     Codec.FLOAT.optionalFieldOf("multiplier", 2f).forGetter(o -> o.multiplier),
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(o -> o.chance),
-                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
             ).apply(instance, MultiplyOutputModifier::new));
 
     public MultiplyOutputModifier()
@@ -53,7 +53,7 @@ public class MultiplyOutputModifier extends AbstractModifier
         for (ItemStack result : results)
         {
             //outputs that aren't multiplied
-            boolean matches = outputs.isEmpty() || matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM);
+            boolean matches = outputs.isEmpty() || EntryOrTag.matchesAny(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM);
             if (!matches)
             {
                 multiplied.add(result);

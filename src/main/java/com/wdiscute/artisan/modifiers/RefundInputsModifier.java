@@ -27,7 +27,7 @@ public class RefundInputsModifier extends AbstractModifier
     public static final MapCodec<RefundInputsModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(o -> o.chance),
-                    entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs)
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs)
             ).apply(instance, RefundInputsModifier::new));
 
     public RefundInputsModifier()
@@ -51,7 +51,7 @@ public class RefundInputsModifier extends AbstractModifier
         {
             ItemStack input = stack.toStack();
             if (inputs.isPresent())
-                if (!matches(inputs.get(), input.getItemHolder(), BuiltInRegistries.ITEM)) continue;
+                if (!EntryOrTag.matchesAny(inputs.get(), input.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
             if (random.nextFloat() < chance)
                 results.add(input.copy());

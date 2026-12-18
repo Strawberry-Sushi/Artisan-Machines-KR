@@ -119,13 +119,13 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
         poseStack.scale(a[0], a[1], a[0]);
         poseStack.translate(-0.5, 0, -0.5);
 
-        tesselate(level, state, pos.above(), state.getSeed(pos), poseStack, bufferSource);
+        tesselate(level, state, pos, state.getSeed(pos), poseStack, bufferSource);
 
         BlockState above = level.getBlockState(pos.above());
         if (AbstractTallMachineBlock.isUpper(above))
         {
             poseStack.translate(0, 1, 0);
-            tesselate(level, above, pos.above(2), state.getSeed(pos), poseStack, bufferSource);
+            tesselate(level, above, pos.above(), state.getSeed(pos), poseStack, bufferSource);
         }
 
         poseStack.popPose();
@@ -145,7 +145,7 @@ public class MachineBlockRenderer implements BlockEntityRenderer<AbstractMachine
                     pos,
                     poseStack,
                     bufferSource.getBuffer(RenderTypeHelper.getMovingBlockRenderType(renderType)),
-                    true,
+                    false,
                     random,
                     seed,
                     OverlayTexture.NO_OVERLAY,

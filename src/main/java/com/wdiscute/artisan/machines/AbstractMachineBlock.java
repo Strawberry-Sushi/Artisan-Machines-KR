@@ -1,6 +1,7 @@
 package com.wdiscute.artisan.machines;
 
 import com.mojang.serialization.MapCodec;
+import com.wdiscute.artisan.event.MachineEvent;
 import com.wdiscute.artisan.registry.ArtisanDataAttachments;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.upgrades.MachineSettings;
@@ -36,6 +37,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -253,7 +255,11 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
             //drop result if harvestable
             if (state.getValue(AbstractMachineBlock.STATE).equals(State.HARVESTABLE))
             {
-                for (ItemStack stack : ambe.getHarvestResults(List.of()))
+                List<ItemStack> results = ambe.getHarvestResults(List.of());
+                ambe.getModifiers().forEach(o -> o.onHarvest(ambe));
+                NeoForge.EVENT_BUS.post(new MachineEvent.Harvested(ambe, List.of(), results));
+
+                for (ItemStack stack : results)
                 {
                     Vec3 vec3 = Vec3.atLowerCornerWithOffset(pos, 0.5, 1.01, 0.5).offsetRandom(level.random, 0.7F);
                     ItemEntity itementity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), stack);

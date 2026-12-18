@@ -4,15 +4,15 @@ loaderVersion="[2,]"
 
 license="${mod_license}"
 
-issueTrackerURL="https://discord.gg/WsuFsGSegD"
+issueTrackerURL="https://github.com/wdiscute/Artisan-Machines/issues"
 
 [[mods]]
 modId="artisan_machines"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="http://curseforge.com/minecraft/mc-mods/artisan-machines"
+displayURL="https://cloudywd.dev/mods/artisan-machines/"
 logoFile = "icon.png"
-mod_authors="${mod_authors}"
+authors="${mod_authors}"
 description='''Artisan Machines straight out of your favorite farming-dating simulator'''
 
 #[[mixins]]

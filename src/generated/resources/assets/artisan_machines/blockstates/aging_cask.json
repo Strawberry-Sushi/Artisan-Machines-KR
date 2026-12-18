@@ -5,7 +5,7 @@
       "y": 90
     },
     "facing=east,state=harvestable,upgraded=true": {
-      "model": "artisan_machines:block/aging_cask_harvestable",
+      "model": "artisan_machines:block/aging_cask_harvestable_upgraded",
       "y": 90
     },
     "facing=east,state=idle,upgraded=false": {
@@ -28,7 +28,7 @@
       "model": "artisan_machines:block/aging_cask_harvestable"
     },
     "facing=north,state=harvestable,upgraded=true": {
-      "model": "artisan_machines:block/aging_cask_harvestable"
+      "model": "artisan_machines:block/aging_cask_harvestable_upgraded"
     },
     "facing=north,state=idle,upgraded=false": {
       "model": "artisan_machines:block/aging_cask_idle"
@@ -47,7 +47,7 @@
       "y": 180
     },
     "facing=south,state=harvestable,upgraded=true": {
-      "model": "artisan_machines:block/aging_cask_harvestable",
+      "model": "artisan_machines:block/aging_cask_harvestable_upgraded",
       "y": 180
     },
     "facing=south,state=idle,upgraded=false": {
@@ -71,7 +71,7 @@
       "y": 270
     },
     "facing=west,state=harvestable,upgraded=true": {
-      "model": "artisan_machines:block/aging_cask_harvestable",
+      "model": "artisan_machines:block/aging_cask_harvestable_upgraded",
       "y": 270
     },
     "facing=west,state=idle,upgraded=false": {

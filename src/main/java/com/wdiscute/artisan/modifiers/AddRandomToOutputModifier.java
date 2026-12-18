@@ -51,7 +51,7 @@ public class AddRandomToOutputModifier extends AbstractModifier
 
         List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
 
-        holders(tagsToAdd, BuiltInRegistries.ITEM).forEach(o -> allItems.add(o.value().getDefaultInstance()));
+        EntryOrTag.getHolders(tagsToAdd, BuiltInRegistries.ITEM).forEach(o -> allItems.add(o.value().getDefaultInstance()));
 
         if (allItems.isEmpty()) return results;
 

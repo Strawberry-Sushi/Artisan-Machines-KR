@@ -27,8 +27,8 @@ public class CopyComponentsModifier extends AbstractModifier
     public static final MapCodec<CopyComponentsModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     BuiltInRegistries.DATA_COMPONENT_TYPE.byNameCodec().listOf().fieldOf("components").forGetter(o -> o.components),
-                    entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
-                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
             ).apply(instance, CopyComponentsModifier::new));
 
     public CopyComponentsModifier()
@@ -54,7 +54,7 @@ public class CopyComponentsModifier extends AbstractModifier
             {
                 ItemStack input = stack.toStack();
                 if (inputs.isPresent())
-                    if (!matches(inputs.get(), input.getItemHolder(), BuiltInRegistries.ITEM)) continue;
+                    if (!EntryOrTag.matchesAny(inputs.get(), input.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
                 if (from.isEmpty() && input.has(type))
                     from = input;
@@ -65,7 +65,7 @@ public class CopyComponentsModifier extends AbstractModifier
             for (ItemStack result : results)
             {
                 if (outputs.isPresent())
-                    if (!matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
+                    if (!EntryOrTag.matchesAny(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
                 copy(type, from, result);
             }

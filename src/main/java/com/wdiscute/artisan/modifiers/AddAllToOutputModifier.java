@@ -51,7 +51,7 @@ public class AddAllToOutputModifier extends AbstractModifier
 
         List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
 
-        holders(tagsToAdd, BuiltInRegistries.ITEM).forEach(o -> allItems.add(o.value().getDefaultInstance()));
+        EntryOrTag.getHolders(tagsToAdd, BuiltInRegistries.ITEM).forEach(o -> allItems.add(o.value().getDefaultInstance()));
 
         if (random.nextFloat() < chance)
             results.addAll(allItems);

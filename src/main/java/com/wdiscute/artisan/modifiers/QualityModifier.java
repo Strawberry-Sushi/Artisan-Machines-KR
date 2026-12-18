@@ -40,10 +40,10 @@ public class QualityModifier extends AbstractModifier
             instance.group(
                     StringRepresentable.fromEnum(Source::values).optionalFieldOf("source", Source.LOWEST).forGetter(o -> o.source),
                     Codec.INT.optionalFieldOf("level", 0).forGetter(o -> o.level),
-                    entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
-                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs),
-                    entries(Registries.ITEM).optionalFieldOf("excluded_inputs", List.of()).forGetter(o -> o.excludedInputs),
-                    entries(Registries.ITEM).optionalFieldOf("excluded_outputs", List.of()).forGetter(o -> o.excludedOutputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("excluded_inputs", List.of()).forGetter(o -> o.excludedInputs),
+                    EntryOrTag.listCodec(Registries.ITEM).optionalFieldOf("excluded_outputs", List.of()).forGetter(o -> o.excludedOutputs),
                     Codec.INT.optionalFieldOf("modifier", 0).forGetter(o -> o.modifier),
                     Codec.FLOAT.optionalFieldOf("modifier_chance", 1f).forGetter(o -> o.modifierChance),
                     Codec.INT.optionalFieldOf("min", 0).forGetter(o -> o.min),
@@ -80,18 +80,18 @@ public class QualityModifier extends AbstractModifier
 
         //inputs that count towards the quality
         List<ItemStack> validInputs = new ArrayList<>(machine.items.stream().map(MaybeStack::toStack).toList());
-        validInputs.removeIf(o -> matches(excludedInputs, o.getItemHolder(), BuiltInRegistries.ITEM));
+        validInputs.removeIf(o -> EntryOrTag.matchesAny(excludedInputs, o.getItemHolder(), BuiltInRegistries.ITEM));
         if (inputs.isPresent())
-            validInputs.removeIf(o -> !matches(inputs.get(), o.getItemHolder(), BuiltInRegistries.ITEM));
+            validInputs.removeIf(o -> !EntryOrTag.matchesAny(inputs.get(), o.getItemHolder(), BuiltInRegistries.ITEM));
 
         int sourceLevel = getSourceLevel(validInputs);
         boolean modify = machine.getLevel().getRandom().nextFloat() < modifierChance;
 
         for (ItemStack result : results)
         {
-            if (matches(excludedOutputs, result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
+            if (EntryOrTag.matchesAny(excludedOutputs, result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
             if (outputs.isPresent())
-                if (!matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
+                if (!EntryOrTag.matchesAny(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
             int current = QualityFoodCompat.getLevel(result);
             int newLevel = sourceLevel;
