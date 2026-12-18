@@ -43,13 +43,7 @@ public class MushroomLogBlockEntity extends AbstractMachineBlockEntity
 
     public void startCycle()
     {
-        recipeResult = List.of();
-        hoursRemaining = ArtisanConfig.MUSHROOM_LOG_HOURS.get() + 1;
-        lastTickHour = -1;
-        level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.WORKING));
-        getUpgrades().forEach(o -> o.onRecipeStarted(null, this));
-
-        sync();
+        startWorking(null, List.of(), ArtisanConfig.MUSHROOM_LOG_HOURS.get() + 1);
     }
 
     @Override

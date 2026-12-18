@@ -12,6 +12,35 @@
       "item": "minecraft:dirt"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "weather": "rain"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:multiply_output"
+        }
+      ]
+    },
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "weather": "thunder"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:add_random_to_output",
+          "chance": 1.0,
+          "stacks": [],
+          "tags": [
+            "#minecraft:fishes"
+          ]
+        }
+      ]
+    }
+  ],
   "processing_hours": 4,
   "rank": 0,
   "required_upgrades": []

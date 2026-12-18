@@ -1,8 +1,8 @@
 package com.wdiscute.artisan;
 
 import com.mojang.logging.LogUtils;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.registry.*;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -32,11 +32,11 @@ public class Artisan
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    public static final ResourceKey<Registry<AbstractUpgrade>> UPGRADE =
-            ResourceKey.createRegistryKey(Artisan.rl("upgrade"));
+    public static final ResourceKey<Registry<AbstractModifier>> MODIFIER =
+            ResourceKey.createRegistryKey(Artisan.rl("modifier"));
 
     //registry
-    public static final Registry<AbstractUpgrade> UPGRADE_REGISTRY = new RegistryBuilder<>(UPGRADE)
+    public static final Registry<AbstractModifier> MODIFIER_REGISTRY = new RegistryBuilder<>(MODIFIER)
             .sync(true)
             .defaultKey(Artisan.rl("empty"))
             .create();
@@ -50,7 +50,7 @@ public class Artisan
         ArtisanCreativeModeTabs.register(modEventBus);
         ArtisanRecipeTypes.register(modEventBus);
         ArtisanRecipeSerializers.register(modEventBus);
-        ArtisanUpgrades.register(modEventBus);
+        ArtisanModifiers.register(modEventBus);
         ArtisanMenuTypes.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, ArtisanConfig.SPEC);

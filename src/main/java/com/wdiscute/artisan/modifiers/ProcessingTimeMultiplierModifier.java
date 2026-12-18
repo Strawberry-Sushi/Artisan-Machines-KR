@@ -1,11 +1,11 @@
-package com.wdiscute.artisan.upgrades;
+package com.wdiscute.artisan.modifiers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
-import com.wdiscute.artisan.registry.ArtisanUpgrades;
+import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,21 +15,21 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProcessingTimeMultiplierUpgrade extends AbstractUpgrade
+public class ProcessingTimeMultiplierModifier extends AbstractModifier
 {
     private final float multiplier;
 
-    public static final MapCodec<ProcessingTimeMultiplierUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<ProcessingTimeMultiplierModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Codec.FLOAT.fieldOf("multiplier").forGetter(o -> o.multiplier)
-            ).apply(instance, ProcessingTimeMultiplierUpgrade::new));
+            ).apply(instance, ProcessingTimeMultiplierModifier::new));
 
-    public ProcessingTimeMultiplierUpgrade(float multiplier)
+    public ProcessingTimeMultiplierModifier(float multiplier)
     {
         this.multiplier = multiplier;
     }
 
-    public ProcessingTimeMultiplierUpgrade()
+    public ProcessingTimeMultiplierModifier()
     {
         this.multiplier = 1;
     }
@@ -42,14 +42,14 @@ public class ProcessingTimeMultiplierUpgrade extends AbstractUpgrade
     }
 
     @Override
-    public MapCodec<? extends AbstractUpgrade> codec()
+    public MapCodec<? extends AbstractModifier> codec()
     {
         return CODEC;
     }
 
     @Override
-    public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
+    public DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolder()
     {
-        return ArtisanUpgrades.PROCESSING_TIME_MULTIPLIER;
+        return ArtisanModifiers.PROCESSING_TIME_MULTIPLIER;
     }
 }

@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.upgrades.MachineSettings;
 import com.wdiscute.artisan.upgrades.MachineUpgrade;
 import com.wdiscute.utils.Utils;

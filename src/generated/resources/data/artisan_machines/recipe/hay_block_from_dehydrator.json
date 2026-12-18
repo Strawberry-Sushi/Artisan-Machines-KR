@@ -36,6 +36,31 @@
       "tag": "minecraft:villager_plantable_seeds"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "weather": "rain"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:pause"
+        }
+      ]
+    },
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "biomes": "#minecraft:is_badlands"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:processing_time_multiplier",
+          "multiplier": 0.25
+        }
+      ]
+    }
+  ],
   "processing_hours": 8,
   "rank": 0,
   "required_upgrades": []

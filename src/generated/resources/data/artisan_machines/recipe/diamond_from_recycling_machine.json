@@ -56,6 +56,30 @@
       "tag": "minecraft:stone_crafting_materials"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:refund_inputs",
+      "chance": 0.2,
+      "inputs": "#minecraft:stone_crafting_materials"
+    },
+    {
+      "type": "artisan_machines:loot_table",
+      "chance": 0.05,
+      "loot_table": "minecraft:chests/abandoned_mineshaft"
+    },
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "inputs": "minecraft:blackstone"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:experience",
+          "experience": 20
+        }
+      ]
+    }
+  ],
   "processing_hours": 2,
   "rank": 0,
   "required_upgrades": []

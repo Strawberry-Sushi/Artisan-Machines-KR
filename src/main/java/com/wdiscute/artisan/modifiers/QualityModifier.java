@@ -1,11 +1,11 @@
-package com.wdiscute.artisan.upgrades;
+package com.wdiscute.artisan.modifiers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.compat.QualityFoodCompat;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
-import com.wdiscute.artisan.registry.ArtisanUpgrades;
+import com.wdiscute.artisan.registry.ArtisanModifiers;
 import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class QualityUpgrade extends AbstractUpgrade
+public class QualityModifier extends AbstractModifier
 {
     Source source;
     int level;
@@ -35,7 +35,7 @@ public class QualityUpgrade extends AbstractUpgrade
     int max;
     Mode mode;
 
-    public static final MapCodec<QualityUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<QualityModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     StringRepresentable.fromEnum(Source::values).optionalFieldOf("source", Source.LOWEST).forGetter(o -> o.source),
                     Codec.INT.optionalFieldOf("level", 0).forGetter(o -> o.level),
@@ -48,14 +48,14 @@ public class QualityUpgrade extends AbstractUpgrade
                     Codec.INT.optionalFieldOf("min", 0).forGetter(o -> o.min),
                     Codec.INT.optionalFieldOf("max", Integer.MAX_VALUE).forGetter(o -> o.max),
                     StringRepresentable.fromEnum(Mode::values).optionalFieldOf("mode", Mode.RAISE).forGetter(o -> o.mode)
-            ).apply(instance, QualityUpgrade::new));
+            ).apply(instance, QualityModifier::new));
 
-    public QualityUpgrade()
+    public QualityModifier()
     {
         this(Source.LOWEST, 0, Optional.empty(), Optional.empty(), HolderSet.empty(), HolderSet.empty(), 0, 1, 0, Integer.MAX_VALUE, Mode.RAISE);
     }
 
-    public QualityUpgrade(Source source, int level, Optional<HolderSet<Item>> inputs, Optional<HolderSet<Item>> outputs,
+    public QualityModifier(Source source, int level, Optional<HolderSet<Item>> inputs, Optional<HolderSet<Item>> outputs,
                           HolderSet<Item> excludedInputs, HolderSet<Item> excludedOutputs,
                           int modifier, float modifierChance, int min, int max, Mode mode)
     {
@@ -150,15 +150,15 @@ public class QualityUpgrade extends AbstractUpgrade
     }
 
     @Override
-    public MapCodec<? extends AbstractUpgrade> codec()
+    public MapCodec<? extends AbstractModifier> codec()
     {
         return CODEC;
     }
 
     @Override
-    public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
+    public DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolder()
     {
-        return ArtisanUpgrades.QUALITY;
+        return ArtisanModifiers.QUALITY;
     }
 
     public enum Source implements StringRepresentable

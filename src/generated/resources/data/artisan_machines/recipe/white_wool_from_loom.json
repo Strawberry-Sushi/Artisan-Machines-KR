@@ -22,6 +22,19 @@
       "item": "minecraft:string"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "sees_sky": false
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:multiply_output"
+        }
+      ]
+    }
+  ],
   "processing_hours": 8,
   "rank": 0,
   "required_upgrades": []

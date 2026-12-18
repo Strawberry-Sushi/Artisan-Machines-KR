@@ -25,6 +25,27 @@
       "item": "minecraft:salmon"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "min_y": 100
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:add_all_to_output",
+          "chance": 1.0,
+          "stacks": [
+            {
+              "count": 2,
+              "id": "minecraft:feather"
+            }
+          ],
+          "tags": []
+        }
+      ]
+    }
+  ],
   "processing_hours": 2,
   "rank": 0,
   "required_upgrades": []

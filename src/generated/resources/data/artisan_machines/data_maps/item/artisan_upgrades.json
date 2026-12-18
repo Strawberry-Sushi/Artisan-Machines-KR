@@ -4,13 +4,13 @@
       "machines": [
         "artisan_machines:seed_maker"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:add_random_to_output",
           "chance": 0.05,
           "stacks": [],
           "tags": [
-            "minecraft:beds"
+            "#minecraft:beds"
           ]
         }
       ]
@@ -19,9 +19,9 @@
       "machines": [
         "artisan_machines:fish_smoker"
       ],
-      "upgrades": [
+      "modifiers": [
         {
-          "type": "artisan_machines:double_output"
+          "type": "artisan_machines:multiply_output"
         }
       ]
     },
@@ -29,7 +29,7 @@
       "machines": [
         "artisan_machines:crystalarium"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:transmute_output",
           "transmutations": [
@@ -51,7 +51,7 @@
       "machines": [
         "artisan_machines:aging_cask"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:processing_time_multiplier",
           "multiplier": 0.5
@@ -62,7 +62,7 @@
       "machines": [
         "artisan_machines:dehydrator"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:empty"
         }
@@ -72,7 +72,7 @@
       "machines": [
         "artisan_machines:mayonnaise_machine"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:add_all_to_output",
           "chance": 1.0,
@@ -93,9 +93,9 @@
       "machines": [
         "artisan_machines:wine_keg"
       ],
-      "upgrades": [
+      "modifiers": [
         {
-          "type": "artisan_machines:double_output"
+          "type": "artisan_machines:multiply_output"
         }
       ]
     },
@@ -103,17 +103,17 @@
       "machines": [
         "artisan_machines:deluxe_worm_farm"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:infinite_craft",
-          "processing_hours": 4,
-          "result": [
+          "output": [
             {
               "stacks": {
                 "identifier": "minecraft:slime_ball"
               }
             }
-          ]
+          ],
+          "processing_hours": 4
         }
       ]
     },
@@ -121,7 +121,7 @@
       "machines": [
         "artisan_machines:ancient_cask"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:empty"
         }
@@ -131,7 +131,7 @@
       "machines": [
         "artisan_machines:cheese_press"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:transmute_output",
           "transmutations": [
@@ -153,9 +153,9 @@
       "machines": [
         "artisan_machines:recycling_machine"
       ],
-      "upgrades": [
+      "modifiers": [
         {
-          "type": "artisan_machines:double_output"
+          "type": "artisan_machines:multiply_output"
         }
       ]
     },
@@ -168,13 +168,13 @@
       "machines": [
         "artisan_machines:loom"
       ],
-      "upgrades": [
+      "modifiers": [
         {
           "type": "artisan_machines:add_random_to_output",
           "chance": 0.25,
           "stacks": [],
           "tags": [
-            "minecraft:beds"
+            "#minecraft:beds"
           ]
         }
       ]

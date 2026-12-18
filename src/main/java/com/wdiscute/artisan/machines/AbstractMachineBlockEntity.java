@@ -4,9 +4,10 @@ import com.mojang.serialization.Codec;
 import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.event.MachineEvent;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
+import com.wdiscute.artisan.recipe.ArtisanRecipes;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.artisan.upgrades.MachineUpgrade;
 import com.wdiscute.utils.MaybeStack;
 import com.wdiscute.utils.ValueHelper;
@@ -14,13 +15,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -39,11 +39,12 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
     public int tickOffset = -1;
     public long lastTickHour = -1;
     public int hoursRemaining = -1;
+    public int totalHours = -1;
 
     public List<MaybeStack> upgrades = new ArrayList<>();
     public List<MaybeStack> items = new ArrayList<>();
     public List<ChancedStack> recipeResult = List.of();
-    public List<AbstractUpgrade> recipeUpgrades = List.of();
+    public List<AbstractModifier> recipeModifiers = List.of();
 
     public AbstractMachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState)
     {
@@ -76,88 +77,85 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
     public void putUpgrade(ItemStack itemStack, MachineUpgrade machineUpgrade)
     {
         upgrades.add(new MaybeStack(itemStack.copyWithCount(1)));
-        invalidateUpgradeCache();
-        machineUpgrade.upgrades().forEach(o -> o.onAdd(this));
+        invalidateModifierCache();
+        machineUpgrade.modifiers().forEach(o -> o.onAdd(this));
         sync();
     }
 
 
-    private @Nullable List<AbstractUpgrade> upgradesCache;
+    private @Nullable List<AbstractModifier> modifiersCache;
 
-    public void invalidateUpgradeCache() { upgradesCache = null; }
+    public void invalidateModifierCache() { modifiersCache = null; }
 
-    public List<AbstractUpgrade> getUpgrades()
+    public List<AbstractModifier> getModifiers()
     {
-        if (upgradesCache == null)
+        if (modifiersCache == null)
         {
-            List<AbstractUpgrade> list = new ArrayList<>(recipeUpgrades);
-            list.addAll(ArtisanDataMaps.getOrDefault(this).baseUpgrades());
+            List<AbstractModifier> list = new ArrayList<>(recipeModifiers);
+            list.addAll(ArtisanDataMaps.getOrDefault(this).baseModifiers());
             for (MaybeStack stack : upgrades)
-                list.addAll(ArtisanDataMaps.getOrDefault(stack.toStack()).upgrades());
-            upgradesCache = List.copyOf(list);
+                list.addAll(ArtisanDataMaps.getOrDefault(stack.toStack()).modifiers());
+            modifiersCache = List.copyOf(list);
         }
-        return upgradesCache;
+        return modifiersCache;
     }
 
-    public List<ItemStack> getHarvestResults(List<AbstractUpgrade> playerUpgrades)
+    public List<ItemStack> getHarvestResults(List<AbstractModifier> playerModifiers)
     {
         List<ItemStack> results = ChancedStack.roll(recipeResult, level.getRandom());
 
-        for (AbstractUpgrade upgrade : getUpgrades())
-            results = upgrade.modifyHarvestResult(this, results);
+        for (AbstractModifier modifier : getModifiers())
+            results = modifier.modifyHarvestResult(this, results);
 
-        for (AbstractUpgrade upgrade : playerUpgrades)
-            results = upgrade.modifyHarvestResult(this, results);
+        for (AbstractModifier modifier : playerModifiers)
+            results = modifier.modifyHarvestResult(this, results);
 
-        return NeoForge.EVENT_BUS.post(new MachineEvent.HarvestResults(this, playerUpgrades, results)).results;
+        return NeoForge.EVENT_BUS.post(new MachineEvent.HarvestResults(this, playerModifiers, results)).results;
     }
 
-    public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades)
+    public List<ItemStack> harvest(List<AbstractModifier> playerModifiers)
     {
-        return harvest(playerUpgrades, getHarvestResults(playerUpgrades));
+        return harvest(playerModifiers, getHarvestResults(playerModifiers));
     }
 
-    public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades, List<ItemStack> results)
+    public List<ItemStack> harvest(List<AbstractModifier> playerModifiers, List<ItemStack> results)
     {
-        getUpgrades().forEach(o -> o.onHarvest(this));
-        playerUpgrades.forEach(o -> o.onHarvest(this));
+        getModifiers().forEach(o -> o.onHarvest(this));
+        playerModifiers.forEach(o -> o.onHarvest(this));
 
-        List<AbstractUpgrade> finishedRecipeUpgrades = recipeUpgrades;
+        List<AbstractModifier> finishedRecipeModifiers = recipeModifiers;
 
         items.clear();
         recipeResult = List.of();
-        recipeUpgrades = List.of();
-        invalidateUpgradeCache();
+        recipeModifiers = List.of();
+        invalidateModifierCache();
 
         hoursRemaining = -1;
+        totalHours = -1;
 
         //set back to idle
         level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.IDLE));
-        getUpgrades().forEach(o -> o.onFinishedHarvest(this));
-        finishedRecipeUpgrades.forEach(o -> o.onFinishedHarvest(this));
+        getModifiers().forEach(o -> o.onFinishedHarvest(this));
+        finishedRecipeModifiers.forEach(o -> o.onFinishedHarvest(this));
         sync();
 
-        NeoForge.EVENT_BUS.post(new MachineEvent.Harvested(this, playerUpgrades, results));
+        NeoForge.EVENT_BUS.post(new MachineEvent.Harvested(this, playerModifiers, results));
 
         return results;
     }
 
     public boolean tryStartRecipe(ItemStack stack, List<ItemStack> inventory, boolean consume)
     {
-        var recipesUsingItem = level.getRecipeManager().getAllRecipesFor(getRecipeType())
+        var recipesUsingItem = ArtisanRecipes.getAll(level, getRecipeType())
                 .stream()
-                .filter(holder -> holder.value().getIngredients()
-                        .stream().anyMatch(o -> o.test(stack))
-                )
-                .sorted(AbstractArtisanRecipe.RANK_ORDER)
-                .map(RecipeHolder::value)
+                .filter(recipe -> recipe.ingredients.stream().anyMatch(o -> o.test(stack)))
                 .toList();
 
         for (AbstractArtisanRecipe recipe : recipesUsingItem)
         {
             if (!recipe.upgradesMatches(upgrades.stream().map(MaybeStack::toStack).toList())) continue;
 
-            int[] toConsume = AbstractMachineBlock.matchIngredients(recipe.getIngredients(), inventory);
+            int[] toConsume = AbstractMachineBlock.matchIngredients(recipe.ingredients, inventory);
             if (toConsume == null) continue;
 
             if (level.isClientSide) return true;
@@ -188,17 +186,56 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         MachineEvent.StartRecipe event = NeoForge.EVENT_BUS.post(new MachineEvent.StartRecipe(this, recipe));
         if (event.isCanceled()) return false;
 
-        recipeResult = event.results;
-        recipeUpgrades = event.upgrades;
-        invalidateUpgradeCache();
+        recipeModifiers = event.modifiers;
+        invalidateModifierCache();
+
         //+1 as a recipe put 1 second before daily reset shouldn't be finished
-        hoursRemaining = event.processingHours + 1;
+        if (startWorking(recipe, event.results, event.processingHours + 1)) return true;
+
+        //a modifier stopped the recipe
+        recipeModifiers = List.of();
+        invalidateModifierCache();
+        return false;
+    }
+
+    public boolean startWorking(@Nullable AbstractArtisanRecipe recipe, List<ChancedStack> output, int hours)
+    {
+        for (AbstractModifier modifier : getModifiers())
+            if (!modifier.canStartRecipe(recipe, this)) return false;
+
+        recipeResult = output;
+        hoursRemaining = hours;
         lastTickHour = -1;
         level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.WORKING));
-        getUpgrades().forEach(o -> o.onRecipeStarted(recipe, this));
+        getModifiers().forEach(o -> o.onRecipeStarted(recipe, this));
+        totalHours = hoursRemaining;
 
         sync();
         return true;
+    }
+
+    public boolean shouldTickWhenIdle()
+    {
+        if (shouldTickNonWorking()) return true;
+        return getModifiers().stream().anyMatch(o -> o.shouldTickWhenIdle(this));
+    }
+
+    public int getComparatorSignal()
+    {
+        AbstractMachineBlock.State state = getBlockState().getOptionalValue(AbstractMachineBlock.STATE).orElse(AbstractMachineBlock.State.IDLE);
+
+        //finished
+        if (state.equals(AbstractMachineBlock.State.HARVESTABLE)) return 15;
+
+        //idle
+        if (!state.equals(AbstractMachineBlock.State.WORKING)) return 0;
+
+        //just started
+        if (totalHours <= 1) return 1;
+
+        //1 just started, 14 about to finish
+        int hoursDone = totalHours - hoursRemaining;
+        return Mth.clamp(1 + hoursDone * 13 / (totalHours - 1), 1, 14);
     }
 
     public void sync()
@@ -225,7 +262,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
      */
     public void tick()
     {
-        getUpgrades().forEach(o -> o.onTick(this));
+        getModifiers().forEach(o -> o.onTick(this));
     }
 
     /**
@@ -238,11 +275,14 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         else
             lastTickHour++;
 
-        getUpgrades().forEach(o -> o.onHourlyTick(this, lastTickHour));
+        getModifiers().forEach(o -> o.onHourlyTick(this, lastTickHour));
 
-        //if working
-        if (state.getValue(AbstractMachineBlock.STATE).equals(AbstractMachineBlock.State.WORKING))
+        //if working and no modifier pauses it
+        if (state.getValue(AbstractMachineBlock.STATE).equals(AbstractMachineBlock.State.WORKING) && getModifiers().stream().allMatch(o -> o.shouldProgress(this)))
+        {
             hoursRemaining--;
+            level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
+        }
 
         //if recipe finished
         if (state.getValue(AbstractMachineBlock.STATE).equals(AbstractMachineBlock.State.WORKING) && hoursRemaining <= 0)
@@ -267,12 +307,12 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         super.saveAdditional(tag, registries);
         ValueHelper.store("last_tick_hour", Codec.LONG, lastTickHour, tag);
         ValueHelper.store("hours_remaining", Codec.INT, hoursRemaining, tag);
+        ValueHelper.store("total_hours", Codec.INT, totalHours, tag);
 
         ValueHelper.store("upgrades", MaybeStack.CODEC.listOf(), upgrades, tag);
         ValueHelper.store("items", MaybeStack.CODEC.listOf(), items, tag);
         ValueHelper.store("result", ChancedStack.CODEC.listOf(), recipeResult, tag);
-        AbstractUpgrade.CODEC.listOf().encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), recipeUpgrades)
-                .ifSuccess(o -> tag.put("recipe_upgrades", o));
+        ValueHelper.store("recipe_modifiers", AbstractModifier.CODEC.listOf(), recipeModifiers, tag, registries);
     }
 
     @Override
@@ -281,14 +321,13 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         super.loadAdditional(tag, registries);
         lastTickHour =  ValueHelper.read("last_tick_hour", Codec.LONG, tag).orElse(-1L);
         hoursRemaining = ValueHelper.read("hours_remaining", Codec.INT, tag).orElse(-1);
+        totalHours = ValueHelper.read("total_hours", Codec.INT, tag).orElse(-1);
 
         upgrades = new ArrayList<>(ValueHelper.read("upgrades", MaybeStack.CODEC.listOf(), tag).orElse(List.of()));
-        invalidateUpgradeCache();
+        invalidateModifierCache();
         items = new ArrayList<>(ValueHelper.read("items", MaybeStack.CODEC.listOf(), tag).orElse(List.of()));
         recipeResult = new ArrayList<>(ValueHelper.read("result", ChancedStack.CODEC.listOf(), tag).orElse(List.of()));
-        if (tag.contains("recipe_upgrades"))
-            recipeUpgrades = AbstractUpgrade.CODEC.listOf().parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("recipe_upgrades"))
-                    .result().orElse(List.of());
+        recipeModifiers = ValueHelper.read("recipe_modifiers", AbstractModifier.CODEC.listOf(), tag, registries).orElse(List.of());
     }
 
     @Override
@@ -320,7 +359,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
             AbstractMachineBlockEntity adbe = ((AbstractMachineBlockEntity) blockEntity);
 
             //only tick for working machines
-            if (state.getValue(AbstractMachineBlock.STATE).equals(AbstractMachineBlock.State.WORKING) || adbe.shouldTickNonWorking())
+            if (state.getValue(AbstractMachineBlock.STATE).equals(AbstractMachineBlock.State.WORKING) || adbe.shouldTickWhenIdle())
             {
                 //tick with offset
                 int tickOffset = adbe.getTickOffset(level);

@@ -12,12 +12,12 @@
       "item": "minecraft:cod"
     }
   ],
-  "processing_hours": 1,
-  "rank": 0,
-  "required_upgrades": [],
-  "upgrades": [
+  "modifiers": [
     {
       "type": "artisan_machines:quality"
     }
-  ]
+  ],
+  "processing_hours": 1,
+  "rank": 0,
+  "required_upgrades": []
 }

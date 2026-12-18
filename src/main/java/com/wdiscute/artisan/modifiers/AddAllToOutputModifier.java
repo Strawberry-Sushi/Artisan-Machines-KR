@@ -1,10 +1,10 @@
-package com.wdiscute.artisan.upgrades;
+package com.wdiscute.artisan.modifiers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
-import com.wdiscute.artisan.registry.ArtisanUpgrades;
+import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
@@ -16,27 +16,27 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AddAllToOutputUpgrade extends AbstractUpgrade
+public class AddAllToOutputModifier extends AbstractModifier
 {
     private final List<ItemStack> stacksToAdd;
     private final List<HolderSet<Item>> tagsToAdd;
     private final float chance;
 
-    public static final MapCodec<AddAllToOutputUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<AddAllToOutputModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     ItemStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
                     RegistryCodecs.homogeneousList(Registries.ITEM).listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
                     Codec.FLOAT.fieldOf("chance").forGetter(o -> o.chance)
-            ).apply(instance, AddAllToOutputUpgrade::new));
+            ).apply(instance, AddAllToOutputModifier::new));
 
-    public AddAllToOutputUpgrade(List<ItemStack> result, List<HolderSet<Item>> tagsToAdd, float chance)
+    public AddAllToOutputModifier(List<ItemStack> result, List<HolderSet<Item>> tagsToAdd, float chance)
     {
         this.stacksToAdd = result;
         this.tagsToAdd = tagsToAdd;
         this.chance = chance;
     }
 
-    public AddAllToOutputUpgrade()
+    public AddAllToOutputModifier()
     {
         this.stacksToAdd = List.of();
         this.tagsToAdd = List.of();
@@ -59,14 +59,14 @@ public class AddAllToOutputUpgrade extends AbstractUpgrade
     }
 
     @Override
-    public MapCodec<? extends AbstractUpgrade> codec()
+    public MapCodec<? extends AbstractModifier> codec()
     {
         return CODEC;
     }
 
     @Override
-    public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
+    public DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolder()
     {
-        return ArtisanUpgrades.ADD_ALL_TO_OUTPUT;
+        return ArtisanModifiers.ADD_ALL_TO_OUTPUT;
     }
 }

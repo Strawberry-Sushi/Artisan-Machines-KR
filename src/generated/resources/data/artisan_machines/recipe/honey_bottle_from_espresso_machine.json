@@ -15,6 +15,23 @@
       "item": "minecraft:cocoa_beans"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "time": "night"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:set_components",
+          "components": {
+            "minecraft:item_name": "\"Midnight Espresso\"",
+            "minecraft:rarity": "epic"
+          }
+        }
+      ]
+    }
+  ],
   "processing_hours": 4,
   "rank": 0,
   "required_upgrades": []

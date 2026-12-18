@@ -12,12 +12,25 @@
       "item": "minecraft:salmon"
     }
   ],
-  "processing_hours": 1,
-  "rank": 0,
-  "required_upgrades": [],
-  "upgrades": [
+  "modifiers": [
     {
       "type": "artisan_machines:quality"
+    },
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "nearby_blocks": "#minecraft:campfires",
+        "nearby_radius": 3
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:processing_time_multiplier",
+          "multiplier": 0.5
+        }
+      ]
     }
-  ]
+  ],
+  "processing_hours": 1,
+  "rank": 0,
+  "required_upgrades": []
 }

@@ -1,7 +1,7 @@
 package com.wdiscute.artisan.registry;
 
 import com.wdiscute.artisan.Artisan;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -15,9 +15,9 @@ public interface ArtisanDataAttachments
     DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(
             NeoForgeRegistries.ATTACHMENT_TYPES, Artisan.MOD_ID);
 
-    Supplier<AttachmentType<List<AbstractUpgrade>>> UPGRADES = ATTACHMENT_TYPES.register(
-            "upgrades", () -> AttachmentType.builder(() -> List.<AbstractUpgrade>of())
-                    .serialize(AbstractUpgrade.CODEC.listOf())
+    Supplier<AttachmentType<List<AbstractModifier>>> MODIFIERS = ATTACHMENT_TYPES.register(
+            "modifiers", () -> AttachmentType.builder(() -> List.<AbstractModifier>of())
+                    .serialize(AbstractModifier.CODEC.listOf())
                     .copyOnDeath()
                     .build()
     );

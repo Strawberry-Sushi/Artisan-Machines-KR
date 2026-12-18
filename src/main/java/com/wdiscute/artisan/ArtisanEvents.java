@@ -16,7 +16,7 @@ public class ArtisanEvents
     @SubscribeEvent
     public static void addRegistry(NewRegistryEvent event)
     {
-        event.register(Artisan.UPGRADE_REGISTRY);
+        event.register(Artisan.MODIFIER_REGISTRY);
     }
 
     @SubscribeEvent

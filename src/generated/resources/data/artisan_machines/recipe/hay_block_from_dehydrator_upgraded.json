@@ -41,6 +41,12 @@
       "tag": "minecraft:villager_plantable_seeds"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:refund_inputs",
+      "chance": 0.1
+    }
+  ],
   "processing_hours": 8,
   "rank": 0,
   "required_upgrades": [

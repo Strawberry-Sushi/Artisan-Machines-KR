@@ -4,6 +4,7 @@ import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.ItemLineTooltip;
+import com.wdiscute.artisan.recipe.ArtisanRecipes;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanRecipeTypes;
@@ -28,7 +29,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -78,11 +78,9 @@ public class ArtisanJeiPlugin implements IModPlugin
     @Override
     public void registerRecipes(IRecipeRegistration registration)
     {
-        RecipeManager manager = Minecraft.getInstance().level.getRecipeManager();
-
         for (ArtisanJeiMachineRecipe machine : machines)
             registration.addRecipes(machine.getRecipeType(),
-                    manager.getAllRecipesFor(machine.recipeType.get())
+                    ArtisanRecipes.getAll(Minecraft.getInstance().level, machine.recipeType.get())
                             .stream().map(ArtisanJeiMachineRecipe.Recipe::of).toList());
 
         registration.addRecipes(ArtisanJeiTapperRecipe.TYPE,

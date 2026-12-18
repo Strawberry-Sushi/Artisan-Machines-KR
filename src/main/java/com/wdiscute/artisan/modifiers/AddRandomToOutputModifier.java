@@ -1,51 +1,42 @@
-package com.wdiscute.artisan.upgrades;
+package com.wdiscute.artisan.modifiers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.wdiscute.artisan.ChancedStack;
-import com.wdiscute.artisan.machines.AbstractMachineBlock;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
-import com.wdiscute.artisan.registry.ArtisanUpgrades;
+import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.RegistryCodecs;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-public class AddRandomToOutputUpgrade extends AbstractUpgrade
+public class AddRandomToOutputModifier extends AbstractModifier
 {
     private final List<ItemStack> stacksToAdd;
-    private final List<ResourceLocation> tagsToAdd;
+    private final List<HolderSet<Item>> tagsToAdd;
     private final float chance;
 
-    public static final MapCodec<AddRandomToOutputUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<AddRandomToOutputModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     ItemStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
-                    ResourceLocation.CODEC.listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
+                    RegistryCodecs.homogeneousList(Registries.ITEM).listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
                     Codec.FLOAT.fieldOf("chance").forGetter(o -> o.chance)
-            ).apply(instance, AddRandomToOutputUpgrade::new));
+            ).apply(instance, AddRandomToOutputModifier::new));
 
-    public AddRandomToOutputUpgrade(List<ItemStack> result, List<ResourceLocation> tagsToAdd, float chance)
+    public AddRandomToOutputModifier(List<ItemStack> result, List<HolderSet<Item>> tagsToAdd, float chance)
     {
         this.stacksToAdd = result;
         this.tagsToAdd = tagsToAdd;
         this.chance = chance;
     }
 
-    public AddRandomToOutputUpgrade()
+    public AddRandomToOutputModifier()
     {
         this.stacksToAdd = List.of();
         this.tagsToAdd = List.of();
@@ -59,14 +50,7 @@ public class AddRandomToOutputUpgrade extends AbstractUpgrade
 
         List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
 
-        for (ResourceLocation rl : tagsToAdd)
-        {
-            TagKey<Item> tk = TagKey.create(Registries.ITEM, rl);
-            Optional<HolderSet.Named<Item>> tag = BuiltInRegistries.ITEM.getTag(tk);
-
-            //if tag is present add all items of the tag to the list
-            tag.ifPresent(holders -> allItems.addAll(holders.stream().map(o -> o.value().getDefaultInstance()).toList()));
-        }
+        tagsToAdd.forEach(tag -> allItems.addAll(tag.stream().map(o -> o.value().getDefaultInstance()).toList()));
 
         if (allItems.isEmpty()) return results;
 
@@ -77,14 +61,14 @@ public class AddRandomToOutputUpgrade extends AbstractUpgrade
     }
 
     @Override
-    public MapCodec<? extends AbstractUpgrade> codec()
+    public MapCodec<? extends AbstractModifier> codec()
     {
         return CODEC;
     }
 
     @Override
-    public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
+    public DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolder()
     {
-        return ArtisanUpgrades.ADD_RANDOM_TO_OUTPUT;
+        return ArtisanModifiers.ADD_RANDOM_TO_OUTPUT;
     }
 }

@@ -60,6 +60,19 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
     }
 
     @Override
+    protected boolean hasAnalogOutputSignal(BlockState state)
+    {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos)
+    {
+        if (level.getBlockEntity(pos) instanceof AbstractMachineBlockEntity adbe) return adbe.getComparatorSignal();
+        return 0;
+    }
+
+    @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult)
     {
         ItemInteractionResult result = null;
@@ -147,7 +160,7 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
             {
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
                 //all harvesting logic is done on block entity
-                for (ItemStack is : adbe.harvest(player.getData(ArtisanDataAttachments.UPGRADES)))
+                for (ItemStack is : adbe.harvest(player.getData(ArtisanDataAttachments.MODIFIERS)))
                 {
                     Vec3 vec3 = Vec3.atLowerCornerWithOffset(pos, 0.5, 1.01, 0.5).offsetRandom(level.random, 0.7F);
                     ItemEntity itementity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), is);

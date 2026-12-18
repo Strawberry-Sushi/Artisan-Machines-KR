@@ -1,4 +1,4 @@
-package com.wdiscute.artisan.upgrades;
+package com.wdiscute.artisan.modifiers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -13,17 +13,17 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public abstract class AbstractUpgrade
+public abstract class AbstractModifier
 {
-    public static final Codec<AbstractUpgrade> CODEC = ResourceLocation.CODEC
+    public static final Codec<AbstractModifier> CODEC = ResourceLocation.CODEC
             .dispatch(mod -> mod.getRegistryHolderOrThrow().getId(),
-                    rl -> Artisan.UPGRADE_REGISTRY.get(rl).getCodecOrThrow());
+                    rl -> Artisan.MODIFIER_REGISTRY.get(rl).getCodecOrThrow());
 
-    public abstract MapCodec<? extends AbstractUpgrade> codec();
+    public abstract MapCodec<? extends AbstractModifier> codec();
 
-    public abstract DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder();
+    public abstract DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolder();
 
-    public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolderOrThrow()
+    public DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolderOrThrow()
     {
         var holder = getRegistryHolder();
         if (holder == null)
@@ -34,7 +34,7 @@ public abstract class AbstractUpgrade
         return holder;
     }
 
-    public MapCodec<? extends AbstractUpgrade> getCodecOrThrow()
+    public MapCodec<? extends AbstractModifier> getCodecOrThrow()
     {
         var codec = codec();
         if (codec == null)
@@ -82,6 +82,21 @@ public abstract class AbstractUpgrade
     }
 
     public boolean shouldConsumeHopperFuel(HopperBlockEntity hopper, AbstractMachineBlockEntity machine)
+    {
+        return true;
+    }
+
+    public boolean shouldTickWhenIdle(AbstractMachineBlockEntity machine)
+    {
+        return false;
+    }
+
+    public boolean canStartRecipe(@Nullable AbstractArtisanRecipe recipe, AbstractMachineBlockEntity machine)
+    {
+        return true;
+    }
+
+    public boolean shouldProgress(AbstractMachineBlockEntity machine)
     {
         return true;
     }

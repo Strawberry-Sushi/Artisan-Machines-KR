@@ -46,7 +46,7 @@ public class HopperBlock extends Block implements EntityBlock
         if (level instanceof ServerLevel sl && entity instanceof Player player && level.getBlockEntity(pos) instanceof HopperBlockEntity hbe)
         {
             hbe.player = player.getUUID();
-            hbe.refreshUpgrades(sl);
+            hbe.refreshModifiers(sl);
         }
     }
 

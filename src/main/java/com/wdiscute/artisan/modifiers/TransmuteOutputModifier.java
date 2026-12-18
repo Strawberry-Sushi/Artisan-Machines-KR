@@ -1,10 +1,10 @@
-package com.wdiscute.artisan.upgrades;
+package com.wdiscute.artisan.modifiers;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
-import com.wdiscute.artisan.registry.ArtisanUpgrades;
+import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
@@ -16,26 +16,26 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TransmuteOutputUpgrade extends AbstractUpgrade
+public class TransmuteOutputModifier extends AbstractModifier
 {
     private final List<TransmuteOutput> transmutations;
 
-    public static final MapCodec<TransmuteOutputUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<TransmuteOutputModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     TransmuteOutput.CODEC.listOf().fieldOf("transmutations").forGetter(o -> o.transmutations)
-            ).apply(instance, TransmuteOutputUpgrade::new));
+            ).apply(instance, TransmuteOutputModifier::new));
 
-    public TransmuteOutputUpgrade(List<TransmuteOutput> transmutations)
+    public TransmuteOutputModifier(List<TransmuteOutput> transmutations)
     {
         this.transmutations = transmutations;
     }
 
-    public TransmuteOutputUpgrade(TransmuteOutput transmutations)
+    public TransmuteOutputModifier(TransmuteOutput transmutations)
     {
         this.transmutations = List.of(transmutations);
     }
 
-    public TransmuteOutputUpgrade()
+    public TransmuteOutputModifier()
     {
         this.transmutations = List.of();
     }
@@ -50,15 +50,15 @@ public class TransmuteOutputUpgrade extends AbstractUpgrade
     }
 
     @Override
-    public MapCodec<? extends AbstractUpgrade> codec()
+    public MapCodec<? extends AbstractModifier> codec()
     {
         return CODEC;
     }
 
     @Override
-    public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
+    public DeferredHolder<AbstractModifier, ? extends AbstractModifier> getRegistryHolder()
     {
-        return ArtisanUpgrades.TRANSMUTE_OUTPUT;
+        return ArtisanModifiers.TRANSMUTE_OUTPUT;
     }
 
     public record TransmuteOutput(Ingredient original, ItemStack transmuted, float chance)

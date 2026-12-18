@@ -12,6 +12,20 @@
       "item": "minecraft:milk_bucket"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "nearby_blocks": "#minecraft:ice"
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:processing_time_multiplier",
+          "multiplier": 0.5
+        }
+      ]
+    }
+  ],
   "processing_hours": 8,
   "rank": 0,
   "required_upgrades": []

@@ -27,6 +27,22 @@
       "item": "minecraft:sweet_berries"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "dimensions": [
+          "minecraft:the_nether"
+        ]
+      },
+      "invert": true,
+      "modifiers": [
+        {
+          "type": "artisan_machines:prevent_start"
+        }
+      ]
+    }
+  ],
   "processing_hours": 48,
   "rank": 0,
   "required_upgrades": [

@@ -1,13 +1,12 @@
 {
   "values": {
     "artisan_machines:charging_rod": {
-      "base_upgrades": [
+      "base_modifiers": [
         {
           "type": "artisan_machines:start_recipe",
           "chance_to_start": 0.1,
           "during_storm_only": true,
-          "processing_hours": 8,
-          "result": [
+          "output": [
             {
               "stacks": {
                 "data_components_patch": {
@@ -16,7 +15,8 @@
                 "identifier": "minecraft:diamond"
               }
             }
-          ]
+          ],
+          "processing_hours": 8
         }
       ],
       "can_use_repeated_upgrades": false,

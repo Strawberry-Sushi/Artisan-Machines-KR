@@ -2,7 +2,7 @@ package com.wdiscute.artisan.recipe;
 
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ChancedStack;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.utils.MaybeStack;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -27,7 +27,7 @@ public class ArtisanRecipeBuilder implements RecipeBuilder
     private final int processing_time;
     private final List<Ingredient> requiredUpgrades;
     private int rank;
-    private List<AbstractUpgrade> upgrades = List.of();
+    private List<AbstractModifier> modifiers = List.of();
     private String group;
     private final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
     private final AbstractArtisanRecipe.Factory<?> factory;
@@ -73,9 +73,9 @@ public class ArtisanRecipeBuilder implements RecipeBuilder
         this.rank = rank;
     }
 
-    public void setUpgrades(List<AbstractUpgrade> upgrades)
+    public void setModifiers(AbstractModifier... modifiers)
     {
-        this.upgrades = upgrades;
+        this.modifiers = List.of(modifiers);
     }
 
     public ArtisanRecipeBuilder unlockedBy(String name, Criterion<?> criterion)
@@ -126,7 +126,7 @@ public class ArtisanRecipeBuilder implements RecipeBuilder
         this.criteria.forEach(advancement$builder::addCriterion);
 
         AbstractArtisanRecipe abstractArtisanRecipe = this.factory
-                .create(this.ingredients, this.stackResult, this.processing_time, this.requiredUpgrades, this.rank, this.upgrades);
+                .create(this.ingredients, this.stackResult, this.processing_time, this.requiredUpgrades, this.rank, this.modifiers);
 
         recipeOutput.accept(id, abstractArtisanRecipe, advancement$builder
                 .build(id.withPrefix("recipes/")));

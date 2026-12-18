@@ -2,12 +2,13 @@ package com.wdiscute.artisan.upgrades;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 
 import java.util.List;
 
 public record MachineSettings
         (
-                List<AbstractUpgrade> baseUpgrades,
+                List<AbstractModifier> baseModifiers,
                 int upgradeSlots,
                 boolean canUseRepeatedUpgrades
         )
@@ -17,7 +18,7 @@ public record MachineSettings
 
     public static final Codec<MachineSettings> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
-                    AbstractUpgrade.CODEC.listOf().fieldOf("base_upgrades").forGetter(MachineSettings::baseUpgrades),
+                    AbstractModifier.CODEC.listOf().fieldOf("base_modifiers").forGetter(MachineSettings::baseModifiers),
                     Codec.INT.fieldOf("upgrade_slots").forGetter(MachineSettings::upgradeSlots),
                     Codec.BOOL.fieldOf("can_use_repeated_upgrades").forGetter(MachineSettings::canUseRepeatedUpgrades)
             ).apply(instance, MachineSettings::new));

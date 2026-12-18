@@ -17,6 +17,29 @@
       "item": "minecraft:sweet_berries"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:set_components",
+      "components": {
+        "minecraft:item_name": "\"Berry Wine\""
+      }
+    },
+    {
+      "type": "artisan_machines:conditional",
+      "conditions": {
+        "chance": 0.1
+      },
+      "modifiers": [
+        {
+          "type": "artisan_machines:set_components",
+          "components": {
+            "minecraft:enchantment_glint_override": true,
+            "minecraft:rarity": "rare"
+          }
+        }
+      ]
+    }
+  ],
   "processing_hours": 8,
   "rank": 0,
   "required_upgrades": []

@@ -1,6 +1,7 @@
 package com.wdiscute.artisan.datagen;
 
 import com.wdiscute.artisan.ChancedStack;
+import com.wdiscute.artisan.modifiers.*;
 import com.wdiscute.artisan.registry.ArtisanBlockEntities;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanItems;
@@ -11,6 +12,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.ItemTags;
@@ -40,10 +42,10 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.TINY_GNOME,
                 new MachineUpgrade(
                         ArtisanBlockEntities.LOOM.get(),
-                        new AddRandomToOutputUpgrade
+                        new AddRandomToOutputModifier
                                 (
                                         List.of(),
-                                        List.of(ItemTags.BEDS.location()),
+                                        List.of(provider.lookupOrThrow(Registries.ITEM).getOrThrow(ItemTags.BEDS)),
                                         0.25f
                                 )
                 ), false);
@@ -52,8 +54,8 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.PINK_MATTER,
                 new MachineUpgrade(
                         ArtisanBlockEntities.CHEESE_PRESS.get(),
-                        new TransmuteOutputUpgrade(
-                                new TransmuteOutputUpgrade.TransmuteOutput(
+                        new TransmuteOutputModifier(
+                                new TransmuteOutputModifier.TransmuteOutput(
                                         Ingredient.of(Items.YELLOW_WOOL), new ItemStack(Items.YELLOW_GLAZED_TERRACOTTA), 1f
                                 )
                         )
@@ -63,21 +65,21 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.GRAY_ANATOMY,
                 new MachineUpgrade(
                         ArtisanBlockEntities.WINE_KEG.get(),
-                        new DoubleOutputUpgrade()
+                        new MultiplyOutputModifier()
                 ), false);
 
         //Broken Clock - Aging Cask
         itemUpgrades.add(ArtisanItems.BROKEN_CLOCK,
                 new MachineUpgrade(
                         ArtisanBlockEntities.AGING_CASK.get(),
-                        new ProcessingTimeMultiplierUpgrade(0.5f)
+                        new ProcessingTimeMultiplierModifier(0.5f)
                 ), false);
 
         //Inserter - Ancient Cask
         itemUpgrades.add(ArtisanItems.INSERTER,
                 new MachineUpgrade(
                         ArtisanBlockEntities.ANCIENT_CASK.get(),
-                        new EmptyUpgrade()
+                        new EmptyModifier()
                 ),
                 false);
 
@@ -85,8 +87,8 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.BLACK_OPAL,
                 new MachineUpgrade(
                         ArtisanBlockEntities.CRYSTALARIUM.get(),
-                        new TransmuteOutputUpgrade(
-                                new TransmuteOutputUpgrade.TransmuteOutput(Ingredient.of(Items.DIAMOND), Items.DIAMOND_BLOCK.getDefaultInstance(), 0.1f)
+                        new TransmuteOutputModifier(
+                                new TransmuteOutputModifier.TransmuteOutput(Ingredient.of(Items.DIAMOND), Items.DIAMOND_BLOCK.getDefaultInstance(), 0.1f)
                         )
                 ),
                 false);
@@ -95,7 +97,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.INFINITY_WORM,
                 new MachineUpgrade(
                         ArtisanBlockEntities.DELUXE_WORM_FARM.get(),
-                        new InfiniteCraftUpgrade(
+                        new InfiniteCraftModifier(
                                 List.of(new ChancedStack(new MaybeStack(Items.SLIME_BALL), 1)),
                                 4
                         )
@@ -106,7 +108,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.ANCIENT_ROE,
                 new MachineUpgrade(
                         ArtisanBlockEntities.FISH_SMOKER.get(),
-                        new DoubleOutputUpgrade()
+                        new MultiplyOutputModifier()
                 ),
                 false);
 
@@ -114,7 +116,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.CORDYCEP,
                 new MachineUpgrade(
                         ArtisanBlockEntities.DEHYDRATOR.get(),
-                        new EmptyUpgrade()
+                        new EmptyModifier()
                 ),
                 false);
 
@@ -124,7 +126,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.ENKEPHALIN,
                 new MachineUpgrade(
                         ArtisanBlockEntities.MAYONNAISE_MACHINE.get(),
-                        new AddAllToOutputUpgrade(
+                        new AddAllToOutputModifier(
                                 List.of(mayo),
                                 List.of(),
                                 1)
@@ -143,10 +145,10 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.ANCIENT_COG,
                 new MachineUpgrade(
                         ArtisanBlockEntities.SEED_MAKER.get(),
-                        new AddRandomToOutputUpgrade
+                        new AddRandomToOutputModifier
                                 (
                                         List.of(),
-                                        List.of(ItemTags.BEDS.location()),
+                                        List.of(provider.lookupOrThrow(Registries.ITEM).getOrThrow(ItemTags.BEDS)),
                                         0.05f
                                 )
                 ), false);
@@ -155,7 +157,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.RECYCLED_CORE,
                 new MachineUpgrade(
                         ArtisanBlockEntities.RECYCLING_MACHINE.get(),
-                        new DoubleOutputUpgrade()
+                        new MultiplyOutputModifier()
                 ), false);
 
 
@@ -165,7 +167,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         battery.set(DataComponents.CUSTOM_NAME, Component.literal("Battery"));
         machineSettings.add(ArtisanBlockEntities.CHARGING_ROD,
                 new MachineSettings(
-                        List.of(new StartRecipeUpgrade(List.of(new ChancedStack(new MaybeStack(battery))), 8, 0.1f, true)),
+                        List.of(new StartRecipeModifier(List.of(new ChancedStack(new MaybeStack(battery))), 8, 0.1f, true)),
                         1,
                         false
                 ),

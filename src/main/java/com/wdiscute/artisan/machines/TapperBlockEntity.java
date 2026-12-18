@@ -1,10 +1,10 @@
 package com.wdiscute.artisan.machines;
 
 import com.wdiscute.artisan.ChancedStack;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.artisan.registry.ArtisanBlockEntities;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -42,19 +42,13 @@ public class TapperBlockEntity extends AbstractMachineBlockEntity
         if (duo == null)
             return;
 
-        recipeResult = duo.second();
-        hoursRemaining = duo.first() + 1;
-        lastTickHour = -1;
-        level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.STATE, AbstractMachineBlock.State.WORKING));
-        getUpgrades().forEach(o -> o.onRecipeStarted(null, this));
-
-        sync();
+        startWorking(null, duo.second(), duo.first() + 1);
     }
 
     @Override
-    public List<ItemStack> harvest(List<AbstractUpgrade> playerUpgrades, List<ItemStack> results)
+    public List<ItemStack> harvest(List<AbstractModifier> playerModifiers, List<ItemStack> results)
     {
-        List<ItemStack> list = super.harvest(playerUpgrades, results);
+        List<ItemStack> list = super.harvest(playerModifiers, results);
         startTapping();
         return list;
     }

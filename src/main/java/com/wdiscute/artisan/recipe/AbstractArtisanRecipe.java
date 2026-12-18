@@ -1,43 +1,42 @@
 package com.wdiscute.artisan.recipe;
 
 import com.wdiscute.artisan.ChancedStack;
-import com.wdiscute.artisan.upgrades.AbstractUpgrade;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
+import java.util.function.Supplier;
 
 public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput>
 {
-    public static final Comparator<RecipeHolder<? extends AbstractArtisanRecipe>> RANK_ORDER =
-            (a, b) ->
-            {
-                int c = Integer.compare(b.value().rank, a.value().rank);
-                return c != 0 ? c : a.id().compareTo(b.id());
-            };
-
-    RecipeType<?> type;
+    Supplier<RecipeType<AbstractArtisanRecipe>> type;
+    Supplier<RecipeSerializer<AbstractArtisanRecipe>> serializer;
+    ItemLike machine;
     public List<Ingredient> ingredients;
     public List<Ingredient> requiresUpgrade;
     public List<ChancedStack> result;
     public int processing_hours;
     public int rank;
-    public List<AbstractUpgrade> upgrades;
+    public List<AbstractModifier> modifiers;
 
-    public AbstractArtisanRecipe(RecipeType<?> type, List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank, List<AbstractUpgrade> upgrades)
+    public AbstractArtisanRecipe(Supplier<RecipeType<AbstractArtisanRecipe>> type, Supplier<RecipeSerializer<AbstractArtisanRecipe>> serializer, ItemLike machine, List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank, List<AbstractModifier> modifiers)
     {
         this.type = type;
+        this.serializer = serializer;
+        this.machine = machine;
         this.ingredients = ingredients;
         this.result = result;
         this.processing_hours = processing_hours;
         this.requiresUpgrade = requiredUpgrades;
         this.rank = rank;
-        this.upgrades = upgrades;
+        this.modifiers = modifiers;
     }
 
     @Override
@@ -139,11 +138,23 @@ public abstract class AbstractArtisanRecipe implements Recipe<ArtisanRecipeInput
     @Override
     public @NotNull RecipeType<?> getType()
     {
-        return type;
+        return type.get();
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer()
+    {
+        return serializer.get();
+    }
+
+    @Override
+    public ItemStack getToastSymbol()
+    {
+        return new ItemStack(machine);
     }
 
     public interface Factory<T extends AbstractArtisanRecipe>
     {
-        T create(List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank, List<AbstractUpgrade> upgrades);
+        T create(List<Ingredient> ingredients, List<ChancedStack> result, int processing_hours, List<Ingredient> requiredUpgrades, int rank, List<AbstractModifier> modifiers);
     }
 }

@@ -16,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -93,10 +92,8 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
     public record Recipe(int processing, List<List<ItemStack>> input, List<ChancedStack> output,
                          List<Ingredient> requiredUpgrades)
     {
-        public static Recipe of(RecipeHolder<AbstractArtisanRecipe> holder)
+        public static Recipe of(AbstractArtisanRecipe recipe)
         {
-            AbstractArtisanRecipe recipe = holder.value();
-
             return new Recipe(
                     recipe.processing_hours,
                     ArtisanJeiPlugin.condenseInputs(recipe.ingredients),

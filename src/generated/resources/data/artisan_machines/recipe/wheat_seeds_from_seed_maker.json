@@ -19,6 +19,16 @@
       "item": "minecraft:short_grass"
     }
   ],
+  "modifiers": [
+    {
+      "type": "artisan_machines:add_random_to_output",
+      "chance": 0.5,
+      "stacks": [],
+      "tags": [
+        "#minecraft:villager_plantable_seeds"
+      ]
+    }
+  ],
   "processing_hours": 2,
   "rank": 0,
   "required_upgrades": []
