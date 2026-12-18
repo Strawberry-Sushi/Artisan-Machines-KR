@@ -3,7 +3,7 @@ package com.wdiscute.artisan.datagen;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.recipe.*;
 import com.wdiscute.artisan.registry.ArtisanItems;
-import com.wdiscute.artisan.upgrades.PreserveQualityUpgrade;
+import com.wdiscute.artisan.upgrades.QualityUpgrade;
 import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -165,7 +165,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
         )
                 .group("fish_smoker")
                 .unlockedBy("has_cod", has(Items.COD));
-        smokedCod.setUpgrades(List.of(new PreserveQualityUpgrade()));
+        smokedCod.setUpgrades(List.of(new QualityUpgrade()));
         smokedCod.save(output);
 
         ArtisanRecipeBuilder smokedSalmon = new ArtisanRecipeBuilder(
@@ -176,7 +176,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
         )
                 .group("fish_smoker")
                 .unlockedBy("has_salmon", has(Items.SALMON));
-        smokedSalmon.setUpgrades(List.of(new PreserveQualityUpgrade()));
+        smokedSalmon.setUpgrades(List.of(new QualityUpgrade()));
         smokedSalmon.save(output);
 
 

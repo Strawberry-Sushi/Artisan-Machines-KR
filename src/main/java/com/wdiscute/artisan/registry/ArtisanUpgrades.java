@@ -15,7 +15,8 @@ public interface ArtisanUpgrades
 
     DeferredHolder<AbstractUpgrade, AbstractUpgrade> EMPTY = register("empty", EmptyUpgrade::new);
     DeferredHolder<AbstractUpgrade, AbstractUpgrade> INFINITE_CRAFT = register("infinite_craft", InfiniteCraftUpgrade::new);
-    DeferredHolder<AbstractUpgrade, AbstractUpgrade> PRESERVE_QUALITY = register("preserve_quality", PreserveQualityUpgrade::new);
+    DeferredHolder<AbstractUpgrade, AbstractUpgrade> QUALITY = register("quality", QualityUpgrade::new);
+    DeferredHolder<AbstractUpgrade, AbstractUpgrade> PRESERVE_QUALITY = register("preserve_quality", QualityUpgrade::new);
     DeferredHolder<AbstractUpgrade, AbstractUpgrade> ADD_ALL_TO_RESULT = register("add_all_to_result", AddAllToResultUpgrade::new);
     DeferredHolder<AbstractUpgrade, AbstractUpgrade> ADD_RANDOM_TO_RESULT = register("add_random_to_result", AddRandomToResultUpgrade::new);
     DeferredHolder<AbstractUpgrade, AbstractUpgrade> TRANSMUTE_RESULT = register("transmute_result", TransmuteResultUpgrade::new);

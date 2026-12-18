@@ -1,50 +1,43 @@
 package com.wdiscute.artisan.compat;
 
 import de.cadentem.quality_food.core.codecs.Quality;
+import de.cadentem.quality_food.core.codecs.QualityType;
 import de.cadentem.quality_food.registry.QFComponents;
 import de.cadentem.quality_food.util.QualityUtils;
-import net.minecraft.core.HolderSet;
-import net.minecraft.world.item.Item;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
-
-import java.util.List;
 
 public class QualityFoodCompat
 {
-    public static void applyLowestQualityToItem(List<ItemStack> inputs, List<ItemStack> results, HolderSet<Item> excludedOutputs)
+    public static int getLevel(ItemStack stack)
     {
-        Quality lowestQuality = null;
+        Quality quality = QualityUtils.getQuality(stack);
+        if (!QualityUtils.isValidQuality(quality)) return 0;
+        return quality.level();
+    }
 
-        //lowest valid quality of inputs
-        for (ItemStack input : inputs)
+    public static void setLevel(ItemStack stack, int level, RegistryAccess registryAccess)
+    {
+        //level 0 removes the quality
+        if (level <= 0)
         {
-            Quality quality = QualityUtils.getQuality(input);
-            if (!QualityUtils.isValidQuality(quality)) continue;
-            if (lowestQuality == null || quality.level() < lowestQuality.level())
-                lowestQuality = quality;
+            stack.remove(QFComponents.QUALITY_DATA_COMPONENT.get());
+            return;
         }
 
-        if (lowestQuality == null) return;
-
-        //for every result
-        for (ItemStack result : results)
+        //highest quality type at or below level
+        Holder<QualityType> type = null;
+        for (Holder<QualityType> holder : registryAccess.registryOrThrow(QFComponents.QUALITY_TYPE_REGISTRY).holders().toList())
         {
-            //if result is excluded, skip
-            if (excludedOutputs.contains(result.getItemHolder())) continue;
-
-            Quality resultQuality = QualityUtils.getQuality(result);
-
-            //if result doesn't have quality, set to lowest
-            if (!QualityUtils.isValidQuality(resultQuality))
-            {
-                result.set(QFComponents.QUALITY_DATA_COMPONENT, lowestQuality);
-            }
-            else
-            {
-                //if result has quality and result has lower quality than lowest, set to lowest
-                if (resultQuality.level() < lowestQuality.level())
-                    result.set(QFComponents.QUALITY_DATA_COMPONENT, lowestQuality);
-            }
+            int typeLevel = holder.value().level();
+            if (typeLevel > level) continue;
+            if (type == null || typeLevel > type.value().level())
+                type = holder;
         }
+
+        if (type == null) return;
+
+        QualityUtils.applyQuality(stack, QualityType.createQuality(type, stack), true);
     }
 }

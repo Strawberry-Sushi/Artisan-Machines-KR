@@ -90,10 +90,10 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
     {
         if (upgradesCache == null)
         {
-            List<AbstractUpgrade> list = new ArrayList<>(ArtisanDataMaps.getOrDefault(this).baseUpgrades());
+            List<AbstractUpgrade> list = new ArrayList<>(recipeUpgrades);
+            list.addAll(ArtisanDataMaps.getOrDefault(this).baseUpgrades());
             for (MaybeStack stack : upgrades)
                 list.addAll(ArtisanDataMaps.getOrDefault(stack.toStack()).upgrades());
-            list.addAll(recipeUpgrades);
             upgradesCache = List.copyOf(list);
         }
         return upgradesCache;

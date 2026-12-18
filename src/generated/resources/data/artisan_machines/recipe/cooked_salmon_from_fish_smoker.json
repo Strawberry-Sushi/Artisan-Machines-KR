@@ -17,7 +17,7 @@
   "required_upgrades": [],
   "upgrades": [
     {
-      "type": "artisan_machines:preserve_quality"
+      "type": "artisan_machines:quality"
     }
   ]
 }
