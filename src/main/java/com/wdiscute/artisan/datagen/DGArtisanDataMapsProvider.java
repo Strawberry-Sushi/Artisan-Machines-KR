@@ -40,7 +40,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.TINY_GNOME,
                 new MachineUpgrade(
                         ArtisanBlockEntities.LOOM.get(),
-                        new AddRandomToResultUpgrade
+                        new AddRandomToOutputUpgrade
                                 (
                                         List.of(),
                                         List.of(ItemTags.BEDS.location()),
@@ -52,8 +52,8 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.PINK_MATTER,
                 new MachineUpgrade(
                         ArtisanBlockEntities.CHEESE_PRESS.get(),
-                        new TransmuteResultUpgrade(
-                                new TransmuteResultUpgrade.TransmuteResult(
+                        new TransmuteOutputUpgrade(
+                                new TransmuteOutputUpgrade.TransmuteOutput(
                                         Ingredient.of(Items.YELLOW_WOOL), new ItemStack(Items.YELLOW_GLAZED_TERRACOTTA), 1f
                                 )
                         )
@@ -63,7 +63,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.GRAY_ANATOMY,
                 new MachineUpgrade(
                         ArtisanBlockEntities.WINE_KEG.get(),
-                        new DoubleResultUpgrade()
+                        new DoubleOutputUpgrade()
                 ), false);
 
         //Broken Clock - Aging Cask
@@ -85,8 +85,8 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.BLACK_OPAL,
                 new MachineUpgrade(
                         ArtisanBlockEntities.CRYSTALARIUM.get(),
-                        new TransmuteResultUpgrade(
-                                new TransmuteResultUpgrade.TransmuteResult(Ingredient.of(Items.DIAMOND), Items.DIAMOND_BLOCK.getDefaultInstance(), 0.1f)
+                        new TransmuteOutputUpgrade(
+                                new TransmuteOutputUpgrade.TransmuteOutput(Ingredient.of(Items.DIAMOND), Items.DIAMOND_BLOCK.getDefaultInstance(), 0.1f)
                         )
                 ),
                 false);
@@ -106,7 +106,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.ANCIENT_ROE,
                 new MachineUpgrade(
                         ArtisanBlockEntities.FISH_SMOKER.get(),
-                        new DoubleResultUpgrade()
+                        new DoubleOutputUpgrade()
                 ),
                 false);
 
@@ -124,7 +124,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.ENKEPHALIN,
                 new MachineUpgrade(
                         ArtisanBlockEntities.MAYONNAISE_MACHINE.get(),
-                        new AddAllToResultUpgrade(
+                        new AddAllToOutputUpgrade(
                                 List.of(mayo),
                                 List.of(),
                                 1)
@@ -143,7 +143,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.ANCIENT_COG,
                 new MachineUpgrade(
                         ArtisanBlockEntities.SEED_MAKER.get(),
-                        new AddRandomToResultUpgrade
+                        new AddRandomToOutputUpgrade
                                 (
                                         List.of(),
                                         List.of(ItemTags.BEDS.location()),
@@ -155,7 +155,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         itemUpgrades.add(ArtisanItems.RECYCLED_CORE,
                 new MachineUpgrade(
                         ArtisanBlockEntities.RECYCLING_MACHINE.get(),
-                        new DoubleResultUpgrade()
+                        new DoubleOutputUpgrade()
                 ), false);
 
 

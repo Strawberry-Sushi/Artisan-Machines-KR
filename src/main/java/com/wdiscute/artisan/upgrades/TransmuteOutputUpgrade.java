@@ -16,26 +16,26 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TransmuteResultUpgrade extends AbstractUpgrade
+public class TransmuteOutputUpgrade extends AbstractUpgrade
 {
-    private final List<TransmuteResult> transmutations;
+    private final List<TransmuteOutput> transmutations;
 
-    public static final MapCodec<TransmuteResultUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<TransmuteOutputUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    TransmuteResult.CODEC.listOf().fieldOf("transmutations").forGetter(o -> o.transmutations)
-            ).apply(instance, TransmuteResultUpgrade::new));
+                    TransmuteOutput.CODEC.listOf().fieldOf("transmutations").forGetter(o -> o.transmutations)
+            ).apply(instance, TransmuteOutputUpgrade::new));
 
-    public TransmuteResultUpgrade(List<TransmuteResult> transmutations)
+    public TransmuteOutputUpgrade(List<TransmuteOutput> transmutations)
     {
         this.transmutations = transmutations;
     }
 
-    public TransmuteResultUpgrade(TransmuteResult transmutations)
+    public TransmuteOutputUpgrade(TransmuteOutput transmutations)
     {
         this.transmutations = List.of(transmutations);
     }
 
-    public TransmuteResultUpgrade()
+    public TransmuteOutputUpgrade()
     {
         this.transmutations = List.of();
     }
@@ -43,7 +43,7 @@ public class TransmuteResultUpgrade extends AbstractUpgrade
     @Override
     public List<ItemStack> modifyHarvestResult(AbstractMachineBlockEntity machine, List<ItemStack> results)
     {
-        for (TransmuteResult transmutation : transmutations)
+        for (TransmuteOutput transmutation : transmutations)
             transmutation.transmute(results, machine.getLevel().getRandom());
 
         return results;
@@ -58,17 +58,17 @@ public class TransmuteResultUpgrade extends AbstractUpgrade
     @Override
     public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
     {
-        return ArtisanUpgrades.TRANSMUTE_RESULT;
+        return ArtisanUpgrades.TRANSMUTE_OUTPUT;
     }
 
-    public record TransmuteResult(Ingredient original, ItemStack transmuted, float chance)
+    public record TransmuteOutput(Ingredient original, ItemStack transmuted, float chance)
     {
-        public static final Codec<TransmuteResult> CODEC = RecordCodecBuilder.create(instance ->
+        public static final Codec<TransmuteOutput> CODEC = RecordCodecBuilder.create(instance ->
                 instance.group(
-                        Ingredient.CODEC.fieldOf("original").forGetter(TransmuteResult::original),
-                        ItemStack.CODEC.fieldOf("transmuted").forGetter(TransmuteResult::transmuted),
-                        Codec.FLOAT.fieldOf("chance").forGetter(TransmuteResult::chance)
-                ).apply(instance, TransmuteResult::new));
+                        Ingredient.CODEC.fieldOf("original").forGetter(TransmuteOutput::original),
+                        ItemStack.CODEC.fieldOf("transmuted").forGetter(TransmuteOutput::transmuted),
+                        Codec.FLOAT.fieldOf("chance").forGetter(TransmuteOutput::chance)
+                ).apply(instance, TransmuteOutput::new));
 
         public void transmute(List<ItemStack> results, RandomSource randomSource)
         {

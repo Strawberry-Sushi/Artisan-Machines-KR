@@ -16,27 +16,27 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AddAllToResultUpgrade extends AbstractUpgrade
+public class AddAllToOutputUpgrade extends AbstractUpgrade
 {
     private final List<ItemStack> stacksToAdd;
     private final List<HolderSet<Item>> tagsToAdd;
     private final float chance;
 
-    public static final MapCodec<AddAllToResultUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<AddAllToOutputUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     ItemStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
                     RegistryCodecs.homogeneousList(Registries.ITEM).listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
                     Codec.FLOAT.fieldOf("chance").forGetter(o -> o.chance)
-            ).apply(instance, AddAllToResultUpgrade::new));
+            ).apply(instance, AddAllToOutputUpgrade::new));
 
-    public AddAllToResultUpgrade(List<ItemStack> result, List<HolderSet<Item>> tagsToAdd, float chance)
+    public AddAllToOutputUpgrade(List<ItemStack> result, List<HolderSet<Item>> tagsToAdd, float chance)
     {
         this.stacksToAdd = result;
         this.tagsToAdd = tagsToAdd;
         this.chance = chance;
     }
 
-    public AddAllToResultUpgrade()
+    public AddAllToOutputUpgrade()
     {
         this.stacksToAdd = List.of();
         this.tagsToAdd = List.of();
@@ -67,6 +67,6 @@ public class AddAllToResultUpgrade extends AbstractUpgrade
     @Override
     public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
     {
-        return ArtisanUpgrades.ADD_ALL_TO_RESULT;
+        return ArtisanUpgrades.ADD_ALL_TO_OUTPUT;
     }
 }

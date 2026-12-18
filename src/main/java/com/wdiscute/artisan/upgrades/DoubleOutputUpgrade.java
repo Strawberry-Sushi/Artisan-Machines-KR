@@ -8,9 +8,9 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
-public class DoubleResultUpgrade extends AbstractUpgrade
+public class DoubleOutputUpgrade extends AbstractUpgrade
 {
-    public static final MapCodec<DoubleResultUpgrade> CODEC = MapCodec.unit(DoubleResultUpgrade::new);
+    public static final MapCodec<DoubleOutputUpgrade> CODEC = MapCodec.unit(DoubleOutputUpgrade::new);
 
     @Override
     public List<ItemStack> modifyHarvestResult(AbstractMachineBlockEntity machine, List<ItemStack> results)
@@ -28,6 +28,6 @@ public class DoubleResultUpgrade extends AbstractUpgrade
     @Override
     public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
     {
-        return ArtisanUpgrades.DOUBLE_RESULT;
+        return ArtisanUpgrades.DOUBLE_OUTPUT;
     }
 }

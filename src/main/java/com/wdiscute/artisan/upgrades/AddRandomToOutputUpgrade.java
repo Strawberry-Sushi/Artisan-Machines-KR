@@ -25,27 +25,27 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class AddRandomToResultUpgrade extends AbstractUpgrade
+public class AddRandomToOutputUpgrade extends AbstractUpgrade
 {
     private final List<ItemStack> stacksToAdd;
     private final List<ResourceLocation> tagsToAdd;
     private final float chance;
 
-    public static final MapCodec<AddRandomToResultUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<AddRandomToOutputUpgrade> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     ItemStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
                     ResourceLocation.CODEC.listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
                     Codec.FLOAT.fieldOf("chance").forGetter(o -> o.chance)
-            ).apply(instance, AddRandomToResultUpgrade::new));
+            ).apply(instance, AddRandomToOutputUpgrade::new));
 
-    public AddRandomToResultUpgrade(List<ItemStack> result, List<ResourceLocation> tagsToAdd, float chance)
+    public AddRandomToOutputUpgrade(List<ItemStack> result, List<ResourceLocation> tagsToAdd, float chance)
     {
         this.stacksToAdd = result;
         this.tagsToAdd = tagsToAdd;
         this.chance = chance;
     }
 
-    public AddRandomToResultUpgrade()
+    public AddRandomToOutputUpgrade()
     {
         this.stacksToAdd = List.of();
         this.tagsToAdd = List.of();
@@ -85,6 +85,6 @@ public class AddRandomToResultUpgrade extends AbstractUpgrade
     @Override
     public DeferredHolder<AbstractUpgrade, ? extends AbstractUpgrade> getRegistryHolder()
     {
-        return ArtisanUpgrades.ADD_RANDOM_TO_RESULT;
+        return ArtisanUpgrades.ADD_RANDOM_TO_OUTPUT;
     }
 }

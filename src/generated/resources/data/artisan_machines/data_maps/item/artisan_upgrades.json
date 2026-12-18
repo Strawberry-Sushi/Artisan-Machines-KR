@@ -6,7 +6,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:add_random_to_result",
+          "type": "artisan_machines:add_random_to_output",
           "chance": 0.05,
           "stacks": [],
           "tags": [
@@ -21,7 +21,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:double_result"
+          "type": "artisan_machines:double_output"
         }
       ]
     },
@@ -31,7 +31,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:transmute_result",
+          "type": "artisan_machines:transmute_output",
           "transmutations": [
             {
               "chance": 0.1,
@@ -74,7 +74,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:add_all_to_result",
+          "type": "artisan_machines:add_all_to_output",
           "chance": 1.0,
           "stacks": [
             {
@@ -95,7 +95,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:double_result"
+          "type": "artisan_machines:double_output"
         }
       ]
     },
@@ -133,7 +133,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:transmute_result",
+          "type": "artisan_machines:transmute_output",
           "transmutations": [
             {
               "chance": 1.0,
@@ -155,7 +155,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:double_result"
+          "type": "artisan_machines:double_output"
         }
       ]
     },
@@ -170,7 +170,7 @@
       ],
       "upgrades": [
         {
-          "type": "artisan_machines:add_random_to_result",
+          "type": "artisan_machines:add_random_to_output",
           "chance": 0.25,
           "stacks": [],
           "tags": [
