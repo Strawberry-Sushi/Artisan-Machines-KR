@@ -72,7 +72,7 @@ public abstract class AbstractTallMachineBlock extends AbstractMachineBlock
                 return Blocks.AIR.defaultBlockState();
 
             if (half.equals(DoubleBlockHalf.UPPER))
-                return state.setValue(STATE, neighborState.getValue(STATE)).setValue(FACING, neighborState.getValue(FACING));
+                return state.setValue(STATE, neighborState.getValue(STATE)).setValue(FACING, neighborState.getValue(FACING)).setValue(UPGRADED, neighborState.getValue(UPGRADED));
         }
 
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);

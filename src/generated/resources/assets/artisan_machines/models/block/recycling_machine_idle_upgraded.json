@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/recycling_machine_idle",
+  "textures": {
+    "2": "artisan_machines:block/recycling_machine_idle_upgraded"
+  }
+}

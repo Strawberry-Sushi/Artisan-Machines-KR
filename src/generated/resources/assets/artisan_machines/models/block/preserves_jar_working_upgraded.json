@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/preserves_jar_working",
+  "textures": {
+    "6": "artisan_machines:block/preserves_jar_working_upgraded"
+  }
+}

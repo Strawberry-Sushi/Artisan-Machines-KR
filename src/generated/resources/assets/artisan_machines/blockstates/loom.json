@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=east,half=lower,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_lower",
+      "y": 90
+    },
+    "facing=east,half=lower,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_lower_upgraded",
+      "y": 90
+    },
+    "facing=east,half=lower,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_lower",
+      "y": 90
+    },
+    "facing=east,half=lower,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_lower_upgraded",
+      "y": 90
+    },
+    "facing=east,half=lower,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_lower",
+      "y": 90
+    },
+    "facing=east,half=lower,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_lower_upgraded",
+      "y": 90
+    },
+    "facing=east,half=upper,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_upper_upgraded",
+      "y": 90
+    },
+    "facing=east,half=upper,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_upper_upgraded",
+      "y": 90
+    },
+    "facing=east,half=upper,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_upper",
+      "y": 90
+    },
+    "facing=east,half=upper,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_upper_upgraded",
+      "y": 90
+    },
+    "facing=north,half=lower,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_lower"
+    },
+    "facing=north,half=lower,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_lower_upgraded"
+    },
+    "facing=north,half=lower,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_lower"
+    },
+    "facing=north,half=lower,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_lower_upgraded"
+    },
+    "facing=north,half=lower,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_lower"
+    },
+    "facing=north,half=lower,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_lower_upgraded"
+    },
+    "facing=north,half=upper,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_upper"
+    },
+    "facing=north,half=upper,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_upper_upgraded"
+    },
+    "facing=north,half=upper,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_upper"
+    },
+    "facing=north,half=upper,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_upper_upgraded"
+    },
+    "facing=north,half=upper,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_upper"
+    },
+    "facing=north,half=upper,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_upper_upgraded"
+    },
+    "facing=south,half=lower,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_lower",
+      "y": 180
+    },
+    "facing=south,half=lower,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_lower_upgraded",
+      "y": 180
+    },
+    "facing=south,half=lower,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_lower",
+      "y": 180
+    },
+    "facing=south,half=lower,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_lower_upgraded",
+      "y": 180
+    },
+    "facing=south,half=lower,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_lower",
+      "y": 180
+    },
+    "facing=south,half=lower,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_lower_upgraded",
+      "y": 180
+    },
+    "facing=south,half=upper,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_upper_upgraded",
+      "y": 180
+    },
+    "facing=south,half=upper,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_upper_upgraded",
+      "y": 180
+    },
+    "facing=south,half=upper,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_upper",
+      "y": 180
+    },
+    "facing=south,half=upper,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_upper_upgraded",
+      "y": 180
+    },
+    "facing=west,half=lower,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_lower",
+      "y": 270
+    },
+    "facing=west,half=lower,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_lower_upgraded",
+      "y": 270
+    },
+    "facing=west,half=lower,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_lower",
+      "y": 270
+    },
+    "facing=west,half=lower,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_lower_upgraded",
+      "y": 270
+    },
+    "facing=west,half=lower,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_lower",
+      "y": 270
+    },
+    "facing=west,half=lower,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_lower_upgraded",
+      "y": 270
+    },
+    "facing=west,half=upper,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/loom_harvestable_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/loom_harvestable_upper_upgraded",
+      "y": 270
+    },
+    "facing=west,half=upper,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/loom_idle_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/loom_idle_upper_upgraded",
+      "y": 270
+    },
+    "facing=west,half=upper,state=working,upgraded=false": {
+      "model": "artisan_machines:block/loom_working_upper",
+      "y": 270
+    },
+    "facing=west,half=upper,state=working,upgraded=true": {
+      "model": "artisan_machines:block/loom_working_upper_upgraded",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/cheese_press_harvestable",
+  "textures": {
+    "3": "artisan_machines:block/cheese_press_harvestable_upgraded"
+  }
+}

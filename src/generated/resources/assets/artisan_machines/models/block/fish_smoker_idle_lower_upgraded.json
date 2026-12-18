@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/fish_smoker_idle_lower",
+  "textures": {
+    "machine": "artisan_machines:block/fish_smoker_idle_upgraded"
+  }
+}

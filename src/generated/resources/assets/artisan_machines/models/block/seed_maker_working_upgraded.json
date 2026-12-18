@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/seed_maker_working",
+  "textures": {
+    "0": "artisan_machines:block/seed_maker_working_upgraded"
+  }
+}

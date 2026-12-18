@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/mayonnaise_machine_idle",
+  "textures": {
+    "0": "artisan_machines:block/mayonnaise_machine_idle_upgraded"
+  }
+}

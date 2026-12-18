@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/dehydrator_working",
+  "textures": {
+    "0": "artisan_machines:block/dehydrator_working_upgraded"
+  }
+}

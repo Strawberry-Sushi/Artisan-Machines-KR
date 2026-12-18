@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/mayonnaise_machine_harvestable",
+  "textures": {
+    "1": "artisan_machines:block/mayonnaise_machine_harvestable_upgraded"
+  }
+}

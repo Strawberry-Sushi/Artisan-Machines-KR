@@ -79,6 +79,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
         upgrades.add(new MaybeStack(itemStack.copyWithCount(1)));
         invalidateModifierCache();
         machineUpgrade.modifiers().forEach(o -> o.onAdd(this));
+        level.setBlockAndUpdate(worldPosition, getBlockState().setValue(AbstractMachineBlock.UPGRADED, true));
         sync();
     }
 

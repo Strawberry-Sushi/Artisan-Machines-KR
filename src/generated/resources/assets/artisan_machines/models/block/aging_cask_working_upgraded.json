@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/aging_cask_working",
+  "textures": {
+    "2": "artisan_machines:block/aging_cask_working_upgraded"
+  }
+}

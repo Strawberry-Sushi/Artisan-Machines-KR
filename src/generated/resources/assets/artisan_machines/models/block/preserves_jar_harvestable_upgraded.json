@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/preserves_jar_harvestable",
+  "textures": {
+    "6": "artisan_machines:block/preserves_jar_harvestable_upgraded"
+  }
+}

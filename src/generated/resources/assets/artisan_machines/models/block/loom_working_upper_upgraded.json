@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/loom_working_upper",
+  "textures": {
+    "10": "artisan_machines:block/loom_working_upgraded"
+  }
+}

@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
@@ -45,12 +46,14 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
 {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<State> STATE = EnumProperty.create("state", State.class);
+    public static final BooleanProperty UPGRADED = BooleanProperty.create("upgraded");
 
     public AbstractMachineBlock(Properties properties)
     {
         super(properties
                 .noOcclusion()
         );
+        registerDefaultState(defaultBlockState().setValue(UPGRADED, false));
     }
 
     @Override
@@ -320,6 +323,7 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
         super.createBlockStateDefinition(builder);
         builder.add(FACING);
         builder.add(STATE);
+        builder.add(UPGRADED);
     }
 
     @Override

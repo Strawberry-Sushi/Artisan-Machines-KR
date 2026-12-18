@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/recycling_machine_harvestable",
+  "textures": {
+    "2": "artisan_machines:block/recycling_machine_harvestable_upgraded"
+  }
+}

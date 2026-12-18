@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=east,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_harvestable",
+      "y": 90
+    },
+    "facing=east,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_harvestable_upgraded",
+      "y": 90
+    },
+    "facing=east,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_idle",
+      "y": 90
+    },
+    "facing=east,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_idle_upgraded",
+      "y": 90
+    },
+    "facing=east,state=working,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_working",
+      "y": 90
+    },
+    "facing=east,state=working,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_working_upgraded",
+      "y": 90
+    },
+    "facing=north,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_harvestable"
+    },
+    "facing=north,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_harvestable_upgraded"
+    },
+    "facing=north,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_idle"
+    },
+    "facing=north,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_idle_upgraded"
+    },
+    "facing=north,state=working,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_working"
+    },
+    "facing=north,state=working,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_working_upgraded"
+    },
+    "facing=south,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_harvestable",
+      "y": 180
+    },
+    "facing=south,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_harvestable_upgraded",
+      "y": 180
+    },
+    "facing=south,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_idle",
+      "y": 180
+    },
+    "facing=south,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_idle_upgraded",
+      "y": 180
+    },
+    "facing=south,state=working,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_working",
+      "y": 180
+    },
+    "facing=south,state=working,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_working_upgraded",
+      "y": 180
+    },
+    "facing=west,state=harvestable,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_harvestable",
+      "y": 270
+    },
+    "facing=west,state=harvestable,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_harvestable_upgraded",
+      "y": 270
+    },
+    "facing=west,state=idle,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_idle",
+      "y": 270
+    },
+    "facing=west,state=idle,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_idle_upgraded",
+      "y": 270
+    },
+    "facing=west,state=working,upgraded=false": {
+      "model": "artisan_machines:block/recycling_machine_working",
+      "y": 270
+    },
+    "facing=west,state=working,upgraded=true": {
+      "model": "artisan_machines:block/recycling_machine_working_upgraded",
+      "y": 270
+    }
+  }
+}

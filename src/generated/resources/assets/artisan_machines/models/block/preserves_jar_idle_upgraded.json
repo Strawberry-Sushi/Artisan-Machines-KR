@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/preserves_jar_idle",
+  "textures": {
+    "3": "artisan_machines:block/preserves_jar_idle_upgraded"
+  }
+}

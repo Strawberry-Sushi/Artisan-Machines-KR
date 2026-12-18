@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "artisan_machines:block/mini_hopper"
+    }
+  }
+}

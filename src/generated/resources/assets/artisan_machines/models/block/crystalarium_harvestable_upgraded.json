@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/crystalarium_harvestable",
+  "textures": {
+    "2": "artisan_machines:block/crystalarium_haverstable_upgraded"
+  }
+}

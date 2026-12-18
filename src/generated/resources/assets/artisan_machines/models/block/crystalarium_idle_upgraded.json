@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/crystalarium_idle",
+  "textures": {
+    "2": "artisan_machines:block/crystalarium_idle_upgraded"
+  }
+}

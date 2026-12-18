@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/cheese_press_working",
+  "textures": {
+    "2": "artisan_machines:block/cheese_press_working_upgraded"
+  }
+}

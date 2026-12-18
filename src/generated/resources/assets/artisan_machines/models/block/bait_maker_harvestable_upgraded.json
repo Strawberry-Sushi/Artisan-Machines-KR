@@ -1,0 +1,7 @@
+{
+  "parent": "artisan_machines:block/bait_maker_harvestable",
+  "textures": {
+    "0": "artisan_machines:block/bait_maker_harvestable_upgraded",
+    "particle": "artisan_machines:block/bait_maker_harvestable_upgraded"
+  }
+}

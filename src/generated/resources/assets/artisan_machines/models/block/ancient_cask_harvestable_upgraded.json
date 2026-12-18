@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/ancient_cask_harvestable",
+  "textures": {
+    "2": "artisan_machines:block/ancient_cask_harvestable_upgraded"
+  }
+}

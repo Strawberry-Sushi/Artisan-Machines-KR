@@ -1,0 +1,7 @@
+{
+  "parent": "artisan_machines:block/bait_maker_working",
+  "textures": {
+    "0": "artisan_machines:block/bait_maker_working_upgraded",
+    "particle": "artisan_machines:block/bait_maker_working_upgraded"
+  }
+}

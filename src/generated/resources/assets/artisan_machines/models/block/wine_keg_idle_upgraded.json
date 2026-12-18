@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/wine_keg_idle",
+  "textures": {
+    "2": "artisan_machines:block/wine_keg_idle_upgraded"
+  }
+}

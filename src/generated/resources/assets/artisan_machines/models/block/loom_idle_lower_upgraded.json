@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/loom_idle_lower",
+  "textures": {
+    "7": "artisan_machines:block/loom_idle_upgraded"
+  }
+}

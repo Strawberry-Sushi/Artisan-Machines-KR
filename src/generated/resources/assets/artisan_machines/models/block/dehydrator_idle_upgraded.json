@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/dehydrator_idle",
+  "textures": {
+    "0": "artisan_machines:block/dehydrator_idle_upgraded"
+  }
+}

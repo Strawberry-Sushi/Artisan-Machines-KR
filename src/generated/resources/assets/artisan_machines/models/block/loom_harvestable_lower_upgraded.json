@@ -1,0 +1,6 @@
+{
+  "parent": "artisan_machines:block/loom_harvestable_lower",
+  "textures": {
+    "11": "artisan_machines:block/loom_harvestable_upgraded"
+  }
+}

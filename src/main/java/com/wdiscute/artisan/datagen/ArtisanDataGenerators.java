@@ -45,6 +45,9 @@ public class ArtisanDataGenerators
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         gen.addProvider(event.includeServer(), new DGArtisanItemModelProvider(output, existingFileHelper));
 
+        //block states
+        gen.addProvider(event.includeServer(), new DGArtisanBlockStateProvider(output, existingFileHelper));
+
         //block tags
         BlockTagsProvider btp = new DGArtisanBlocksTagsProvider(output, lookupProvider, existingFileHelper);
         gen.addProvider(event.includeServer(), btp);
