@@ -7,9 +7,11 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
@@ -123,6 +125,22 @@ public class ConditionalModifier extends AbstractModifier
     {
         if (!passes(machine)) return true;
         return modifiers.stream().allMatch(o -> o.shouldProgress(machine));
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        if (invert)
+            list.add(detail("invert"));
+        list.addAll(conditions.getDetails());
+        return list;
+    }
+
+    @Override
+    public List<AbstractModifier> getChildren()
+    {
+        return modifiers;
     }
 
     @Override

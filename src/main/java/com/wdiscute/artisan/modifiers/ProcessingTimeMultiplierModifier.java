@@ -7,6 +7,7 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -39,6 +40,12 @@ public class ProcessingTimeMultiplierModifier extends AbstractModifier
     {
         super.onRecipeStarted(recipe, machine);
         machine.hoursRemaining = (int) (machine.hoursRemaining * multiplier);
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        return List.of(detail("processing_time", number(multiplier)));
     }
 
     @Override

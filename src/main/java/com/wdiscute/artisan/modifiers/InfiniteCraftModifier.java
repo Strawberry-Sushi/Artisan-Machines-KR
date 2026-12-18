@@ -6,8 +6,10 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class InfiniteCraftModifier extends AbstractModifier
@@ -45,6 +47,19 @@ public class InfiniteCraftModifier extends AbstractModifier
     {
         super.onFinishedHarvest(machine);
         machine.startWorking(null, output, hours);
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> names = new ArrayList<>();
+        for (ChancedStack stack : output)
+            names.add(stack.firstStack().getHoverName());
+
+        List<Component> list = new ArrayList<>();
+        list.add(detail("keeps_making", join(names)));
+        list.add(detail("hours", hours));
+        return list;
     }
 
     @Override

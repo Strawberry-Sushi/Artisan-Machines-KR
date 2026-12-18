@@ -4,11 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
+import com.wdiscute.utils.EntryOrTag;
 import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
@@ -17,40 +18,69 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public record MachineCondition
         (
                 Optional<List<ResourceKey<Level>>> dimensions,
-                Optional<HolderSet<Biome>> biomes,
+                Optional<List<EntryOrTag<Biome>>> biomes,
                 Optional<Weather> weather,
                 Optional<Time> time,
                 Optional<Integer> minY,
                 Optional<Integer> maxY,
                 Optional<Boolean> seesSky,
-                Optional<HolderSet<Block>> nearbyBlocks,
+                Optional<List<EntryOrTag<Block>>> nearbyBlocks,
                 int nearbyRadius,
-                Optional<HolderSet<Item>> inputs,
-                Optional<HolderSet<Item>> outputs,
+                Optional<List<EntryOrTag<Item>>> inputs,
+                Optional<List<EntryOrTag<Item>>> outputs,
                 float chance
         )
 {
     public static final Codec<MachineCondition> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     ResourceKey.codec(Registries.DIMENSION).listOf().optionalFieldOf("dimensions").forGetter(MachineCondition::dimensions),
-                    RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("biomes").forGetter(MachineCondition::biomes),
+                    AbstractModifier.entries(Registries.BIOME).optionalFieldOf("biomes").forGetter(MachineCondition::biomes),
                     StringRepresentable.fromEnum(Weather::values).optionalFieldOf("weather").forGetter(MachineCondition::weather),
                     StringRepresentable.fromEnum(Time::values).optionalFieldOf("time").forGetter(MachineCondition::time),
                     Codec.INT.optionalFieldOf("min_y").forGetter(MachineCondition::minY),
                     Codec.INT.optionalFieldOf("max_y").forGetter(MachineCondition::maxY),
                     Codec.BOOL.optionalFieldOf("sees_sky").forGetter(MachineCondition::seesSky),
-                    RegistryCodecs.homogeneousList(Registries.BLOCK).optionalFieldOf("nearby_blocks").forGetter(MachineCondition::nearbyBlocks),
+                    AbstractModifier.entries(Registries.BLOCK).optionalFieldOf("nearby_blocks").forGetter(MachineCondition::nearbyBlocks),
                     Codec.INT.optionalFieldOf("nearby_radius", 2).forGetter(MachineCondition::nearbyRadius),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("inputs").forGetter(MachineCondition::inputs),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("outputs").forGetter(MachineCondition::outputs),
+                    AbstractModifier.entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(MachineCondition::inputs),
+                    AbstractModifier.entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(MachineCondition::outputs),
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(MachineCondition::chance)
             ).apply(instance, MachineCondition::new));
+
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        if (dimensions.isPresent())
+            list.add(AbstractModifier.detail("dimensions", AbstractModifier.join(dimensions.get().stream().map(o -> (Component) Component.literal(o.location().toString())).toList())));
+        if (biomes.isPresent())
+            list.add(AbstractModifier.detail("biomes", AbstractModifier.names(biomes.get(), "biome")));
+        if (weather.isPresent())
+            list.add(AbstractModifier.detail("weather." + weather.get().getSerializedName()));
+        if (time.isPresent())
+            list.add(AbstractModifier.detail("time." + time.get().getSerializedName()));
+        if (minY.isPresent())
+            list.add(AbstractModifier.detail("min_y", minY.get()));
+        if (maxY.isPresent())
+            list.add(AbstractModifier.detail("max_y", maxY.get()));
+        if (seesSky.isPresent())
+            list.add(AbstractModifier.detail("sees_sky." + seesSky.get()));
+        if (nearbyBlocks.isPresent())
+            list.add(AbstractModifier.detail("nearby_blocks", nearbyRadius, AbstractModifier.names(nearbyBlocks.get(), "block")));
+        if (inputs.isPresent())
+            list.add(AbstractModifier.detail("inputs", AbstractModifier.items(inputs.get())));
+        if (outputs.isPresent())
+            list.add(AbstractModifier.detail("outputs", AbstractModifier.items(outputs.get())));
+        if (chance < 1)
+            list.add(AbstractModifier.detail("chance", AbstractModifier.percent(chance)));
+        return list;
+    }
 
     public boolean test(AbstractMachineBlockEntity machine)
     {
@@ -63,7 +93,7 @@ public record MachineCondition
 
         //biome
         if (biomes.isPresent())
-            if (!biomes.get().contains(level.getBiome(pos))) return false;
+            if (!AbstractModifier.matches(biomes.get(), level.getBiome(pos), level.registryAccess().registryOrThrow(Registries.BIOME))) return false;
 
         //weather
         if (weather.isPresent())
@@ -102,7 +132,7 @@ public record MachineCondition
         {
             boolean found = false;
             for (BlockPos bp : BlockPos.betweenClosed(pos.offset(-nearbyRadius, -nearbyRadius, -nearbyRadius), pos.offset(nearbyRadius, nearbyRadius, nearbyRadius)))
-                if (!bp.equals(pos) && level.getBlockState(bp).is(nearbyBlocks.get()))
+                if (!bp.equals(pos) && AbstractModifier.matches(nearbyBlocks.get(), level.getBlockState(bp).getBlockHolder(), BuiltInRegistries.BLOCK))
                     found = true;
 
             if (!found) return false;
@@ -110,11 +140,11 @@ public record MachineCondition
 
         //items inside the machine
         if (inputs.isPresent())
-            if (machine.items.stream().map(MaybeStack::toStack).noneMatch(o -> inputs.get().contains(o.getItemHolder()))) return false;
+            if (machine.items.stream().map(MaybeStack::toStack).noneMatch(o -> AbstractModifier.matches(inputs.get(), o.getItemHolder(), BuiltInRegistries.ITEM))) return false;
 
         //items the machine is making
         if (outputs.isPresent())
-            if (machine.recipeResult.stream().flatMap(o -> o.toStacks().stream()).map(ItemStack::getItemHolder).noneMatch(outputs.get()::contains)) return false;
+            if (machine.recipeResult.stream().flatMap(o -> o.toStacks().stream()).map(ItemStack::getItemHolder).noneMatch(o -> AbstractModifier.matches(outputs.get(), o, BuiltInRegistries.ITEM))) return false;
 
         //random chance
         return level.getRandom().nextFloat() < chance;
@@ -162,16 +192,16 @@ public record MachineCondition
     public static class Builder
     {
         Optional<List<ResourceKey<Level>>> dimensions = Optional.empty();
-        Optional<HolderSet<Biome>> biomes = Optional.empty();
+        Optional<List<EntryOrTag<Biome>>> biomes = Optional.empty();
         Optional<Weather> weather = Optional.empty();
         Optional<Time> time = Optional.empty();
         Optional<Integer> minY = Optional.empty();
         Optional<Integer> maxY = Optional.empty();
         Optional<Boolean> seesSky = Optional.empty();
-        Optional<HolderSet<Block>> nearbyBlocks = Optional.empty();
+        Optional<List<EntryOrTag<Block>>> nearbyBlocks = Optional.empty();
         int nearbyRadius = 2;
-        Optional<HolderSet<Item>> inputs = Optional.empty();
-        Optional<HolderSet<Item>> outputs = Optional.empty();
+        Optional<List<EntryOrTag<Item>>> inputs = Optional.empty();
+        Optional<List<EntryOrTag<Item>>> outputs = Optional.empty();
         float chance = 1;
 
         public Builder dimensions(List<ResourceKey<Level>> dimensions)
@@ -180,7 +210,7 @@ public record MachineCondition
             return this;
         }
 
-        public Builder biomes(HolderSet<Biome> biomes)
+        public Builder biomes(List<EntryOrTag<Biome>> biomes)
         {
             this.biomes = Optional.of(biomes);
             return this;
@@ -216,20 +246,20 @@ public record MachineCondition
             return this;
         }
 
-        public Builder nearbyBlocks(HolderSet<Block> nearbyBlocks, int nearbyRadius)
+        public Builder nearbyBlocks(List<EntryOrTag<Block>> nearbyBlocks, int nearbyRadius)
         {
             this.nearbyBlocks = Optional.of(nearbyBlocks);
             this.nearbyRadius = nearbyRadius;
             return this;
         }
 
-        public Builder inputs(HolderSet<Item> inputs)
+        public Builder inputs(List<EntryOrTag<Item>> inputs)
         {
             this.inputs = Optional.of(inputs);
             return this;
         }
 
-        public Builder outputs(HolderSet<Item> outputs)
+        public Builder outputs(List<EntryOrTag<Item>> outputs)
         {
             this.outputs = Optional.of(outputs);
             return this;

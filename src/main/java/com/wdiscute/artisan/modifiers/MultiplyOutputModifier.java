@@ -5,9 +5,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import com.wdiscute.utils.EntryOrTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,13 +22,13 @@ public class MultiplyOutputModifier extends AbstractModifier
 {
     float multiplier;
     float chance;
-    Optional<HolderSet<Item>> outputs;
+    Optional<List<EntryOrTag<Item>>> outputs;
 
     public static final MapCodec<MultiplyOutputModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Codec.FLOAT.optionalFieldOf("multiplier", 2f).forGetter(o -> o.multiplier),
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(o -> o.chance),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
+                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
             ).apply(instance, MultiplyOutputModifier::new));
 
     public MultiplyOutputModifier()
@@ -35,7 +36,7 @@ public class MultiplyOutputModifier extends AbstractModifier
         this(2, 1, Optional.empty());
     }
 
-    public MultiplyOutputModifier(float multiplier, float chance, Optional<HolderSet<Item>> outputs)
+    public MultiplyOutputModifier(float multiplier, float chance, Optional<List<EntryOrTag<Item>>> outputs)
     {
         this.multiplier = multiplier;
         this.chance = chance;
@@ -52,7 +53,7 @@ public class MultiplyOutputModifier extends AbstractModifier
         for (ItemStack result : results)
         {
             //outputs that aren't multiplied
-            boolean matches = outputs.isEmpty() || outputs.get().contains(result.getItemHolder());
+            boolean matches = outputs.isEmpty() || matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM);
             if (!matches)
             {
                 multiplied.add(result);
@@ -76,6 +77,18 @@ public class MultiplyOutputModifier extends AbstractModifier
         }
 
         return multiplied;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        list.add(detail("multiply", number(multiplier)));
+        if (outputs.isPresent())
+            list.add(detail("only", items(outputs.get())));
+        if (chance < 1)
+            list.add(detail("chance", percent(chance)));
+        return list;
     }
 
     @Override

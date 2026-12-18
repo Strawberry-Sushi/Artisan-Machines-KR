@@ -21,6 +21,11 @@ public class ArtisanConfig
             .translation("artisan_machines.configuration.render_harvestable_indicator")
             .define("render_harvestable_indicator", true);
 
+    public static final ModConfigSpec.BooleanValue SHOW_MODIFIER_TOOLTIPS = BUILDER_CLIENT
+            .comment("Shows the modifiers of upgrade items in their tooltip")
+            .translation("artisan_machines.configuration.show_modifier_tooltips")
+            .define("show_modifier_tooltips", true);
+
     static final ModConfigSpec SPEC = BUILDER_CLIENT.build();
 
 

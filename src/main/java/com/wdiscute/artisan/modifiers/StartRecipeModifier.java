@@ -7,12 +7,14 @@ import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.machines.AbstractMachineBlock;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class StartRecipeModifier extends AbstractModifier
@@ -72,6 +74,23 @@ public class StartRecipeModifier extends AbstractModifier
     public boolean shouldTickWhenIdle(AbstractMachineBlockEntity machine)
     {
         return true;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> names = new ArrayList<>();
+        for (ChancedStack stack : output)
+            names.add(stack.firstStack().getHoverName());
+
+        List<Component> list = new ArrayList<>();
+        list.add(detail("starts", join(names)));
+        list.add(detail("hours", hours));
+        if (chance < 1)
+            list.add(detail("chance", percent(chance)));
+        if (stormOnly)
+            list.add(detail("storm_only"));
+        return list;
     }
 
     @Override

@@ -5,27 +5,29 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import com.wdiscute.utils.EntryOrTag;
 import com.wdiscute.utils.MaybeStack;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class RefundInputsModifier extends AbstractModifier
 {
     float chance;
-    Optional<HolderSet<Item>> inputs;
+    Optional<List<EntryOrTag<Item>>> inputs;
 
     public static final MapCodec<RefundInputsModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Codec.FLOAT.optionalFieldOf("chance", 1f).forGetter(o -> o.chance),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs)
+                    entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs)
             ).apply(instance, RefundInputsModifier::new));
 
     public RefundInputsModifier()
@@ -33,7 +35,7 @@ public class RefundInputsModifier extends AbstractModifier
         this(1, Optional.empty());
     }
 
-    public RefundInputsModifier(float chance, Optional<HolderSet<Item>> inputs)
+    public RefundInputsModifier(float chance, Optional<List<EntryOrTag<Item>>> inputs)
     {
         this.chance = chance;
         this.inputs = inputs;
@@ -49,13 +51,26 @@ public class RefundInputsModifier extends AbstractModifier
         {
             ItemStack input = stack.toStack();
             if (inputs.isPresent())
-                if (!inputs.get().contains(input.getItemHolder())) continue;
+                if (!matches(inputs.get(), input.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
             if (random.nextFloat() < chance)
                 results.add(input.copy());
         }
 
         return results;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        if (inputs.isPresent())
+            list.add(detail("refunds", items(inputs.get())));
+        else
+            list.add(detail("refunds_all"));
+        if (chance < 1)
+            list.add(detail("chance", percent(chance)));
+        return list;
     }
 
     @Override

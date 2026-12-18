@@ -5,9 +5,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import com.wdiscute.utils.EntryOrTag;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,17 +20,17 @@ import java.util.List;
 public class AddRandomToOutputModifier extends AbstractModifier
 {
     private final List<ItemStack> stacksToAdd;
-    private final List<HolderSet<Item>> tagsToAdd;
+    private final List<EntryOrTag<Item>> tagsToAdd;
     private final float chance;
 
     public static final MapCodec<AddRandomToOutputModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     ItemStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
+                    EntryOrTag.codec(Registries.ITEM).listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
                     Codec.FLOAT.fieldOf("chance").forGetter(o -> o.chance)
             ).apply(instance, AddRandomToOutputModifier::new));
 
-    public AddRandomToOutputModifier(List<ItemStack> result, List<HolderSet<Item>> tagsToAdd, float chance)
+    public AddRandomToOutputModifier(List<ItemStack> result, List<EntryOrTag<Item>> tagsToAdd, float chance)
     {
         this.stacksToAdd = result;
         this.tagsToAdd = tagsToAdd;
@@ -50,7 +51,7 @@ public class AddRandomToOutputModifier extends AbstractModifier
 
         List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
 
-        tagsToAdd.forEach(tag -> allItems.addAll(tag.stream().map(o -> o.value().getDefaultInstance()).toList()));
+        holders(tagsToAdd, BuiltInRegistries.ITEM).forEach(o -> allItems.add(o.value().getDefaultInstance()));
 
         if (allItems.isEmpty()) return results;
 
@@ -58,6 +59,22 @@ public class AddRandomToOutputModifier extends AbstractModifier
             results.add(allItems.get(random.nextInt(allItems.size())));
 
         return results;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> options = new ArrayList<>();
+        for (ItemStack stack : stacksToAdd)
+            options.add(stack.getHoverName());
+        for (EntryOrTag<Item> tag : tagsToAdd)
+            options.add(items(List.of(tag)));
+
+        List<Component> list = new ArrayList<>();
+        list.add(detail("adds_random", join(options)));
+        if (chance < 1)
+            list.add(detail("chance", percent(chance)));
+        return list;
     }
 
     @Override

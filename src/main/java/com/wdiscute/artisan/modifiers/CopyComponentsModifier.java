@@ -4,30 +4,31 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import com.wdiscute.utils.EntryOrTag;
 import com.wdiscute.utils.MaybeStack;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class CopyComponentsModifier extends AbstractModifier
 {
     List<DataComponentType<?>> components;
-    Optional<HolderSet<Item>> inputs;
-    Optional<HolderSet<Item>> outputs;
+    Optional<List<EntryOrTag<Item>>> inputs;
+    Optional<List<EntryOrTag<Item>>> outputs;
 
     public static final MapCodec<CopyComponentsModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     BuiltInRegistries.DATA_COMPONENT_TYPE.byNameCodec().listOf().fieldOf("components").forGetter(o -> o.components),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
+                    entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
+                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs)
             ).apply(instance, CopyComponentsModifier::new));
 
     public CopyComponentsModifier()
@@ -35,7 +36,7 @@ public class CopyComponentsModifier extends AbstractModifier
         this(List.of(), Optional.empty(), Optional.empty());
     }
 
-    public CopyComponentsModifier(List<DataComponentType<?>> components, Optional<HolderSet<Item>> inputs, Optional<HolderSet<Item>> outputs)
+    public CopyComponentsModifier(List<DataComponentType<?>> components, Optional<List<EntryOrTag<Item>>> inputs, Optional<List<EntryOrTag<Item>>> outputs)
     {
         this.components = components;
         this.inputs = inputs;
@@ -53,7 +54,7 @@ public class CopyComponentsModifier extends AbstractModifier
             {
                 ItemStack input = stack.toStack();
                 if (inputs.isPresent())
-                    if (!inputs.get().contains(input.getItemHolder())) continue;
+                    if (!matches(inputs.get(), input.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
                 if (from.isEmpty() && input.has(type))
                     from = input;
@@ -64,7 +65,7 @@ public class CopyComponentsModifier extends AbstractModifier
             for (ItemStack result : results)
             {
                 if (outputs.isPresent())
-                    if (!outputs.get().contains(result.getItemHolder())) continue;
+                    if (!matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
                 copy(type, from, result);
             }
@@ -76,6 +77,22 @@ public class CopyComponentsModifier extends AbstractModifier
     private static <T> void copy(DataComponentType<T> type, ItemStack from, ItemStack to)
     {
         to.set(type, from.get(type));
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> names = new ArrayList<>();
+        for (DataComponentType<?> type : components)
+            names.add(Component.literal(String.valueOf(BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type))));
+
+        List<Component> list = new ArrayList<>();
+        list.add(detail("copies", join(names)));
+        if (inputs.isPresent())
+            list.add(detail("from", items(inputs.get())));
+        if (outputs.isPresent())
+            list.add(detail("onto", items(outputs.get())));
+        return list;
     }
 
     @Override

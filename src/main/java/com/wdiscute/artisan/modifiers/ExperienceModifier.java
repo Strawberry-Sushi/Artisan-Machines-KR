@@ -5,10 +5,14 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ExperienceModifier extends AbstractModifier
 {
@@ -39,6 +43,16 @@ public class ExperienceModifier extends AbstractModifier
         if (sl.getRandom().nextFloat() >= chance) return;
 
         ExperienceOrb.award(sl, Vec3.atCenterOf(machine.getBlockPos()), experience);
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        list.add(detail("experience", experience));
+        if (chance < 1)
+            list.add(detail("chance", percent(chance)));
+        return list;
     }
 
     @Override

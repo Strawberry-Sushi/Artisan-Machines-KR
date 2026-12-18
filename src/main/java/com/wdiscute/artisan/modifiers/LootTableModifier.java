@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class LootTableModifier extends AbstractModifier
@@ -54,6 +56,16 @@ public class LootTableModifier extends AbstractModifier
 
         results.addAll(table.getRandomItems(params));
         return results;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        list.add(detail("loot_table", lootTable.location().toString()));
+        if (chance < 1)
+            list.add(detail("chance", percent(chance)));
+        return list;
     }
 
     @Override

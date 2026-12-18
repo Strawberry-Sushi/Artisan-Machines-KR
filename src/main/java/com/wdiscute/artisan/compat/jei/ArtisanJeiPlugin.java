@@ -4,10 +4,12 @@ import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ArtisanConfig;
 import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.ItemLineTooltip;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.recipe.ArtisanRecipes;
 import com.wdiscute.artisan.registry.ArtisanBlocks;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanRecipeTypes;
+import com.wdiscute.artisan.upgrades.MachineSettings;
 import com.wdiscute.utils.MaybeStack;
 import com.wdiscute.utils.ScreenUtils;
 import mezz.jei.api.IModPlugin;
@@ -29,6 +31,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -206,6 +210,43 @@ public class ArtisanJeiPlugin implements IModPlugin
 
             tooltip.add(comp.withStyle(ChatFormatting.GRAY));
         }
+    }
+
+    public static void addModifiersTooltip(ITooltipBuilder tooltip, String key, List<AbstractModifier> modifiers)
+    {
+        if (modifiers.isEmpty())
+            return;
+
+        tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GOLD));
+
+        for (AbstractModifier modifier : modifiers)
+            addModifierLines(tooltip, modifier, "");
+    }
+
+    private static void addModifierLines(ITooltipBuilder tooltip, AbstractModifier modifier, String indent)
+    {
+        //name
+        tooltip.add(Component.literal(indent + "- ").append(modifier.getName()).withStyle(ChatFormatting.WHITE));
+
+        //details
+        for (Component detail : modifier.getDetails())
+            tooltip.add(Component.literal(indent + "   - ").append(detail).withStyle(ChatFormatting.GRAY));
+
+        //nested modifiers
+        for (AbstractModifier child : modifier.getChildren())
+            addModifierLines(tooltip, child, indent + "   ");
+    }
+
+    public static List<AbstractModifier> machineModifiers(Block block)
+    {
+        for (BlockEntityType<?> type : BuiltInRegistries.BLOCK_ENTITY_TYPE)
+        {
+            if (!type.isValid(block.defaultBlockState())) continue;
+
+            MachineSettings data = type.builtInRegistryHolder().getData(ArtisanDataMaps.MACHINE_SETTINGS);
+            if (data != null) return data.baseModifiers();
+        }
+        return List.of();
     }
 
     public static void addOutputsTooltip(ITooltipBuilder tooltip, List<ChancedStack> outputs)

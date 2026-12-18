@@ -2,6 +2,7 @@ package com.wdiscute.artisan.compat.jei;
 
 import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.ChancedStack;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -60,7 +61,12 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
                 .addItemStack(block.get().asItem().getDefaultInstance())
                 .setStandardSlotBackground()
                 .setOverlay(ArtisanJeiPlugin.upgradeOverlay(recipe.requiredUpgrades), 0, 0)
-                .addRichTooltipCallback((view, tooltip) -> ArtisanJeiPlugin.addUpgradeTooltip(tooltip, recipe.requiredUpgrades));
+                .addRichTooltipCallback((view, tooltip) ->
+                {
+                    ArtisanJeiPlugin.addUpgradeTooltip(tooltip, recipe.requiredUpgrades);
+                    ArtisanJeiPlugin.addModifiersTooltip(tooltip, "jemi.machine_modifiers", ArtisanJeiPlugin.machineModifiers(block.get()));
+                    ArtisanJeiPlugin.addModifiersTooltip(tooltip, "jemi.recipe_modifiers", recipe.modifiers);
+                });
 
         builder.addOutputSlot(109, 2)
                 .addItemStacks(recipe.output.stream().map(ChancedStack::firstStack).toList())
@@ -90,7 +96,7 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
     }
 
     public record Recipe(int processing, List<List<ItemStack>> input, List<ChancedStack> output,
-                         List<Ingredient> requiredUpgrades)
+                         List<Ingredient> requiredUpgrades, List<AbstractModifier> modifiers)
     {
         public static Recipe of(AbstractArtisanRecipe recipe)
         {
@@ -98,7 +104,8 @@ public class ArtisanJeiMachineRecipe extends AbstractRecipeCategory<ArtisanJeiMa
                     recipe.processing_hours,
                     ArtisanJeiPlugin.condenseInputs(recipe.ingredients),
                     ArtisanJeiPlugin.condenseOutputs(recipe.result),
-                    recipe.requiresUpgrade.stream().filter(i -> !i.isEmpty()).toList()
+                    recipe.requiresUpgrade.stream().filter(i -> !i.isEmpty()).toList(),
+                    recipe.modifiers
             );
         }
     }

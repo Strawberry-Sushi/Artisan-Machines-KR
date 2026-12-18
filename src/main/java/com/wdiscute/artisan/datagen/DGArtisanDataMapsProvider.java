@@ -6,10 +6,10 @@ import com.wdiscute.artisan.registry.ArtisanBlockEntities;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanItems;
 import com.wdiscute.artisan.upgrades.*;
+import com.wdiscute.utils.EntryOrTag;
 import com.wdiscute.utils.MaybeStack;
 import com.wdiscute.utils.Utils;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -45,7 +45,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                         new AddRandomToOutputModifier
                                 (
                                         List.of(),
-                                        List.of(provider.lookupOrThrow(Registries.ITEM).getOrThrow(ItemTags.BEDS)),
+                                        List.of(new EntryOrTag.Tag<>(ItemTags.BEDS)),
                                         0.25f
                                 )
                 ), false);
@@ -148,7 +148,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                         new AddRandomToOutputModifier
                                 (
                                         List.of(),
-                                        List.of(provider.lookupOrThrow(Registries.ITEM).getOrThrow(ItemTags.BEDS)),
+                                        List.of(new EntryOrTag.Tag<>(ItemTags.BEDS)),
                                         0.05f
                                 )
                 ), false);

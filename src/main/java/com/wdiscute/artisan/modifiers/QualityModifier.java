@@ -6,10 +6,11 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.compat.QualityFoodCompat;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import com.wdiscute.utils.EntryOrTag;
 import com.wdiscute.utils.MaybeStack;
-import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
@@ -25,10 +26,10 @@ public class QualityModifier extends AbstractModifier
 {
     Source source;
     int level;
-    Optional<HolderSet<Item>> inputs;
-    Optional<HolderSet<Item>> outputs;
-    HolderSet<Item> excludedInputs;
-    HolderSet<Item> excludedOutputs;
+    Optional<List<EntryOrTag<Item>>> inputs;
+    Optional<List<EntryOrTag<Item>>> outputs;
+    List<EntryOrTag<Item>> excludedInputs;
+    List<EntryOrTag<Item>> excludedOutputs;
     int modifier;
     float modifierChance;
     int min;
@@ -39,10 +40,10 @@ public class QualityModifier extends AbstractModifier
             instance.group(
                     StringRepresentable.fromEnum(Source::values).optionalFieldOf("source", Source.LOWEST).forGetter(o -> o.source),
                     Codec.INT.optionalFieldOf("level", 0).forGetter(o -> o.level),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("excluded_inputs", HolderSet.empty()).forGetter(o -> o.excludedInputs),
-                    RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("excluded_outputs", HolderSet.empty()).forGetter(o -> o.excludedOutputs),
+                    entries(Registries.ITEM).optionalFieldOf("inputs").forGetter(o -> o.inputs),
+                    entries(Registries.ITEM).optionalFieldOf("outputs").forGetter(o -> o.outputs),
+                    entries(Registries.ITEM).optionalFieldOf("excluded_inputs", List.of()).forGetter(o -> o.excludedInputs),
+                    entries(Registries.ITEM).optionalFieldOf("excluded_outputs", List.of()).forGetter(o -> o.excludedOutputs),
                     Codec.INT.optionalFieldOf("modifier", 0).forGetter(o -> o.modifier),
                     Codec.FLOAT.optionalFieldOf("modifier_chance", 1f).forGetter(o -> o.modifierChance),
                     Codec.INT.optionalFieldOf("min", 0).forGetter(o -> o.min),
@@ -52,11 +53,11 @@ public class QualityModifier extends AbstractModifier
 
     public QualityModifier()
     {
-        this(Source.LOWEST, 0, Optional.empty(), Optional.empty(), HolderSet.empty(), HolderSet.empty(), 0, 1, 0, Integer.MAX_VALUE, Mode.RAISE);
+        this(Source.LOWEST, 0, Optional.empty(), Optional.empty(), List.of(), List.of(), 0, 1, 0, Integer.MAX_VALUE, Mode.RAISE);
     }
 
-    public QualityModifier(Source source, int level, Optional<HolderSet<Item>> inputs, Optional<HolderSet<Item>> outputs,
-                          HolderSet<Item> excludedInputs, HolderSet<Item> excludedOutputs,
+    public QualityModifier(Source source, int level, Optional<List<EntryOrTag<Item>>> inputs, Optional<List<EntryOrTag<Item>>> outputs,
+                          List<EntryOrTag<Item>> excludedInputs, List<EntryOrTag<Item>> excludedOutputs,
                           int modifier, float modifierChance, int min, int max, Mode mode)
     {
         this.source = source;
@@ -79,18 +80,18 @@ public class QualityModifier extends AbstractModifier
 
         //inputs that count towards the quality
         List<ItemStack> validInputs = new ArrayList<>(machine.items.stream().map(MaybeStack::toStack).toList());
-        validInputs.removeIf(o -> excludedInputs.contains(o.getItemHolder()));
+        validInputs.removeIf(o -> matches(excludedInputs, o.getItemHolder(), BuiltInRegistries.ITEM));
         if (inputs.isPresent())
-            validInputs.removeIf(o -> !inputs.get().contains(o.getItemHolder()));
+            validInputs.removeIf(o -> !matches(inputs.get(), o.getItemHolder(), BuiltInRegistries.ITEM));
 
         int sourceLevel = getSourceLevel(validInputs);
         boolean modify = machine.getLevel().getRandom().nextFloat() < modifierChance;
 
         for (ItemStack result : results)
         {
-            if (excludedOutputs.contains(result.getItemHolder())) continue;
+            if (matches(excludedOutputs, result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
             if (outputs.isPresent())
-                if (!outputs.get().contains(result.getItemHolder())) continue;
+                if (!matches(outputs.get(), result.getItemHolder(), BuiltInRegistries.ITEM)) continue;
 
             int current = QualityFoodCompat.getLevel(result);
             int newLevel = sourceLevel;
@@ -147,6 +148,41 @@ public class QualityModifier extends AbstractModifier
             return levels.stream().mapToInt(o -> o).min().getAsInt();
 
         return 0;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+
+        //starting quality
+        if (source == Source.FIXED)
+            list.add(detail("quality.fixed", level));
+        else
+            list.add(detail("quality." + source.getSerializedName()));
+
+        //added levels
+        if (modifier != 0)
+        {
+            String amount = String.valueOf(modifier);
+            if (modifier > 0)
+                amount = "+" + modifier;
+            list.add(detail("quality.modifier", amount));
+            if (modifierChance < 1)
+                list.add(detail("chance", percent(modifierChance)));
+        }
+
+        if (min > 0)
+            list.add(detail("quality.min", min));
+        if (max != Integer.MAX_VALUE)
+            list.add(detail("quality.max", max));
+        if (mode != Mode.RAISE)
+            list.add(detail("quality." + mode.getSerializedName()));
+        if (inputs.isPresent())
+            list.add(detail("from", items(inputs.get())));
+        if (outputs.isPresent())
+            list.add(detail("onto", items(outputs.get())));
+        return list;
     }
 
     @Override

@@ -4,9 +4,9 @@ import com.wdiscute.artisan.ChancedStack;
 import com.wdiscute.artisan.modifiers.*;
 import com.wdiscute.artisan.recipe.*;
 import com.wdiscute.artisan.registry.ArtisanItems;
+import com.wdiscute.utils.EntryOrTag;
 import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -79,7 +79,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .unlockedBy("has_milk", has(Items.MILK_BUCKET));
         cheesePress.setModifiers(
                 //twice as fast next to ice
-                new ConditionalModifier(new MachineCondition.Builder().nearbyBlocks(blocks.getOrThrow(BlockTags.ICE), 2).build(), false,
+                new ConditionalModifier(new MachineCondition.Builder().nearbyBlocks(List.of(new EntryOrTag.Tag<>(BlockTags.ICE)), 2).build(), false,
                         List.of(new ProcessingTimeMultiplierModifier(0.5f)))
         );
         cheesePress.save(output);
@@ -199,7 +199,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .unlockedBy("has_emerald", has(Items.EMERALD));
         crystalariumEmerald.setModifiers(
                 //more emeralds in the mountains
-                new ConditionalModifier(new MachineCondition.Builder().biomes(biomes.getOrThrow(BiomeTags.IS_MOUNTAIN)).build(), false,
+                new ConditionalModifier(new MachineCondition.Builder().biomes(List.of(new EntryOrTag.Tag<>(BiomeTags.IS_MOUNTAIN))).build(), false,
                         List.of(new MultiplyOutputModifier(1.5f, 1, Optional.empty())))
         );
         crystalariumEmerald.save(output);
@@ -219,7 +219,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                         List.of(new MultiplyOutputModifier(2, 1, Optional.empty()))),
                 //random fish in thunderstorms
                 new ConditionalModifier(new MachineCondition.Builder().weather(MachineCondition.Weather.THUNDER).build(), false,
-                        List.of(new AddRandomToOutputModifier(List.of(), List.of(items.getOrThrow(ItemTags.FISHES)), 1)))
+                        List.of(new AddRandomToOutputModifier(List.of(), List.of(new EntryOrTag.Tag<>(ItemTags.FISHES)), 1)))
         );
         wormFarm.save(output);
 
@@ -246,7 +246,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
         smokedSalmon.setModifiers(
                 new QualityModifier(),
                 //twice as fast next to a campfire
-                new ConditionalModifier(new MachineCondition.Builder().nearbyBlocks(blocks.getOrThrow(BlockTags.CAMPFIRES), 3).build(), false,
+                new ConditionalModifier(new MachineCondition.Builder().nearbyBlocks(List.of(new EntryOrTag.Tag<>(BlockTags.CAMPFIRES)), 3).build(), false,
                         List.of(new ProcessingTimeMultiplierModifier(0.5f)))
         );
         smokedSalmon.save(output);
@@ -274,7 +274,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 new ConditionalModifier(new MachineCondition.Builder().weather(MachineCondition.Weather.RAIN).build(), false,
                         List.of(new PauseModifier())),
                 //4 times as fast in the badlands
-                new ConditionalModifier(new MachineCondition.Builder().biomes(biomes.getOrThrow(BiomeTags.IS_BADLANDS)).build(), false,
+                new ConditionalModifier(new MachineCondition.Builder().biomes(List.of(new EntryOrTag.Tag<>(BiomeTags.IS_BADLANDS))).build(), false,
                         List.of(new ProcessingTimeMultiplierModifier(0.25f)))
         );
         dehydrator.save(output);
@@ -366,7 +366,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .group("seed_maker")
                 .unlockedBy("has_grass", has(Items.SHORT_GRASS));
         seedMaker.setModifiers(
-                new AddRandomToOutputModifier(List.of(), List.of(items.getOrThrow(ItemTags.VILLAGER_PLANTABLE_SEEDS)), 0.5f)
+                new AddRandomToOutputModifier(List.of(), List.of(new EntryOrTag.Tag<>(ItemTags.VILLAGER_PLANTABLE_SEEDS)), 0.5f)
         );
         seedMaker.save(output);
 
@@ -390,10 +390,10 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .group("recycling_machine")
                 .unlockedBy("has_stone", has(Items.STONE));
         recyclingMachine.setModifiers(
-                new RefundInputsModifier(0.2f, Optional.of(items.getOrThrow(ItemTags.STONE_CRAFTING_MATERIALS))),
+                new RefundInputsModifier(0.2f, Optional.of(List.of(new EntryOrTag.Tag<>(ItemTags.STONE_CRAFTING_MATERIALS)))),
                 new LootTableModifier(BuiltInLootTables.ABANDONED_MINESHAFT, 0.05f),
                 //experience when recycling blackstone
-                new ConditionalModifier(new MachineCondition.Builder().inputs(HolderSet.direct(Items.BLACKSTONE.builtInRegistryHolder())).build(), false,
+                new ConditionalModifier(new MachineCondition.Builder().inputs(List.of(new EntryOrTag.Entry<>(Items.BLACKSTONE.builtInRegistryHolder().key()))).build(), false,
                         List.of(new ExperienceModifier(20, 1)))
         );
         recyclingMachine.save(output);

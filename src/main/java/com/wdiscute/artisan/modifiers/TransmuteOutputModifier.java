@@ -7,6 +7,7 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,6 +48,25 @@ public class TransmuteOutputModifier extends AbstractModifier
             transmutation.transmute(results, machine.getLevel().getRandom());
 
         return results;
+    }
+
+    @Override
+    public List<Component> getDetails()
+    {
+        List<Component> list = new ArrayList<>();
+        for (TransmuteOutput t : transmutations)
+        {
+            ItemStack[] stacks = t.original().getItems();
+            Component from = Component.literal("?");
+            if (stacks.length > 0)
+                from = stacks[0].getHoverName();
+
+            if (t.chance() < 1)
+                list.add(detail("transmute_chance", from, t.transmuted().getHoverName(), percent(t.chance())));
+            else
+                list.add(detail("transmute", from, t.transmuted().getHoverName()));
+        }
+        return list;
     }
 
     @Override

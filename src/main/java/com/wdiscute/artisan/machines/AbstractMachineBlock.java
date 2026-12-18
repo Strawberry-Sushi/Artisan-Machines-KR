@@ -112,8 +112,17 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
 
                             return ItemInteractionResult.SUCCESS;
                         }
+                        //no free upgrade slot
+                        else if (!level.isClientSide)
+                            player.displayClientMessage(Component.translatable("block.artisan_machines.machine.upgrade_full"), true);
                     }
+                    //same upgrade already inside
+                    else if (!level.isClientSide)
+                        player.displayClientMessage(Component.translatable("block.artisan_machines.machine.upgrade_repeated"), true);
                 }
+                //upgrade isn't made for this machine
+                else if (!level.isClientSide)
+                    player.displayClientMessage(Component.translatable("block.artisan_machines.machine.upgrade_wrong_machine"), true);
             }
 
 

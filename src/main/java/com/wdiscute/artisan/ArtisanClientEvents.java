@@ -6,12 +6,20 @@ import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.machines.AbstractTallMachineBlock;
 import com.wdiscute.artisan.machines.hopper.HopperScreen;
 import com.wdiscute.artisan.machines.MachineBlockRenderer;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.registry.ArtisanBlockEntities;
+import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.registry.ArtisanMenuTypes;
+import com.wdiscute.artisan.upgrades.MachineUpgrade;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -27,6 +35,10 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @EventBusSubscriber(modid = Artisan.MOD_ID, value = Dist.CLIENT)
 public class ArtisanClientEvents
@@ -61,6 +73,38 @@ public class ArtisanClientEvents
             mc.level.destroyBlockProgress(id, target, stage);
 
         mirroredCrack = target;
+    }
+
+    @SubscribeEvent
+    public static void onItemTooltip(ItemTooltipEvent event)
+    {
+        if (!ArtisanConfig.SHOW_MODIFIER_TOOLTIPS.get()) return;
+
+        MachineUpgrade upgrade = ArtisanDataMaps.getOrDefault(event.getItemStack());
+        List<Component> lines = new ArrayList<>();
+        for (AbstractModifier modifier : upgrade.modifiers())
+            addModifierLines(lines, modifier, "");
+
+        //machines it fits in
+        if (!upgrade.machines().isEmpty())
+            lines.add(Component.translatable("tooltip.artisan_machines.can_fit_in").withStyle(ChatFormatting.GOLD));
+        for (BlockEntityType<?> type : upgrade.machines())
+            for (Block block : BuiltInRegistries.BLOCK)
+                if (type.isValid(block.defaultBlockState()))
+                    lines.add(Component.literal("- ").append(block.getName()).withStyle(ChatFormatting.GRAY));
+
+        //right under the item name
+        event.getToolTip().addAll(1, lines);
+    }
+
+    private static void addModifierLines(List<Component> lines, AbstractModifier modifier, String indent)
+    {
+        for (Component detail : modifier.getDetails())
+            lines.add(Component.literal(indent + "- ").append(detail).withStyle(ChatFormatting.GRAY));
+
+        //nested modifiers
+        for (AbstractModifier child : modifier.getChildren())
+            addModifierLines(lines, child, indent + "   ");
     }
 
     @SubscribeEvent
