@@ -3,16 +3,14 @@ package com.wdiscute.artisan;
 import com.mojang.logging.LogUtils;
 import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.registry.*;
+import com.wdiscute.utils.Utils;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.registries.RegistryBuilder;
 import org.slf4j.Logger;
 
@@ -55,14 +53,6 @@ public class Artisan
 
         modContainer.registerConfig(ModConfig.Type.CLIENT, ArtisanConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.SERVER, ArtisanConfig.SPEC_SERVER);
-    }
-
-    @Mod(value = Artisan.MOD_ID, dist = Dist.CLIENT)
-    public static class Client
-    {
-        public Client(ModContainer modContainer)
-        {
-            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        }
+        Utils.registerConfigScreen(0xFFff9a8f);
     }
 }

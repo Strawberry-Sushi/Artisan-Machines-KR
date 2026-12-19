@@ -137,6 +137,11 @@
   "artisan_machines.configuration.mushroom_log_range_x" : "Mushroom Log Range X",
   "artisan_machines.configuration.mushroom_log_range_y" : "Mushroom Log Range Y",
   "artisan_machines.configuration.mushroom_log_range_z" : "Mushroom Log Range Z",
+  "artisan_machines.configuration.rendering" : "Rendering",
+  "artisan_machines.configuration.tooltips" : "Tooltips",
+  "artisan_machines.configuration.hopper" : "Artisan Hopper",
+  "artisan_machines.configuration.mini_hopper" : "Mini Artisan Hopper",
+  "artisan_machines.configuration.mushroom_log" : "Mushroom Log",
 
   "block.artisan_machines.machine.currently_making": "Currently Making: %s %s",
   "block.artisan_machines.machine.upgrade_full": "This machine has no free upgrade slots",
