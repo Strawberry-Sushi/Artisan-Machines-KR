@@ -163,17 +163,15 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
 
             if (!startRecipe(recipe)) continue;
 
-            if (consume)
+            for (int s = 0; s < toConsume.length; s++)
             {
-                for (int s = 0; s < toConsume.length; s++)
-                {
-                    int amount = toConsume[s];
-                    if (amount <= 0) continue;
+                int amount = toConsume[s];
+                if (amount <= 0) continue;
 
-                    ItemStack stackToStore = inventory.get(s);
-                    putItem(stackToStore.copyWithCount(amount));
+                ItemStack stackToStore = inventory.get(s);
+                putItem(stackToStore.copyWithCount(amount));
+                if (consume)
                     stackToStore.shrink(amount);
-                }
             }
 
             return true;
