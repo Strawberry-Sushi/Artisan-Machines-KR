@@ -12,12 +12,12 @@ public interface ArtisanConfig
             .push("rendering")
             .comment("Controls much machines bob whilst working")
             .translation("artisan_machines.configuration.bob")
-            .defineInRange("bob", 0.4d, 0d, 99d);
+            .defineInRange("bob", 0.4d, 0d, 10d);
 
     ModConfigSpec.DoubleValue BOB_AMOUNT_UPGRADED = BUILDER_CLIENT
             .comment("Controls much upgraded machines bob whilst working")
             .translation("artisan_machines.configuration.bob_upgrade")
-            .defineInRange("bob_upgrade", 0.4d, 0d, 99d);
+            .defineInRange("bob_upgrade", 0.4d, 0d, 10d);
 
     ModConfigSpec.BooleanValue RENDER_HARVESTABLE_INDICATOR = BUILDER_CLIENT
             .comment("Renders an exclamation mark above harvestable machines")
