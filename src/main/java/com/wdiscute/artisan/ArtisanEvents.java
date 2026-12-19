@@ -27,6 +27,7 @@ public class ArtisanEvents
         event.register(ArtisanDataMaps.HOPPER_FUEL);
         event.register(ArtisanDataMaps.TAPPER);
         event.register(ArtisanDataMaps.MUSHROOM_LOG);
+        event.register(ArtisanDataMaps.EFFECT_MODIFIERS);
     }
 
     @SubscribeEvent

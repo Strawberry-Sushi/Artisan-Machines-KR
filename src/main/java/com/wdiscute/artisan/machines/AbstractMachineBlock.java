@@ -2,7 +2,7 @@ package com.wdiscute.artisan.machines;
 
 import com.mojang.serialization.MapCodec;
 import com.wdiscute.artisan.event.MachineEvent;
-import com.wdiscute.artisan.registry.ArtisanDataAttachments;
+import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.artisan.upgrades.MachineSettings;
 import com.wdiscute.artisan.upgrades.MachineUpgrade;
@@ -174,7 +174,7 @@ public abstract class AbstractMachineBlock extends BaseEntityBlock
             {
                 level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS);
                 //all harvesting logic is done on block entity
-                for (ItemStack is : adbe.harvest(player.getData(ArtisanDataAttachments.MODIFIERS)))
+                for (ItemStack is : adbe.harvest(AbstractModifier.getPlayerModifiers(player)))
                 {
                     Vec3 vec3 = Vec3.atLowerCornerWithOffset(pos, 0.5, 1.01, 0.5).offsetRandom(level.random, 0.7F);
                     ItemEntity itementity = new ItemEntity(level, vec3.x(), vec3.y(), vec3.z(), is);

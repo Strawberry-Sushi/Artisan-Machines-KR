@@ -6,7 +6,6 @@ import com.wdiscute.artisan.machines.AbstractMachineBlock;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.modifiers.AbstractModifier;
 import com.wdiscute.artisan.registry.ArtisanBlockEntities;
-import com.wdiscute.artisan.registry.ArtisanDataAttachments;
 import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.utils.TickableBlockEntity;
 import com.wdiscute.utils.ValueHelper;
@@ -310,7 +309,7 @@ public class HopperBlockEntity extends BlockEntity implements TickableBlockEntit
         Player owner = level.getPlayerByUUID(player);
         if (owner == null) return;
 
-        modifiers = List.copyOf(owner.getData(ArtisanDataAttachments.MODIFIERS));
+        modifiers = List.copyOf(AbstractModifier.getPlayerModifiers(owner));
         setChanged();
     }
 

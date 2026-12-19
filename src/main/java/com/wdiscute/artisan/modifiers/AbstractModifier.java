@@ -6,12 +6,16 @@ import com.wdiscute.artisan.Artisan;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.machines.hopper.HopperBlockEntity;
 import com.wdiscute.artisan.recipe.AbstractArtisanRecipe;
+import com.wdiscute.artisan.registry.ArtisanDataAttachments;
+import com.wdiscute.artisan.registry.ArtisanDataMaps;
 import com.wdiscute.utils.EntryOrTag;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.Tags;
@@ -129,6 +133,22 @@ public abstract class AbstractModifier
     public static Component tagName(TagKey<?> tag)
     {
         return Component.translatableWithFallback(Tags.getTagTranslationKey(tag), "#" + tag.location());
+    }
+
+    //stored player modifiers and mob effect modifiers
+    public static List<AbstractModifier> getPlayerModifiers(Player player)
+    {
+        List<AbstractModifier> modifiers = new ArrayList<>(player.getData(ArtisanDataAttachments.MODIFIERS));
+
+        //mob effects, once per level
+        for (MobEffectInstance mei : player.getActiveEffects())
+        {
+            List<AbstractModifier> list = ArtisanDataMaps.getEffectModifiers(mei.getEffect());
+            for (int i = 0; i <= mei.getAmplifier(); i++)
+                modifiers.addAll(list);
+        }
+
+        return modifiers;
     }
 
     public void onHarvest(AbstractMachineBlockEntity machine)
