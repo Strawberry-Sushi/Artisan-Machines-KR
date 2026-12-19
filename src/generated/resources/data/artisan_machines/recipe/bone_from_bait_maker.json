@@ -38,7 +38,7 @@
           "stacks": [
             {
               "count": 2,
-              "id": "minecraft:feather"
+              "identifier": "minecraft:feather"
             }
           ],
           "tags": []
