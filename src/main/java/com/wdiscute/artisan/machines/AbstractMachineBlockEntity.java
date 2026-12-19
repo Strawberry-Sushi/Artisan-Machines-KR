@@ -169,7 +169,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity
                 if (amount <= 0) continue;
 
                 ItemStack stackToStore = inventory.get(s);
-                putItem(stackToStore.copyWithCount(amount));
+                for (int c = 0; c < amount; c++)
+                    putItem(stackToStore);
                 if (consume)
                     stackToStore.shrink(amount);
             }

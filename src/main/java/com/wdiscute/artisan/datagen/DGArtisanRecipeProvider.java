@@ -335,7 +335,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .group("preserves_jar")
                 .unlockedBy("has_cactus", has(Items.CACTUS));
         preservesJar.setModifiers(
-                new TransmuteOutputModifier(new TransmuteOutputModifier.TransmuteOutput(Ingredient.of(Items.SEA_PICKLE), new ItemStack(Items.SLIME_BALL), 0.1f))
+                new TransmuteOutputModifier(new TransmuteOutputModifier.TransmuteOutput(Ingredient.of(Items.SEA_PICKLE), new MaybeStack(Items.SLIME_BALL), 0.1f))
         );
         preservesJar.save(output);
 
@@ -413,7 +413,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
         baitMaker.setModifiers(
                 //feathers when placed high up
                 new ConditionalModifier(new MachineCondition.Builder().minY(100).build(), false,
-                        List.of(new AddAllToOutputModifier(List.of(new ItemStack(Items.FEATHER, 2)), List.of(), 1)))
+                        List.of(new AddAllToOutputModifier(List.of(new MaybeStack(Items.FEATHER, 2)), List.of(), 1)))
         );
         baitMaker.save(output);
 

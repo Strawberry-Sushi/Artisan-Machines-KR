@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
 import com.wdiscute.utils.EntryOrTag;
+import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -19,18 +20,18 @@ import java.util.List;
 
 public class AddAllToOutputModifier extends AbstractModifier
 {
-    private final List<ItemStack> stacksToAdd;
+    private final List<MaybeStack> stacksToAdd;
     private final List<EntryOrTag<Item>> tagsToAdd;
     private final float chance;
 
     public static final MapCodec<AddAllToOutputModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    ItemStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
+                    MaybeStack.CODEC.listOf().fieldOf("stacks").forGetter(o -> o.stacksToAdd),
                     EntryOrTag.codec(Registries.ITEM).listOf().fieldOf("tags").forGetter(o -> o.tagsToAdd),
                     Codec.FLOAT.fieldOf("chance").forGetter(o -> o.chance)
             ).apply(instance, AddAllToOutputModifier::new));
 
-    public AddAllToOutputModifier(List<ItemStack> result, List<EntryOrTag<Item>> tagsToAdd, float chance)
+    public AddAllToOutputModifier(List<MaybeStack> result, List<EntryOrTag<Item>> tagsToAdd, float chance)
     {
         this.stacksToAdd = result;
         this.tagsToAdd = tagsToAdd;
@@ -49,7 +50,7 @@ public class AddAllToOutputModifier extends AbstractModifier
     {
         RandomSource random = machine.getLevel().getRandom();
 
-        List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(ItemStack::copy).toList());
+        List<ItemStack> allItems = new ArrayList<>(stacksToAdd.stream().map(MaybeStack::toStack).toList());
 
         EntryOrTag.getHolders(tagsToAdd, BuiltInRegistries.ITEM).forEach(o -> allItems.add(o.value().getDefaultInstance()));
 
@@ -63,8 +64,8 @@ public class AddAllToOutputModifier extends AbstractModifier
     public List<Component> getDetails()
     {
         List<Component> list = new ArrayList<>();
-        for (ItemStack stack : stacksToAdd)
-            list.add(detail("adds", stack.getCount(), stack.getHoverName()));
+        for (MaybeStack stack : stacksToAdd)
+            list.add(detail("adds", stack.count(), stack.toStack().getHoverName()));
         for (EntryOrTag<Item> tag : tagsToAdd)
             list.add(detail("adds_from", items(List.of(tag))));
         if (chance < 1)

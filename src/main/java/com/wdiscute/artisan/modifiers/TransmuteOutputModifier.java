@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.wdiscute.artisan.machines.AbstractMachineBlockEntity;
 import com.wdiscute.artisan.registry.ArtisanModifiers;
+import com.wdiscute.utils.MaybeStack;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -62,9 +63,9 @@ public class TransmuteOutputModifier extends AbstractModifier
                 from = stacks[0].getHoverName();
 
             if (t.chance() < 1)
-                list.add(detail("transmute_chance", from, t.transmuted().getHoverName(), percent(t.chance())));
+                list.add(detail("transmute_chance", from, t.transmuted().toStack().getHoverName(), percent(t.chance())));
             else
-                list.add(detail("transmute", from, t.transmuted().getHoverName()));
+                list.add(detail("transmute", from, t.transmuted().toStack().getHoverName()));
         }
         return list;
     }
@@ -81,12 +82,12 @@ public class TransmuteOutputModifier extends AbstractModifier
         return ArtisanModifiers.TRANSMUTE_OUTPUT;
     }
 
-    public record TransmuteOutput(Ingredient original, ItemStack transmuted, float chance)
+    public record TransmuteOutput(Ingredient original, MaybeStack transmuted, float chance)
     {
         public static final Codec<TransmuteOutput> CODEC = RecordCodecBuilder.create(instance ->
                 instance.group(
                         Ingredient.CODEC.fieldOf("original").forGetter(TransmuteOutput::original),
-                        ItemStack.CODEC.fieldOf("transmuted").forGetter(TransmuteOutput::transmuted),
+                        MaybeStack.CODEC.fieldOf("transmuted").forGetter(TransmuteOutput::transmuted),
                         Codec.FLOAT.fieldOf("chance").forGetter(TransmuteOutput::chance)
                 ).apply(instance, TransmuteOutput::new));
 
@@ -101,7 +102,7 @@ public class TransmuteOutputModifier extends AbstractModifier
                 if(original.test(originalStack))
                 {
                     stacksToRemove.add(originalStack);
-                    results.add(transmuted);
+                    results.add(transmuted.toStack());
                 }
             }
 

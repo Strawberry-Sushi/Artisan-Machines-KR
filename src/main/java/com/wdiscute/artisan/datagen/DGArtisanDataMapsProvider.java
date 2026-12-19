@@ -56,7 +56,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                         ArtisanBlockEntities.CHEESE_PRESS.get(),
                         new TransmuteOutputModifier(
                                 new TransmuteOutputModifier.TransmuteOutput(
-                                        Ingredient.of(Items.YELLOW_WOOL), new ItemStack(Items.YELLOW_GLAZED_TERRACOTTA), 1f
+                                        Ingredient.of(Items.YELLOW_WOOL), new MaybeStack(Items.YELLOW_GLAZED_TERRACOTTA), 1f
                                 )
                         )
                 ), false);
@@ -88,7 +88,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                 new MachineUpgrade(
                         ArtisanBlockEntities.CRYSTALARIUM.get(),
                         new TransmuteOutputModifier(
-                                new TransmuteOutputModifier.TransmuteOutput(Ingredient.of(Items.DIAMOND), Items.DIAMOND_BLOCK.getDefaultInstance(), 0.1f)
+                                new TransmuteOutputModifier.TransmuteOutput(Ingredient.of(Items.DIAMOND), new MaybeStack(Items.DIAMOND_BLOCK), 0.1f)
                         )
                 ),
                 false);
@@ -127,7 +127,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
                 new MachineUpgrade(
                         ArtisanBlockEntities.MAYONNAISE_MACHINE.get(),
                         new AddAllToOutputModifier(
-                                List.of(mayo),
+                                List.of(new MaybeStack(mayo)),
                                 List.of(),
                                 1)
                 ),
