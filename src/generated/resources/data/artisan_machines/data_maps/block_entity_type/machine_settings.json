@@ -10,7 +10,7 @@
             {
               "stacks": {
                 "data_components_patch": {
-                  "minecraft:custom_name": "{\"translate\":\"item.artisan_machines.battery\",\"fallback\":\"Battery\"}"
+                  "minecraft:custom_name": "{\"fallback\":\"Battery\",\"translate\":\"item.artisan_machines.battery\"}"
                 },
                 "identifier": "minecraft:diamond"
               }

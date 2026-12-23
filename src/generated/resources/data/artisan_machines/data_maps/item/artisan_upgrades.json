@@ -78,7 +78,7 @@
           "stacks": [
             {
               "data_components_patch": {
-                "minecraft:custom_name": "{\"translate\":\"item.artisan_machines.supreme_mayo\",\"fallback\":\"Supreme Mayo\"}"
+                "minecraft:custom_name": "{\"fallback\":\"Supreme Mayo\",\"translate\":\"item.artisan_machines.supreme_mayo\"}"
               },
               "identifier": "minecraft:white_carpet"
             }
