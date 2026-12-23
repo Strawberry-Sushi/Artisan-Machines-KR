@@ -21,7 +21,7 @@
     {
       "type": "artisan_machines:set_components",
       "components": {
-        "minecraft:item_name": "\"Berry Wine\""
+        "minecraft:item_name": "{\"translate\":\"item.artisan_machines.berry_wine\",\"fallback\":\"Berry Wine\"}"
       }
     },
     {

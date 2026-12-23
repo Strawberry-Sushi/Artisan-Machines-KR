@@ -186,7 +186,13 @@
   "item.artisan_machines.enkephalin" : "Enkephalin",
   "item.artisan_machines.gray_anatomy" : "Gray Anatomy",
   "item.artisan_machines.recycled_core" : "Recycled Core",
-  "item.artisan_machines.supreme_mayo" : "Supreme Mayo"
+  "item.artisan_machines.supreme_mayo" : "Supreme Mayo",
+  "item.artisan_machines.battery" : "Battery",
+  "item.artisan_machines.espresso" : "Espresso",
+  "item.artisan_machines.midnight_espresso" : "Midnight Espresso",
+  "item.artisan_machines.sunflower_oil" : "Sunflower Oil",
+  "item.artisan_machines.mayo_for_real" : "Mayo (for real)",
+  "item.artisan_machines.berry_wine" : "Berry Wine"
 
 
 }

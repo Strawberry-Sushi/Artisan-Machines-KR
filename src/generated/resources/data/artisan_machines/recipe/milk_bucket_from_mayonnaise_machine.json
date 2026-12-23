@@ -4,7 +4,7 @@
     {
       "stacks": {
         "data_components_patch": {
-          "minecraft:item_name": "\"Mayo (for real)\""
+          "minecraft:item_name": "{\"translate\":\"item.artisan_machines.mayo_for_real\",\"fallback\":\"Mayo (for real)\"}"
         },
         "identifier": "minecraft:milk_bucket"
       }

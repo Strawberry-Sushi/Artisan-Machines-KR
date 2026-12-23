@@ -95,7 +95,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 .unlockedBy("has_grapes", has(Items.SWEET_BERRIES));
         wineKeg.setModifiers(
                 //rename the output
-                new SetComponentsModifier(DataComponentPatch.builder().set(DataComponents.ITEM_NAME, Component.literal("Berry Wine")).build(), 1, Optional.empty()),
+                new SetComponentsModifier(DataComponentPatch.builder().set(DataComponents.ITEM_NAME, Component.translatableWithFallback("item.artisan_machines.berry_wine", "Berry Wine")).build(), 1, Optional.empty()),
                 //rare vintage
                 new ConditionalModifier(new MachineCondition.Builder().chance(0.1f).build(), false,
                         List.of(new SetComponentsModifier(DataComponentPatch.builder()
@@ -307,7 +307,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
 
         //mayonnaise machine
         ItemStack mayo = Items.MILK_BUCKET.getDefaultInstance();
-        mayo.set(DataComponents.ITEM_NAME, Component.literal("Mayo (for real)"));
+        mayo.set(DataComponents.ITEM_NAME, Component.translatableWithFallback("item.artisan_machines.mayo_for_real", "Mayo (for real)"));
         ArtisanRecipeBuilder mayoRecipe = new ArtisanRecipeBuilder(
                 mayo,
                 MayonnaiseMachineRecipe::new,
@@ -419,7 +419,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
 
         //oil maker
         ItemStack oil = Items.HONEY_BOTTLE.getDefaultInstance();
-        oil.set(DataComponents.ITEM_NAME, Component.literal("Sunflower Oil"));
+        oil.set(DataComponents.ITEM_NAME, Component.translatableWithFallback("item.artisan_machines.sunflower_oil", "Sunflower Oil"));
         ArtisanRecipeBuilder oilMaker = new ArtisanRecipeBuilder(
                 oil,
                 OilMakerRecipe::new,
@@ -436,7 +436,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
 
         //espresso machine
         ItemStack espresso = Items.HONEY_BOTTLE.getDefaultInstance();
-        espresso.set(DataComponents.ITEM_NAME, Component.literal("Espresso"));
+        espresso.set(DataComponents.ITEM_NAME, Component.translatableWithFallback("item.artisan_machines.espresso", "Espresso"));
         ArtisanRecipeBuilder espressoMachine = new ArtisanRecipeBuilder(
                 espresso,
                 EspressoMachineRecipe::new,
@@ -449,7 +449,7 @@ public class DGArtisanRecipeProvider extends RecipeProvider
                 //night brew
                 new ConditionalModifier(new MachineCondition.Builder().time(MachineCondition.Time.NIGHT).build(), false,
                         List.of(new SetComponentsModifier(DataComponentPatch.builder()
-                                .set(DataComponents.ITEM_NAME, Component.literal("Midnight Espresso"))
+                                .set(DataComponents.ITEM_NAME, Component.translatableWithFallback("item.artisan_machines.midnight_espresso", "Midnight Espresso"))
                                 .set(DataComponents.RARITY, Rarity.EPIC)
                                 .build(), 1, Optional.empty())))
         );
