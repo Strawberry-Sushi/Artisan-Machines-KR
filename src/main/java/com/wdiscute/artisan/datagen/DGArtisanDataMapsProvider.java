@@ -122,7 +122,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
 
         //Enkephalin - Mayonnaise Machine
         ItemStack mayo = Items.WHITE_CARPET.getDefaultInstance();
-        mayo.set(DataComponents.CUSTOM_NAME, Component.literal("Supreme Mayo"));
+        mayo.set(DataComponents.CUSTOM_NAME, Component.translatableWithFallback("item.artisan_machines.supreme_mayo", "Supreme Mayo"));
         itemUpgrades.add(ArtisanItems.ENKEPHALIN,
                 new MachineUpgrade(
                         ArtisanBlockEntities.MAYONNAISE_MACHINE.get(),
