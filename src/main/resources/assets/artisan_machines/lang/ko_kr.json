@@ -1,12 +1,12 @@
 {
-  "creativetab.artisan_machines.artisan_machines": "장인 설비",
+  "creativetab.artisan_machines.artisan_machines": "Artisan Machines",
   "creativetab.artisan_machines.artisan_machines.machines": "설비",
   "creativetab.artisan_machines.artisan_machines.upgrades": "업그레이드",
 
   "jade.artisan_machines.time_left" : "%s 남음",
   "jade.artisan_machines.harvestable" : "수확 가능",
   "jade.artisan_machines.chance" : " (%s%%)",
-  "config.jade.plugin_artisan_machines.machine_time" : "장인 설비 시간",
+  "config.jade.plugin_artisan_machines.machine_time" : "Artisan Machines 시간",
   "jemi.processing_time.hour" : "%s시간",
   "jemi.processing_time.hours" : "%s시간",
   "jemi.processing_time.day" : "%s일",
@@ -185,7 +185,8 @@
   "item.artisan_machines.cordycep" : "동충하초",
   "item.artisan_machines.enkephalin" : "엔케팔린",
   "item.artisan_machines.gray_anatomy" : "그레이 아나토미",
-  "item.artisan_machines.recycled_core" : "재활용된 코어"
+  "item.artisan_machines.recycled_core" : "재활용된 코어",
+  "item.artisan_machines.supreme_mayo" : "천상의 마요네즈"
 
 
 }
