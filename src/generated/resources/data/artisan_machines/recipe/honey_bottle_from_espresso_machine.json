@@ -4,7 +4,7 @@
     {
       "stacks": {
         "data_components_patch": {
-          "minecraft:item_name": "\"Espresso\""
+          "minecraft:item_name": "{\"fallback\":\"Espresso\",\"translate\":\"item.artisan_machines.espresso\"}"
         },
         "identifier": "minecraft:honey_bottle"
       }
@@ -25,7 +25,7 @@
         {
           "type": "artisan_machines:set_components",
           "components": {
-            "minecraft:item_name": "\"Midnight Espresso\"",
+            "minecraft:item_name": "{\"fallback\":\"Midnight Espresso\",\"translate\":\"item.artisan_machines.midnight_espresso\"}",
             "minecraft:rarity": "epic"
           }
         }

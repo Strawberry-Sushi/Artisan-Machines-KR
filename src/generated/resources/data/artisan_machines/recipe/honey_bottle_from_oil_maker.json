@@ -4,7 +4,7 @@
     {
       "stacks": {
         "data_components_patch": {
-          "minecraft:item_name": "\"Sunflower Oil\""
+          "minecraft:item_name": "{\"fallback\":\"Sunflower Oil\",\"translate\":\"item.artisan_machines.sunflower_oil\"}"
         },
         "identifier": "minecraft:honey_bottle"
       }

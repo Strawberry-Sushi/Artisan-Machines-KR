@@ -62,7 +62,8 @@ public class LootTableModifier extends AbstractModifier
     public List<Component> getDetails()
     {
         List<Component> list = new ArrayList<>();
-        list.add(detail("loot_table", lootTable.location().toString()));
+        String id = lootTable.location().toString();
+        list.add(detail("loot_table", Component.translatableWithFallback(lootTable.location().toLanguageKey("loot_table"), id)));
         if (chance < 1)
             list.add(detail("chance", percent(chance)));
         return list;

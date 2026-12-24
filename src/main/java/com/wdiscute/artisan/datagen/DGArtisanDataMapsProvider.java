@@ -122,7 +122,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
 
         //Enkephalin - Mayonnaise Machine
         ItemStack mayo = Items.WHITE_CARPET.getDefaultInstance();
-        mayo.set(DataComponents.CUSTOM_NAME, Component.literal("Supreme Mayo"));
+        mayo.set(DataComponents.CUSTOM_NAME, Component.translatableWithFallback("item.artisan_machines.supreme_mayo", "Supreme Mayo"));
         itemUpgrades.add(ArtisanItems.ENKEPHALIN,
                 new MachineUpgrade(
                         ArtisanBlockEntities.MAYONNAISE_MACHINE.get(),
@@ -164,7 +164,7 @@ public class DGArtisanDataMapsProvider extends DataMapProvider
         var machineSettings = this.builder(ArtisanDataMaps.MACHINE_SETTINGS);
 
         ItemStack battery = Items.DIAMOND.getDefaultInstance();
-        battery.set(DataComponents.CUSTOM_NAME, Component.literal("Battery"));
+        battery.set(DataComponents.CUSTOM_NAME, Component.translatableWithFallback("item.artisan_machines.battery", "Battery"));
         machineSettings.add(ArtisanBlockEntities.CHARGING_ROD,
                 new MachineSettings(
                         List.of(new StartRecipeModifier(List.of(new ChancedStack(new MaybeStack(battery))), 8, 0.1f, true)),
